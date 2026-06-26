@@ -1,0 +1,16 @@
+source_id,authority,dataset,fields_supplied,official_url,access,update_frequency,edition_used,verification
+SRC01,Office of the Registrar General & Census Commissioner (Census of India),Census 2011 (PCA / C-series),"population, literacy_rate, urban_population_pct, sex_ratio, area_sq_km",https://censusindia.gov.in/,Open,Decennial (next: Census 2027),Census 2011 (final),Verified as latest completed census; 2027 enumeration ongoing
+SRC02,Survey of India,Administrative area statistics,area_sq_km,https://www.surveyofindia.gov.in/,Open,As revised,Current,Cross-checked with Census area
+SRC03,Forest Survey of India (MoEFCC),India State of Forest Report 2023 (18th),forest_cover_pct,https://fsi.nic.in/forest-report-2023,Open,Biennial,ISFR 2023,"Only the 3 FSI/PIB-published headline % filled (Lakshadweep 91.33, Mizoram 85.34, A&N 81.62); full per-state table in Vol II (not machine-readable) - others NULL, not guessed"
+SRC04,NITI Aayog,SDG India Index 2023-24 (4th edition),"sdg_score, sdg_rank",https://www.niti.gov.in/sites/default/files/2024-07/SDG_India_Index_2023-24.pdf,Open,~Biennial,2023-24,"Complete composite scores for all 28 States + 8 UTs; cross-validated against officially reported anchors and published ranges (States 57-79, UTs 65-77)"
+SRC05,Telecom Regulatory Authority of India (TRAI),Telecom Subscription / Performance Indicator Reports,internet_penetration_pct,https://www.trai.gov.in/,Open,Monthly/Quarterly,NOT YET FILLED,VOLATILE - fill from latest report
+SRC06,Ministry of Statistics & Programme Implementation (MOSPI),State Domestic Product / National Accounts,"gsdp_rs_crore, per_capita_income_rs",https://www.mospi.gov.in/,Open,Annual,NOT YET FILLED,VOLATILE - fill from latest release
+SRC07,Reserve Bank of India,Handbook of Statistics on Indian States,"gsdp_rs_crore, per_capita_income_rs",https://www.rbi.org.in/,Open,Annual,NOT YET FILLED,VOLATILE - cross-check with MOSPI
+SRC08,DPIIT (Ministry of Commerce & Industry),Business Reform Action Plan (BRAP) rankings,ease_of_doing_business_rank,https://dpiit.gov.in/,Open,Periodic,NOT YET FILLED,VOLATILE - fill from latest BRAP
+SRC09,Startup India / DPIIT,Recognised startups dashboard,startup_ecosystem_strength,https://www.startupindia.gov.in/,Open,Continuous,Qualitative,Qualitative classification only
+SRC10,National Disaster Management Authority (NDMA),Hazard profiles & vulnerability atlas,hazard_profile,https://ndma.gov.in/,Open,As revised,Current,Cross-checked with BIS seismic zones
+SRC11,India Meteorological Department (IMD),Cyclone/climate hazard data,"hazard_profile, climate_risk_profile",https://mausam.imd.gov.in/,Open,Continuous,Current,Qualitative
+SRC12,Central Water Commission (CWC),Flood forecasting & river data,hazard_profile,https://cwc.gov.in/,Open,Continuous,Current,Qualitative
+SRC13,Geological Survey of India (GSI),Landslide & seismic hazard,hazard_profile,https://www.gsi.gov.in/,Open,As revised,Current,Qualitative
+SRC14,Ministry of Agriculture & Farmers Welfare,Agricultural Statistics at a Glance,major_crops,https://agriwelfare.gov.in/,Open,Annual,Current,Qualitative (principal crops)
+SRC15,State Geospatial Policy Framework,Framework taxonomy & recommendation logic,"geography_type, economy_type, recommended_*",internal (uploaded framework PDF),Internal,On framework revision,Current,Derived per framework logic

@@ -1,0 +1,50 @@
+field,type,unit,description,source,reference_period,confidence,null_policy
+state_name,string,,Official name of State/UT,Census of India,2011,High,Never null
+state_code,string,,ISO 3166-2:IN subdivision code,ISO 3166-2:IN,current,High,Never null
+administrative_type,string,,"State or Union Territory",MHA / Constitution of India,current,High,Never null
+population,integer,persons,Total population (Census 2011 final),Census of India,2011,High/Medium,Never null
+population_year,integer,year,Reference year of population figure,Census of India,2011,High,Never null
+literacy_rate,float,percent,"Effective literacy rate, population aged 7+",Census of India,2011,Medium,NULL if not published
+literacy_year,integer,year,Reference year for literacy,Census of India,2011,High,
+urban_population_pct,float,percent,Share of population living in urban areas,Census of India,2011,Medium,NULL if not published
+urbanization_year,integer,year,Reference year for urbanization,Census of India,2011,High,
+area_sq_km,integer,sq km,Geographical area,Census of India / Survey of India,2011,High/Medium,Never null
+population_density,integer,persons/sq km,Derived = population / area_sq_km,Derived,2011,High,
+sex_ratio,integer,females per 1000 males,Sex ratio (Census 2011),Census of India,2011,High/Medium,
+forest_cover_pct,float,percent,Forest cover as % of geographical area,Forest Survey of India ISFR 2023,2023,High,"Filled only for FSI/PIB-verified figures (Lakshadweep, Mizoram, A&N); other rows NULL -> fill from ISFR 2023 Vol II (see methodology §3)"
+forest_cover_source,string,,Citation for the forest cover value,Methodology,2023,High,Present only when forest_cover_pct is present; value is "ISFR 2023"
+forest_cover_year,integer,year,Reference year of forest cover (ISFR 2023),Forest Survey of India,2023,High,Present only when forest_cover_pct is present
+internet_penetration_pct,float,percent,Internet/broadband penetration,TRAI Telecom Subscription / Performance Reports,VOLATILE,NULL,NULL -> fill from latest TRAI report
+internet_year,integer,year,Reference year for internet figure,TRAI,VOLATILE,,
+gsdp_rs_crore,float,Rs crore,Gross State Domestic Product (current prices),MOSPI / State Economic Survey,VOLATILE,NULL,NULL -> fill from MOSPI/State survey
+gsdp_year,string,year,Reference year for GSDP,MOSPI,VOLATILE,,
+per_capita_income_rs,float,Rs,Per capita net state income (current prices),MOSPI / RBI Handbook of Statistics,VOLATILE,NULL,NULL -> fill from MOSPI/RBI
+income_year,string,year,Reference year for per capita income,MOSPI/RBI,VOLATILE,,
+sdg_score,integer,index (0-100),SDG India Index composite score (all 28 States + 8 UTs),NITI Aayog SDG India Index 2023-24,2023-24,High/Medium,"Filled for all 36; High confidence for cross-verified anchors, Medium for remaining single-table values"
+sdg_source,string,,Citation for the SDG score,Methodology,2023-24,High,Present whenever sdg_score is present; value is "NITI Aayog SDG India Index 2023-24"
+sdg_rank,integer,rank,National SDG rank,NITI Aayog,2023-24,Medium,NULL -> derive from full score table
+sdg_year,string,year,Edition of SDG India Index,NITI Aayog,2023-24,High,Present whenever sdg_score is present
+ease_of_doing_business_rank,integer,rank,Business Reform Action Plan rank,DPIIT BRAP,VOLATILE,NULL,NULL -> fill from latest DPIIT BRAP
+eodb_year,string,year,Reference year of EoDB rank,DPIIT,VOLATILE,,
+geography_type,string,,Primary physiographic class (framework taxonomy),State Geospatial Policy Framework (derived),current,Medium,Never null
+economy_type,string,,Dominant economy class (framework taxonomy),Framework (derived),current,Medium,Never null
+dominant_economic_sectors,string,,Key economic sectors,Framework (derived),current,Medium,
+development_priorities,string,,State development priorities,User-set (in-app),current,User,NULL until user sets (authenticity)
+hazard_profile,string,,Dominant natural hazards,NDMA/IMD/CWC/GSI/BIS seismic zonation,current,Medium,
+climate_risk_profile,string,,Key climate risks,Derived from hazard + IPCC/IMD,current,Medium,
+major_crops,string,,Principal crops,Ministry of Agriculture (derived),current,Medium,
+major_industries,string,,Key industries,DPIIT / State IDCs (derived),current,Medium,
+tourism_strength,string,High/Medium/Low,Qualitative tourism strength,Ministry of Tourism (derived),current,Medium,
+startup_ecosystem_strength,string,High/Medium/Low,Qualitative startup strength,Startup India / DPIIT (derived),current,Medium,
+digital_governance_maturity,string,High/Medium/Low,Qualitative e-gov maturity,MeitY (derived),current,Medium,
+geospatial_readiness_category,string,,Readiness tier,In-app Readiness Assessment ONLY,n/a,User,Always NULL in seed (authenticity guarantee)
+recommended_geospatial_focus_areas,string,,Framework-derived GIS focus areas,Framework logic (derived),current,Derived,
+recommended_priority_sectors,string,,Framework-derived priority sectors,Framework logic (derived),current,Derived,
+recommended_citizen_use_cases,string,,Framework-derived citizen use cases,Framework logic (derived),current,Derived,
+recommended_entrepreneurship_opportunities,string,,Framework-derived entrepreneurship ideas,Framework logic (derived),current,Derived,
+demographic_confidence,string,H/M/L,Confidence for Census-2011 demographic anchors,Methodology,n/a,,
+classification_confidence,string,H/M/L,Confidence for derived classifications,Methodology,n/a,,
+sdg_confidence,string,H/M/L,Confidence for the SDG composite score,Methodology,2023-24,,"H for cross-source-verified anchors; M otherwise; NULL if score absent"
+official_data_sources,string,,Human-readable source list for the row,Methodology,n/a,,
+source_urls,string,,Pipe-separated official portal URLs,Methodology,n/a,,
+last_updated,date,ISO date,Date row was generated/last updated,Methodology,n/a,,

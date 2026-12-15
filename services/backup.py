@@ -17,7 +17,7 @@ from sqlalchemy import select
 
 import config
 from core.database import session_scope
-from core.models import Base, BackupLog, Evidence, utcnow
+from core.models import BackupLog, Base, Evidence, utcnow
 from services import authz, telemetry
 
 

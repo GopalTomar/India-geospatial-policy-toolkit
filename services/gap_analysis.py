@@ -7,7 +7,7 @@ legal and implementation dimensions from REAL artifacts only:
 
 No gaps are invented. If there is no assessment, the function says so.
 """
-from core import db, data_loader, framework_content
+from core import data_loader, db, framework_content
 
 # Map readiness dimensions -> gap categories.
 _DIM_TO_CATEGORY = {

@@ -13,8 +13,16 @@ from sqlalchemy import func, select, update
 import config
 from core import database
 from core.database import session_scope
-from core.models import (BackupLog, Evidence, Export, LlmCall, SessionLog, UsageEvent, User,
-                         utcnow)
+from core.models import (
+    BackupLog,
+    Evidence,
+    Export,
+    LlmCall,
+    SessionLog,
+    UsageEvent,
+    User,
+    utcnow,
+)
 from services import authz, telemetry
 
 DB_LIMIT_BYTES = 500 * 1024 * 1024        # Supabase Free: 500 MB database

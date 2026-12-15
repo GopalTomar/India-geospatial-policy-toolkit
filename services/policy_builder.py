@@ -2,7 +2,7 @@
 Assemble an 11-section Model State Geospatial Policy. Never fabricates state
 facts/budgets/dates; unknown specifics are written in general enabling terms.
 """
-from core import framework_content, llm, data_loader
+from core import framework_content, llm
 from services import recommendations
 
 SECTIONS = [

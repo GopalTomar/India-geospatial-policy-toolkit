@@ -9,7 +9,8 @@ fabricated.
 import streamlit as st
 
 from core import data_loader, db, framework_content
-from services import recommendations, roadmap as roadmap_svc, gap_analysis, policy_builder
+from services import gap_analysis, recommendations
+from services import roadmap as roadmap_svc
 
 
 def _context(name):

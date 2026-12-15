@@ -59,7 +59,10 @@ def request_meta() -> dict:
     headers, ip = None, None
     try:
         import streamlit as st
+        from streamlit.runtime.scriptrunner import get_script_run_ctx
 
+        if get_script_run_ctx() is None:  # not inside a Streamlit run (tests, scripts)
+            return {"ip_truncated": None, "user_agent": None}
         headers = dict(st.context.headers or {})
         ip = getattr(st.context, "ip_address", None)
     except Exception:

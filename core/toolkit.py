@@ -269,6 +269,9 @@ def summary_panel(location=None):
 # ---------------------------------------------------------------------------
 NAV_SECTIONS = [
     ("Start", [("🧭 Toolkit Home", "home"), ("▶️ Guided Workflow", "workflow")]),
+    ("Assessment (v2)", [
+        ("Questionnaire and evidence", "assessment"),
+        ("Glossary", "glossary")]),
     ("Step 1 · Context", [
         ("State Context Builder", "state_explorer"),
         ("India Map / State Selector", "india_map"),

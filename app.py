@@ -12,6 +12,8 @@ import config
 from core import toolkit
 from ui import auth_gate, privacy
 from pages_modules import admin as admin_page
+from pages_modules import assessment as assessment_page
+from pages_modules import glossary as glossary_page
 from services import authz
 from pages_modules import (home, india_map, state_explorer, readiness,
                            policy_generator, copilot, comparison, entrepreneurship,
@@ -38,6 +40,8 @@ PAGES = {
     "comparison": comparison.render,
     "exporter": exporter.render,
     "admin": admin_page.render,
+    "assessment": assessment_page.render,
+    "glossary": glossary_page.render,
     "privacy": privacy.render_page,
 }
 

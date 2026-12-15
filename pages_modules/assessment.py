@@ -127,7 +127,7 @@ def _render_table(actor, aid, item, aset, can_write):
             if st.session_state.get(f"{base}_state", rstate) != "answered":
                 continue
             cols = st.columns(len(table.columns))
-            for c, col in zip(cols, table.columns):
+            for c, col in zip(cols, table.columns, strict=True):
                 if not Q.column_visible(col, val):
                     c.caption(f"{col.label}: not needed")
                     continue
@@ -340,7 +340,7 @@ def render():
     pending = {pf.item_id: pf for pf in Q.pending_follow_ons(q, aset)}
     tabs = st.tabs([f"{d}. {t}  ({prog[d]['answered']}/{prog[d]['visible']})"
                     for d, t in q.dimensions.items()])
-    for tab, dim in zip(tabs, q.dimensions):
+    for tab, dim in zip(tabs, q.dimensions, strict=True):
         with tab:
             for item in q.by_dimension(dim):
                 if item.id in visible:

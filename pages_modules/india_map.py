@@ -90,9 +90,9 @@ def render():
 
     try:
         import folium  # noqa: F401
-    except Exception:
+    except ImportError:
         st.warning("`folium` is not installed — showing a data view. "
-                   "Install it with `pip install folium streamlit-folium`.")
+                   "Install it with `pip install folium`.")
         _render_fallback(df, field, field_label)
         return
 
@@ -293,9 +293,9 @@ def _load_districts():
         return None
     try:
         import json
-        with open(path, "r", encoding="utf-8") as f:
+        with open(path, encoding="utf-8") as f:
             return json.load(f)
-    except Exception:
+    except (OSError, ValueError):
         return None
 
 
@@ -315,5 +315,5 @@ def _render_fallback(df, field, label):
             st.dataframe(df.groupby(field)["state_name"].apply(
                 lambda s: ", ".join(sorted(s))).rename("States/UTs"),
                 use_container_width=True)
-    except Exception:
+    except Exception:  # noqa: BLE001 — any charting failure falls back to the table
         st.dataframe(df[["state_name", field]], use_container_width=True, hide_index=True)

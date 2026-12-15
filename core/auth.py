@@ -7,6 +7,7 @@ API verified against supabase 2.34.1: ``auth.sign_in_with_otp({"email", "options
 """
 from __future__ import annotations
 
+import logging
 import re
 import time
 from dataclasses import dataclass
@@ -109,8 +110,8 @@ class SupabaseAuthProvider:
             client = self._client()
             client.auth.set_session(session.access_token, session.refresh_token)
             client.auth.sign_out()
-        except Exception:
-            pass  # local session is cleared regardless
+        except Exception:  # noqa: BLE001 — the local session is cleared regardless
+            logging.getLogger(__name__).info("Remote sign-out did not complete")
 
 
 class DevBypassProvider:

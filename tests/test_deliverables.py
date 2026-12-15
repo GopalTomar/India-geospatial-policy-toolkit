@@ -21,13 +21,12 @@ from services import gaps as G
 from services import textguards as T
 from services import workflow as W
 from services.authz import PermissionDenied
-from tests.test_questionnaire_v2 import people  # noqa: F401
 
 AT = datetime(2026, 12, 15, 12, 0, tzinfo=UTC)
 
 
 @pytest.fixture
-def ready(people):  # noqa: F811
+def ready(people):
     aid = A.create_assessment(people["ana"], "TL")
     rep, rev = people["rep"], people["rev"]
     A.save_answer(rep, aid, "1.1", "answered", "No agency or cell exists")

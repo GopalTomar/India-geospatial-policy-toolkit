@@ -2,7 +2,6 @@
 from datetime import UTC, datetime
 
 from services import workflow as W
-from tests.test_questionnaire_v2 import people  # noqa: F401
 from ui import components as C
 from ui import nav
 
@@ -44,7 +43,7 @@ def test_stepper_status_in_words():
     assert nav.stepper(_pr(answered=4))[0].label == "◐ 1. Assess — 4 of 10 answered"
 
 
-def test_sidebar_items_by_role(people):  # noqa: F811
+def test_sidebar_items_by_role(people):
     def pages(who):
         return [p for _, p in nav.reference_items(people[who])]
     assert "review" in pages("rev") and "review" not in pages("rep")
@@ -75,7 +74,7 @@ def test_meter_text():
     assert C.meter_text(W.Meter(8, 5, 3, 1)) == "5 of 8 answered · 3 with documents (1 verified)"
 
 
-def test_progress_matches_meter(people):  # noqa: F811
+def test_progress_matches_meter(people):
     from services import assessments as A
     aid = A.create_assessment(people["ana"], "TL")
     A.save_answer(people["rep"], aid, "1.1", "answered", "No agency or cell exists")

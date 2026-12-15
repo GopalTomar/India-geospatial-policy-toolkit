@@ -66,8 +66,8 @@ def request_meta() -> dict:
             return {"ip_truncated": None, "user_agent": None}
         headers = dict(st.context.headers or {})
         ip = getattr(st.context, "ip_address", None)
-    except Exception:
-        pass
+    except Exception:  # noqa: BLE001 — request metadata is best-effort; NULL when absent
+        headers, ip = None, None
     ua = None
     if headers:
         ua = next((v for k, v in headers.items() if k.lower() == "user-agent"), None)

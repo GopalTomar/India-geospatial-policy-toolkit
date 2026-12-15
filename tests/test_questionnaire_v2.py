@@ -84,7 +84,7 @@ def test_glossary_35_terms_verbatim():
     gl = SPEC.split("Glossary of Terms")[1]
     rows = [ln.strip("|").split("|") for ln in gl.splitlines() if re.match(r"^\| \d+ \|", ln)]
     assert len(rows) == 35 == len(YAML["glossary"])
-    for (no, term, definition), g in zip(rows, YAML["glossary"]):
+    for (no, term, definition), g in zip(rows, YAML["glossary"], strict=True):
         assert (int(no), term.strip(), definition.strip()) == (g["no"], g["term"],
                                                               g["definition"])
     linked = {t for i in YAML["items"] for t in i["glossary"]}
@@ -237,29 +237,6 @@ def test_table_row_validation():
 
 # --- service layer: assessments, answers, evidence ----------------------------
 LOCAL = config.load_settings({"APP_ENV": "local", "ADMIN_EMAILS": "admin@example.org"})
-
-
-@pytest.fixture
-def people(fresh_db, tmp_path):
-    from core import storage
-    from services import users
-    storage.set_store(storage.LocalStorage(tmp_path / "store"))
-
-    def onboard(uid, email, role, state):
-        f = users.OnboardingForm("Person " + uid, "Officer", "Testland Dept", None, state,
-                                 "Research", None, role, True)
-        return users.submit_onboarding(uid, email, f, LOCAL)
-    adm = users.actor_for(onboard("adm", "admin@example.org", "analyst", "OTHER"))
-    for uid, email, role in (("ana", "analyst@example.org", "analyst"),
-                             ("rep", "rep.tl@example.org", "state_representative"),
-                             ("rep2", "rep2.tl@example.org", "state_representative"),
-                             ("rev", "reviewer.tl@example.org", "reviewer"),
-                             ("view", "viewer.tl@example.org", "viewer")):
-        onboard(uid, email, role, "TL")
-        users.decide(adm, uid, True, scope_states=["TL"])
-    get = lambda uid: users.actor_for(users.get_user(uid))
-    yield {k: get(k) for k in ("ana", "rep", "rep2", "rev", "view")} | {"adm": adm}
-    storage.set_store(None)
 
 
 def test_assessment_answers_and_scope(people):

@@ -5,6 +5,7 @@ Streamlit session, so the user signs in again (documented in the user guide).
 """
 from __future__ import annotations
 
+import logging
 import time
 
 import streamlit as st
@@ -37,8 +38,8 @@ def sign_out(reason: str = "logout") -> None:
             from services import telemetry
 
             telemetry.end_session(st.session_state.get("session_log_id"), reason)
-        except Exception:  # telemetry must never block sign-out
-            pass
+        except Exception:  # noqa: BLE001 — telemetry must never block sign-out
+            logging.getLogger(__name__).warning("Could not close the session log")
     for key in list(st.session_state.keys()):
         del st.session_state[key]
     st.session_state["signed_out_reason"] = reason
@@ -163,8 +164,8 @@ def _log(user, event, **kw):
         from services import telemetry
 
         telemetry.log_event(users.actor_for(user), event, **kw)
-    except Exception:
-        pass
+    except Exception:  # noqa: BLE001 — telemetry must never block sign-in
+        logging.getLogger(__name__).warning("Could not record a sign-in event")
 
 
 def _status_screen(user) -> None:

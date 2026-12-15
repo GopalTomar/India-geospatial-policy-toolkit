@@ -1,0 +1,21 @@
+# Lint settings (ruff 0.17). CI runs `ruff check .`.
+target-version = "py312"
+line-length = 100
+extend-exclude = ["data", "local_samples", "storage", "uploads", "backups", "docs"]
+
+[lint]
+select = ["E4", "E7", "E9", "F", "W", "I", "B", "S", "BLE", "UP", "SIM", "RUF", "ISC", "RET"]
+ignore = [
+    "C408",     # dict(...) calls are fine
+    "RUF001", "RUF002", "RUF003",  # en/em dashes and typographic quotes are intended text
+    "S101",     # assert is used for invariants in scripts and tests
+    "SIM108",   # ternaries are not always clearer
+    # style-only rules not adopted (no effect on correctness or security):
+    "RUF005", "RUF015", "RUF046", "ISC002", "ISC004", "E702", "E731",
+    "SIM102", "SIM105", "SIM212",
+]
+
+[lint.per-file-ignores]
+"tests/**" = ["F811", "S105", "S106", "S108", "S603", "S607", "BLE001", "RUF059"]
+"migrations/**" = ["E501", "I001", "W291"]
+"scripts/**" = ["S603", "S607", "T201"]

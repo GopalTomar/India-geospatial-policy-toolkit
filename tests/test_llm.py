@@ -18,7 +18,6 @@ from services import policy_builder as P
 from services import workflow as W
 from services.authz import PermissionDenied
 from tests.test_deliverables import AT
-from tests.test_questionnaire_v2 import people  # noqa: F401
 
 
 # ---------------------------------------------------------------------------
@@ -71,7 +70,7 @@ def ai_on(monkeypatch):
 
 
 @pytest.fixture
-def draft(people):  # noqa: F811
+def draft(people):
     aid = A.create_assessment(people["ana"], "TL")
     rep = people["rep"]
     A.save_answer(rep, aid, "1.1", "answered", "No agency or cell exists")
@@ -304,7 +303,7 @@ def test_polish_permissions(draft, ai_on):
 # ---------------------------------------------------------------------------
 # Copilot
 # ---------------------------------------------------------------------------
-def test_copilot_no_passage_is_exact_phrase(people, ai_on, monkeypatch):  # noqa: F811
+def test_copilot_no_passage_is_exact_phrase(people, ai_on, monkeypatch):
     fake = ai_on(FakeGroq([]))
     monkeypatch.setattr(copilot.rag, "retrieve", lambda q: [])
     r = copilot.ask(people["ana"], "zzqx unrelated")
@@ -325,7 +324,7 @@ HITS = [{"section": "Institutional framework", "score": 0.4,
     ("The agency was set up in 2019 [P1].", "excerpts"),                   # new number
     ("The Survey of India runs the agency [P1].", "excerpts"),             # new name
 ])
-def test_copilot_answers_only_from_cited_passages(people, ai_on, monkeypatch,  # noqa: F811
+def test_copilot_answers_only_from_cited_passages(people, ai_on, monkeypatch,
                                                   reply, mode):
     ai_on(FakeGroq([reply]))
     monkeypatch.setattr(copilot.rag, "retrieve", lambda q: [dict(h) for h in HITS])
@@ -341,7 +340,7 @@ def test_copilot_answers_only_from_cited_passages(people, ai_on, monkeypatch,  #
         assert set(ev.meta) == {"hits", "mode"}
 
 
-def test_copilot_ai_off_shows_excerpts(people, monkeypatch):  # noqa: F811
+def test_copilot_ai_off_shows_excerpts(people, monkeypatch):
     monkeypatch.setattr(copilot.rag, "retrieve", lambda q: [dict(h) for h in HITS])
     r = copilot.ask(people["ana"], "Who coordinates data sharing?")
     assert r["mode"] == "excerpts" and r["notice"] is None

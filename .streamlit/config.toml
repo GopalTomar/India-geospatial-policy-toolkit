@@ -8,6 +8,12 @@ font = "sans serif"
 
 [server]
 headless = true
+maxUploadSize = 10          # MB; the service layer also enforces MAX_UPLOAD_MB
+enableXsrfProtection = true
 
 [browser]
 gatherUsageStats = false
+
+[client]
+showErrorDetails = "none"   # never show tracebacks to users
+toolbarMode = "minimal"

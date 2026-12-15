@@ -7,7 +7,7 @@ from core.models import StateAttribute, utcnow
 
 def init_db():
     """No-op: the schema is created by migrations (core.database.migrate)."""
-    return None
+    return
 
 
 def set_state_attributes(state_code, economy_type, priorities, updated_by):

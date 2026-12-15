@@ -2,7 +2,7 @@
 import os
 
 import config
-from core import data_loader, database
+from core import data_loader, database, logsafe
 
 
 def bootstrap(force=False):
@@ -30,8 +30,8 @@ def bootstrap(force=False):
 
     try:
         df = data_loader.load_states()
-    except Exception as e:  # pragma: no cover
-        warnings.append(f"Failed to load dataset: {e}")
+    except Exception as e:  # noqa: BLE001  # pragma: no cover — reported, never fatal here
+        warnings.append(logsafe.scrub(f"Failed to load dataset: {e}"))
         return {"ok": False, "warnings": warnings}
 
     n = len(df)
@@ -51,8 +51,8 @@ def bootstrap(force=False):
         chunks = framework_content.as_corpus()
         if not chunks:
             warnings.append("Framework corpus is empty — Copilot will be limited.")
-    except Exception as e:  # pragma: no cover
-        warnings.append(f"Framework content error: {e}")
+    except Exception as e:  # noqa: BLE001  # pragma: no cover — Copilot is optional
+        warnings.append(logsafe.scrub(f"Framework content error: {e}"))
 
     # Report Copilot source documents (PDFs/TXT/MD in data/framework/).
     try:
@@ -68,7 +68,7 @@ def bootstrap(force=False):
         else:
             warnings.append(f"Copilot indexing {ps['count']} document(s), "
                             f"{ps['chunks']} chunk(s) from data/framework/.")
-    except Exception as e:  # pragma: no cover
-        warnings.append(f"PDF ingest error: {e}")
+    except Exception as e:  # noqa: BLE001  # pragma: no cover — Copilot is optional
+        warnings.append(logsafe.scrub(f"PDF ingest error: {e}"))
 
     return {"ok": True, "schema_ok": True, "states": n, "warnings": warnings}

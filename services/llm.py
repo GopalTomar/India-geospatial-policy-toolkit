@@ -21,6 +21,7 @@ from sqlalchemy import func, select
 import config
 from core.database import session_scope
 from core.models import LlmCache, LlmCall, utcnow
+from services import authz
 
 PROMPT_VERSION = "1"
 TIMEOUT_S = 30
@@ -174,11 +175,16 @@ def _status(exc) -> int | None:
                                                          "status_code", None)
 
 
+# purpose -> the permission an actor needs to spend budget on it
+PURPOSE_ACTION = {"polish": "llm.polish", "copilot": "copilot.query"}
+
+
 def complete(actor, purpose: str, system: str, user: str, *, json_mode: bool = False
              ) -> Completion:
     """One completion within the budget, or LlmUnavailable. Cached results cost nothing.
 
     The caller must fact-check the text and call cache_put only for accepted output."""
+    authz.require(actor, PURPOSE_ACTION.get(purpose, "unknown"))
     st = config.get_settings()
     uid = getattr(actor, "user_id", None)
     if not st.llm_enabled:

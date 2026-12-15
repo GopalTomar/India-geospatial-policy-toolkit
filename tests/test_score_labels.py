@@ -13,7 +13,6 @@ from services import scoring as S
 from services import workflow as W
 from services.scoring import DimensionScore
 from tests.test_deliverables import AT, ready  # noqa: F401
-from tests.test_questionnaire_v2 import people  # noqa: F401
 
 ROOT = Path(__file__).resolve().parents[1]
 LABEL = "Claimed score — based on reported answers, not yet evidenced"
@@ -35,7 +34,7 @@ def test_evidenced_score_only_for_dimensions_that_pass():
         assert S.evidenced_text(d.evidenced_shown) == "insufficient evidence"
 
 
-def test_report_labels_every_claimed_score(ready):  # noqa: F811
+def test_report_labels_every_claimed_score(ready):
     aid, _ = ready
     pkg = W.live_package(aid)
     text = D.assessment_report(pkg).text()
@@ -49,7 +48,7 @@ def test_report_labels_every_claimed_score(ready):  # noqa: F811
     assert "Evidenced composite (0–100) | insufficient evidence" in text
 
 
-def test_package_json_scores_and_no_user_ids(ready):  # noqa: F811
+def test_package_json_scores_and_no_user_ids(ready):
     aid, p = ready
     W.confirm(p["rep"], aid, W.CONFIRM_TEXT, True)
     pf = D.generate(p["ana"], aid, "confirmed", AT)
@@ -68,7 +67,7 @@ def test_package_json_scores_and_no_user_ids(ready):  # noqa: F811
         assert f'"{uid}"' not in raw
 
 
-def test_revision_history_has_role_and_department_not_name(ready):  # noqa: F811
+def test_revision_history_has_role_and_department_not_name(ready):
     aid, p = ready
     W.confirm(p["rep"], aid, W.CONFIRM_TEXT, True)
     v = W.versions(p["rep"], aid)[0]

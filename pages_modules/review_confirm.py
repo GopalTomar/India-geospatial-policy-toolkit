@@ -262,7 +262,7 @@ def _stage_download(actor, aid):
     st.download_button(f"Download everything ({pf.zip_name})", pf.zip_bytes, pf.zip_name,
                        MIME["zip"], key=f"dl_zip_{aid}", type="primary",
                        on_click=_record, args=(actor, aid, pf, pf.zip_name))
-    for n, (key, title, exts) in enumerate(D.DELIVERABLES, 1):
+    for n, (_key, title, exts) in enumerate(D.DELIVERABLES, 1):
         cols = st.columns([3] + [1] * len(exts))
         cols[0].markdown(f"**{n}. {md(title)}**")
         for c, ext in zip(cols[1:], exts, strict=True):

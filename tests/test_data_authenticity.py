@@ -1,5 +1,6 @@
 """Data-completeness & authenticity checks for the seed dataset."""
 import pandas as pd
+
 import config
 
 NA = ["NULL", "", "nan", "NaN"]
@@ -38,7 +39,7 @@ def test_sdg_complete_numeric_with_source():
     assert (df["sdg_source"] == "NITI Aayog SDG India Index 2023-24").all()
     assert df["sdg_year"].notna().all()
     # Known official anchors must match exactly.
-    by = dict(zip(df["state_name"], df["sdg_score"]))
+    by = dict(zip(df["state_name"], df["sdg_score"], strict=True))
     for name, score in {"Kerala": 79, "Uttarakhand": 79, "Bihar": 57,
                         "Assam": 65, "Chandigarh": 77, "Ladakh": 65}.items():
         assert by[name] == score, f"{name} SDG should be {score}"

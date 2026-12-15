@@ -8,7 +8,6 @@ from core import questionnaire as Q
 from services import gaps as G
 from services import legal_register as L
 from services import scoring as S
-from tests.test_questionnaire_v2 import people  # noqa: F401
 
 q = Q.get()
 R = content.requirements()
@@ -68,7 +67,7 @@ def test_mixed_absence_is_partial_and_quote_is_carried():
     assert p.quoted_state_text == "2.3: “Standards order”"
 
 
-def test_register_service(people):  # noqa: F811
+def test_register_service(people):
     from services import assessments as A
     from services import evidence as E
     from services.authz import PermissionDenied
@@ -114,7 +113,7 @@ def test_register_service(people):  # noqa: F811
     assert by["R10"].display_status == "Conflicting"  # reviewer-only status is kept
 
 
-def test_set_status_invalidates_confirmation(people):  # noqa: F811
+def test_set_status_invalidates_confirmation(people):
     from core.database import session_scope
     from core.models import AssessmentVersion, utcnow
     from services import assessments as A

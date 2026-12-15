@@ -148,10 +148,10 @@ class SupabaseStorage:
     def put(self, key: str, data: bytes, mime: str) -> None:
         try:
             self._bucket_api().upload(key, data, {"content-type": mime, "upsert": "false"})
-        except Exception as exc:  # an existing object with this key has identical content
+        except Exception as exc:  # noqa: BLE001 — storage client errors vary by version
             if "exists" in str(exc).lower() or "duplicate" in str(exc).lower():
-                return
-            raise RuntimeError("The file could not be stored. Try again.") from None
+                return  # an existing object with this key has identical content
+            raise UploadError("The file could not be stored. Try again.") from None
 
     def get(self, key: str) -> bytes:
         return self._bucket_api().download(key)

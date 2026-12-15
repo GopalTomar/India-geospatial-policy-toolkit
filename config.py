@@ -22,8 +22,8 @@ try:  # optional local convenience
     from dotenv import load_dotenv
 
     load_dotenv()
-except Exception:  # pragma: no cover - dotenv absent
-    pass
+except ImportError:  # pragma: no cover - dotenv absent (it is optional)
+    load_dotenv = None
 
 # ---------------------------------------------------------------------------
 # Paths (pathlib; Windows-safe)
@@ -45,7 +45,7 @@ FRAMEWORK_DIR = str(BASE_PATH / "data" / "framework")
 PDF_CHUNK_CHARS = 900
 PDF_CHUNK_OVERLAP = 150
 
-NULL_TOKEN = "NULL"
+NULL_TOKEN = "NULL"  # noqa: S105 — the literal word NULL in seed CSVs, not a secret
 
 # Local-development defaults (never used in production: self_check forbids SQLite).
 LOCAL_DATABASE_URL = "sqlite:///" + (BASE_PATH / "data" / "app.db").as_posix()
@@ -102,7 +102,7 @@ def _secrets_lookup(key: str):
         if key in st.secrets:
             value = st.secrets[key]
             return None if value is None else str(value)
-    except Exception:
+    except Exception:  # noqa: BLE001 — no secrets file / not under Streamlit: use the env
         return None
     return None
 

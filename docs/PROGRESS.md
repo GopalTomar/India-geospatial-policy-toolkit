@@ -30,7 +30,7 @@ workstream at a time; `pytest -q` after each; commit and push the branch when gr
 | WS-N | LLM (Groq), fact check and budgets | Done | WS-N commit | 352 passed, 1 skipped |
 | WS-O | Seed data and authenticity | Done | WS-O commit | 358 passed, 1 skipped |
 | WS-P | UI/UX | Done | WS-P commit | 365 passed, 1 skipped |
-| WS-Q | Security | Not started | | |
+| WS-Q | Security | Done | WS-Q commit | 380 passed, 1 skipped; ruff, bandit (-ll), pip-audit clean |
 | WS-R | Tests and CI | Not started | | |
 | WS-S | Documentation and deployment | Not started | | |
 | Part 5 | Acceptance scenario | Not started | | |
@@ -148,6 +148,10 @@ workstream at a time; `pytest -q` after each; commit and push the branch when gr
 - WS-P: new pages My assessments (progress, gap decisions, disputes, confirmation chip, evidence by dimension, shortcuts) and Registers (deliverable 4 on screen). Evidence meter per dimension on the questionnaire page. Status chips (ui/components.py) always show text plus a symbol; colour pairs meet WCAG AA 4.5:1 (tested). Empty states for no assessments and empty registers.
 - WS-P: escaping — every value interpolated into unsafe_allow_html is escaped (core/toolkit.py helpers, chips); user text shown through Markdown (evidence titles, issuers, excerpts, URLs, register system names) uses the Markdown escaper. The India map uses st.iframe (st.components.v1.html is deprecated in Streamlit 1.68); its HTML is built only from repository data.
 - WS-P: fixed a pre-existing crash: the roadmap page raised PermissionDenied for roles without preview.view (administrators); it now shows an explanation, like the other pages.
+- WS-Q: authorisation — a test parses every public service function that takes `actor` and fails unless it calls `authz.require` (directly or through a helper it hands the actor to); the few exemptions are listed with reasons (telemetry, post-change recheck, AI availability). Runtime tests: anonymous, pending and other-State actors are refused on every scoped read and write. Two gaps found and closed: recording a download (`deliverables.record_download`) and spending AI budget (`llm.complete`) now check permissions.
+- WS-Q: secrets — `core/logsafe.py` redacts configured secret values and secret-shaped strings (JWTs, Groq/Supabase/Brevo keys, passwords in connection URLs) from every log record and traceback; in production an unexpected page error shows only a short reference, details go to the redacted log; `.streamlit/config.toml` sets `showErrorDetails = "none"` and `maxUploadSize = 10`. Pages show `str(exc)` only for the app's own exception types (tested). The service-role key is never referenced in UI code (tested). No string-built SQL (tested).
+- WS-Q: pinned `requirements.txt` (runtime) and `requirements-dev.txt` (pytest, pytest-cov, ruff, bandit, pip-audit); `streamlit-folium` removed (no longer used). `ruff.toml` added; style-only rules are not adopted and are listed in the file. Every broad `except Exception` is either narrowed or documented with a reason and logged. Bandit fixes: MD5 for the corpus signature marked `usedforsecurity=False`; the GeoJSON fallback download is restricted to its fixed https URL.
+- WS-Q: test fixture `people` moved to tests/conftest.py (ruff removed the "unused" import that tests relied on).
 
 ## Owner decisions at the WS-M checkpoint (15 Dec 2026)
 1. A confirmed version shows both "FINAL DRAFT — not an approved policy" and "DRAFT – contains unverified items" while any statement rests on unverified answers or a [DATA REQUIRED] box remains.

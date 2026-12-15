@@ -4,11 +4,14 @@ State Geospatial Policy Toolkit — application shell.
 Signed-in State/UT representatives answer the questionnaire with evidence; the toolkit
 turns confirmed, evidence-backed answers into a six-deliverable policy package.
 """
+import logging
+import secrets
+
 import streamlit as st
 
 import bootstrap
 import config
-from core import toolkit
+from core import logsafe, toolkit
 from pages_modules import admin as admin_page
 from pages_modules import assessment as assessment_page
 from pages_modules import (
@@ -60,6 +63,7 @@ def _boot():
 def startup_gate():
     """Stop with an error screen if the deployment is misconfigured (names only)."""
     settings = config.get_settings()
+    logsafe.install(settings)
     errors = config.self_check(settings)
     if errors:
         st.error("The toolkit cannot start because its configuration is incomplete or unsafe. "
@@ -73,6 +77,21 @@ def startup_gate():
             "font-weight:700'>LOCAL DEVELOPMENT MODE — sign-in bypass is ON. "
             "Never use this setting in production.</div>", unsafe_allow_html=True)
     return settings
+
+
+def render_page(settings, page: str) -> None:
+    """Run one page. In production an unexpected error shows a scrubbed message with a
+    reference; the details go only to the (redacted) server log."""
+    if settings.is_local:
+        PAGES[page]()
+        return
+    try:
+        PAGES[page]()
+    except Exception:
+        ref = secrets.token_hex(4)
+        logging.getLogger(__name__).exception("Unhandled error on page %s (ref %s)", page, ref)
+        st.error("Something went wrong on this page. Your saved work is safe. "
+                 f"If it happens again, tell the administrator the reference {ref}.")
 
 
 def main():
@@ -114,11 +133,11 @@ def main():
         try:
             from core import rag
             rag.rebuild()
-        except Exception:
-            pass
+        except (OSError, ValueError, RuntimeError):
+            logging.getLogger(__name__).warning("Knowledge base rebuild failed", exc_info=True)
         st.rerun()
 
-    PAGES[page]()
+    render_page(settings, page)
     st.caption(f"State Geospatial Policy Toolkit v{config.__version__}")
 
 

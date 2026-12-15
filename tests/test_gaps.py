@@ -193,4 +193,3 @@ def test_data_request_sync(people):
         assert d.status == "closed"
 
 
-from tests.test_questionnaire_v2 import people

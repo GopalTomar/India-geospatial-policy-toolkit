@@ -264,7 +264,7 @@ COLUMNS = ["state_name","state_code","administrative_type","population","populat
 def density(pop, area):
     try:
         return round(pop / area)
-    except Exception:
+    except (TypeError, ValueError, ZeroDivisionError):
         return NULL
 
 

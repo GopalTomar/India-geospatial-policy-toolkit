@@ -22,6 +22,10 @@
 - Optional AI (Groq `openai/gpt-oss-120b`, server-side key): per-section wording polish with
   a fact check and the State's acceptance, and Policy Copilot answers that cite framework
   passages; daily, per-user and per-minute budgets with full template fallback.
+- Navigation stepper (Assess → Gaps and selection → Preview → Confirm → Downloads) with status
+  in words, My assessments and Registers pages, evidence meters and accessible status chips.
+- Security hardening: authorisation checks on every service function (tested), redaction of
+  secrets in logs, scrubbed error screens, pinned dependencies, ruff/bandit/pip-audit clean.
 
 ### Removed
 - The v1 24-question self-rated readiness assessment (`READINESS_QUESTIONS`) and its

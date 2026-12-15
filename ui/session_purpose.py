@@ -1,6 +1,8 @@
 """One-click purpose confirmation at the start of each signed-in session."""
 from __future__ import annotations
 
+import logging
+
 import streamlit as st
 
 from services import users
@@ -41,5 +43,6 @@ def _start_session(user, purpose):
 
         sid = telemetry.start_session(user, purpose, telemetry.request_meta())
         st.session_state["session_log_id"] = sid
-    except Exception:
+    except Exception:  # noqa: BLE001 — telemetry must never block the session
+        logging.getLogger(__name__).warning("Could not start the session log")
         st.session_state["session_log_id"] = None

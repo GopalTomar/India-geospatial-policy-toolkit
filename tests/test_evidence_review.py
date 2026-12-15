@@ -8,7 +8,6 @@ from core.models import Dispute, Evidence, User
 from services import assessments as A
 from services import evidence as E
 from services.authz import PermissionDenied
-from tests.test_questionnaire_v2 import LOCAL, _pdf, people  # noqa: F401  (fixture)
 
 
 @pytest.fixture

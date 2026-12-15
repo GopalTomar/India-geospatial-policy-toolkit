@@ -20,7 +20,7 @@ BRIEF_TABLES = {
 
 def test_migrations_create_every_model_table(fresh_db):
     tables = set(inspect(fresh_db).get_table_names())
-    assert BRIEF_TABLES <= tables
+    assert tables >= BRIEF_TABLES
     assert set(Base.metadata.tables) <= tables
     assert database.is_up_to_date()
 
@@ -43,19 +43,16 @@ def test_audit_log_is_append_only(fresh_db):
     with session_scope() as s:
         s.add(AuditLog(actor_id="u1", action="update", entity="response", entity_id="1",
                        field="value", old=None, new="x"))
-    with pytest.raises(DatabaseError):
-        with session_scope() as s:
-            s.execute(text("UPDATE audit_log SET field='y'"))
-    with pytest.raises(DatabaseError):
-        with session_scope() as s:
-            s.execute(text("DELETE FROM audit_log"))
+    with pytest.raises(DatabaseError), session_scope() as s:
+        s.execute(text("UPDATE audit_log SET field='y'"))
+    with pytest.raises(DatabaseError), session_scope() as s:
+        s.execute(text("DELETE FROM audit_log"))
 
 
 def test_foreign_keys_enforced(fresh_db):
-    with pytest.raises(IntegrityError):
-        with session_scope() as s:
-            s.add(Response(assessment_id=999, item_id="1.1", respondent_id="u",
-                           answer_state="answered", value="x"))
+    with pytest.raises(IntegrityError), session_scope() as s:
+        s.add(Response(assessment_id=999, item_id="1.1", respondent_id="u",
+                       answer_state="answered", value="x"))
 
 
 def test_url_normalisation():

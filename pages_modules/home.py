@@ -31,7 +31,7 @@ def render():
                   "questionnaire.", "Nothing.", "Plain definitions.", "Open the glossary",
                   "glossary"))
     cols = st.columns(len(cards))
-    for col, card in zip(cols, cards):
+    for col, card in zip(cols, cards, strict=True):
         with col:
             toolkit.action_card(*card)
     st.divider()

@@ -19,7 +19,7 @@ def available_states(settings: config.Settings | None = None) -> list[tuple[str,
     """(code, name) pairs, sorted by name; Testland appended in local mode only."""
     settings = settings or config.get_settings()
     df = data_loader.load_states()
-    pairs = sorted(zip(df["state_code"], df["state_name"]), key=lambda p: p[1])
+    pairs = sorted(zip(df["state_code"], df["state_name"], strict=True), key=lambda p: p[1])
     if settings.is_local:
         pairs.append((TESTLAND_CODE, TESTLAND_NAME))
     return pairs

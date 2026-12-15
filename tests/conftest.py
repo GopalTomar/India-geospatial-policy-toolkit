@@ -46,3 +46,31 @@ def fresh_db(tmp_path):
     yield database.engine()
     database.engine().dispose()
     database.init_engine(previous)
+
+
+def _local_settings():
+    return config.load_settings({"APP_ENV": "local", "ADMIN_EMAILS": "admin@example.org"})
+
+
+@pytest.fixture
+def people(fresh_db, tmp_path):
+    """Fictional Testland users, one per role, all approved for TL (admin: adm)."""
+    from core import storage
+    from services import users
+    storage.set_store(storage.LocalStorage(tmp_path / "store"))
+
+    def onboard(uid, email, role, state):
+        f = users.OnboardingForm("Person " + uid, "Officer", "Testland Dept", None, state,
+                                 "Research", None, role, True)
+        return users.submit_onboarding(uid, email, f, _local_settings())
+    adm = users.actor_for(onboard("adm", "admin@example.org", "analyst", "OTHER"))
+    for uid, email, role in (("ana", "analyst@example.org", "analyst"),
+                             ("rep", "rep.tl@example.org", "state_representative"),
+                             ("rep2", "rep2.tl@example.org", "state_representative"),
+                             ("rev", "reviewer.tl@example.org", "reviewer"),
+                             ("view", "viewer.tl@example.org", "viewer")):
+        onboard(uid, email, role, "TL")
+        users.decide(adm, uid, True, scope_states=["TL"])
+    get = lambda uid: users.actor_for(users.get_user(uid))
+    yield {k: get(k) for k in ("ana", "rep", "rep2", "rev", "view")} | {"adm": adm}
+    storage.set_store(None)

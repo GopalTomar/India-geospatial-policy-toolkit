@@ -10,11 +10,10 @@ from services import legal_register as L
 from services import textguards as T
 from services import workflow as W
 from services.authz import PermissionDenied
-from tests.test_questionnaire_v2 import people  # noqa: F401
 
 
 @pytest.fixture
-def ready(people):  # noqa: F811
+def ready(people):
     aid = A.create_assessment(people["ana"], "TL")
     rep = people["rep"]
     A.save_answer(rep, aid, "1.1", "answered", "No agency or cell exists")

@@ -675,6 +675,8 @@ def generate(actor, assessment_id: int, source: str = "confirmed",
 
 def record_download(actor, assessment_id: int, pf: PackageFiles, name: str) -> None:
     """Store only the hash and metadata of what was downloaded."""
+    state = W._state(assessment_id)
+    authz.require(actor, "deliverable.download", state)
     data = pf.zip_bytes if name == pf.zip_name else pf.files[name]
     fmt = name.rsplit(".", 1)[-1][:8]
     with session_scope() as s:
@@ -683,4 +685,4 @@ def record_download(actor, assessment_id: int, pf: PackageFiles, name: str) -> N
                      size_bytes=len(data), label=pf.label[:64],
                      created_by=getattr(actor, "user_id", None)))
     telemetry.log_event(actor, "deliverable_exported", "assessment", assessment_id,
-                        W._state(assessment_id), meta={"fmt": fmt, "version": pf.version_no or 0})
+                        state, meta={"fmt": fmt, "version": pf.version_no or 0})

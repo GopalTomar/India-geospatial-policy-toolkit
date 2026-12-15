@@ -10,7 +10,6 @@ from services import policy_builder as P
 from services import roadmap as R
 from services import textguards as T
 from tests.test_policy_builder import WHEN, ev, scenario
-from tests.test_questionnaire_v2 import people  # noqa: F401
 
 q = Q.get()
 
@@ -125,7 +124,7 @@ def test_order_flag_without_order_text():
         assert a.relevant_authority_type
 
 
-def test_build_roadmap_service(people):  # noqa: F811
+def test_build_roadmap_service(people):
     from services import assessments as A
     aid = A.create_assessment(people["ana"], "TL")
     A.save_answer(people["rep"], aid, "1.1", "answered", "No agency or cell exists")

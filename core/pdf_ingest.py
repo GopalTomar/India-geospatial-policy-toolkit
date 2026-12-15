@@ -35,14 +35,14 @@ def corpus_signature():
             parts.append(f"{p}:{stt.st_size}:{int(stt.st_mtime)}")
         except OSError:
             continue
-    return hashlib.md5("|".join(parts).encode()).hexdigest()
+    return hashlib.md5("|".join(parts).encode(), usedforsecurity=False).hexdigest()
 
 
 def pypdf_available():
     try:
         import pypdf  # noqa: F401
         return True
-    except Exception:
+    except ImportError:
         return False
 
 
@@ -50,19 +50,19 @@ def _read_text(path):
     ext = os.path.splitext(path)[1].lower()
     if ext in (".txt", ".md"):
         try:
-            with open(path, "r", encoding="utf-8", errors="ignore") as f:
+            with open(path, encoding="utf-8", errors="ignore") as f:
                 return [(0, f.read())]
-        except Exception:
+        except OSError:
             return []
     if ext == ".pdf":
         try:
             from pypdf import PdfReader
-        except Exception:
+        except ImportError:
             return []
         try:
             reader = PdfReader(path)
             return [(i, (pg.extract_text() or "")) for i, pg in enumerate(reader.pages, 1)]
-        except Exception:
+        except Exception:  # noqa: BLE001 — a damaged PDF is skipped, not fatal
             return []
     return []
 

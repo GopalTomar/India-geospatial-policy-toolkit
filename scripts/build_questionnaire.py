@@ -103,7 +103,7 @@ def split_type_line(line: str) -> dict:
     out = {"printed_type": line, "ask_if_text": None, "follow_up": None, "help": []}
     head, _, rest = line.partition(" · Ask if: ")
     if rest:
-        cond, dot, after = rest.partition(". ")
+        cond, _dot, after = rest.partition(". ")
         out["ask_if_text"] = cond.rstrip(".")
         if after:
             out["help"].append(after.strip())

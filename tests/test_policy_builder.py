@@ -8,7 +8,6 @@ from core import questionnaire as Q
 from services import gaps as G
 from services import policy_builder as P
 from services import textguards as T
-from tests.test_questionnaire_v2 import people  # noqa: F401
 
 q = Q.get()
 WHEN = datetime(2026, 12, 15, 10, 0)
@@ -183,7 +182,7 @@ def test_deterministic_numbering_mode_and_no_amounts():
             assert p.item_ids
 
 
-def test_build_policy_service(people):  # noqa: F811
+def test_build_policy_service(people):
     from services import assessments as A
     from services.authz import PermissionDenied
     aid = A.create_assessment(people["ana"], "TL")

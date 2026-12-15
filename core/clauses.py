@@ -78,7 +78,7 @@ def _validate_template(cid: str, t: str, q, srcs) -> None:
     stripped = SLOT_RE.sub("", t)
     if "{" in stripped or "}" in stripped:
         raise ValueError(f"{cid}: malformed slot in {t!r}")
-    for name, kind, arg in slots(t):
+    for _name, kind, arg in slots(t):
         if kind == "state":
             continue
         if kind not in SLOT_KINDS:

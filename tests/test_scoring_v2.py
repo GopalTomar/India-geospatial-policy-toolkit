@@ -222,7 +222,7 @@ def test_rubric_validation_catches_mistakes(tmp_path):
         S.load_rubric(p)
 
 
-def test_service_entry_point(people):  # noqa: F811
+def test_service_entry_point(people):
     from services import assessments as A
     from services import evidence as E
     aid = A.create_assessment(people["ana"], "TL")
@@ -233,10 +233,9 @@ def test_service_entry_point(people):  # noqa: F811
     E.verify(people["rev"], e)
     r = S.score_assessment(people["view"], aid)
     assert r.items["1.1"].evidence_status == "verified" and r.items["1.1"].score == 4
+    from services import states, users
     from services.authz import PermissionDenied
-    from services import users
     from tests.test_questionnaire_v2 import LOCAL
-    from services import states
     other = next(c for c, _ in states.available_states(LOCAL) if c != "TL")
     f = users.OnboardingForm("X", "Officer", "Dept", None, other, "Research", None,
                              "state_representative", True)
@@ -246,4 +245,3 @@ def test_service_entry_point(people):  # noqa: F811
         S.score_assessment(users.actor_for(users.get_user("mh")), aid)
 
 
-from tests.test_questionnaire_v2 import people  # noqa: E402,F401

@@ -14,7 +14,7 @@ workstream at a time; `pytest -q` after each; commit and push the branch when gr
 | Setup | Specs → Markdown, branch, plan | Done | a23e059 | 20 passed |
 | WS-A | Config, secrets, startup self-check | Done | WS-A commit | 41 passed |
 | WS-B | SQLAlchemy + Alembic, RLS | Done | WS-B commit | 47 passed, 1 skipped (RLS test needs TEST_DATABASE_URL) |
-| WS-C | Supabase OTP auth, approval, roles | Not started | | |
+| WS-C | Supabase OTP auth, approval, roles | Done | WS-C commit | 110 passed, 1 skipped |
 | WS-D | Usage tracking, admin dashboard, privacy | Not started | | |
 | WS-E | Questionnaire v2 engine | Not started | | |
 | ⏸ | **Checkpoint: owner reviews questionnaire YAML item by item** | | | |
@@ -56,6 +56,11 @@ workstream at a time; `pytest -q` after each; commit and push the branch when gr
 - WS-B: RLS migration also revokes table privileges from Supabase's `anon` and `authenticated` roles (defence in depth); the app connects as the owner, which RLS does not restrict.
 - WS-B: temporary table `legacy_v1_assessments` keeps the v1 pages working until they are retired; it is removed from migration 0001 before release (nothing has been deployed).
 - WS-B: `audit_log` stores assessment-content changes only, never users' personal data, so anonymisation never needs to edit it.
+
+- WS-C: download of deliverables is a read action, allowed to analyst, state_representative, reviewer and viewer within scope (the brief's matrix lists it under state_representative; reading the same content is allowed to the other scoped roles). Admin may read all States but has no write permission on State inputs.
+- WS-C: consultation comments are written by the State representative only, as in the matrix.
+- WS-C: a user who has submitted onboarding cannot resubmit; an admin decides. Rejected users see a message and may contact the administrator.
+- WS-C: when DEV_AUTH_BYPASS is on locally and ADMIN_EMAILS is empty, the fictional admin@example.org is the admin.
 
 ## Open questions
 - International best-practice cases: provide sources or remove?

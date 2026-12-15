@@ -10,6 +10,7 @@ import streamlit as st
 import bootstrap
 import config
 from core import toolkit
+from ui import auth_gate
 from pages_modules import (home, india_map, state_explorer, readiness,
                            policy_generator, copilot, comparison, entrepreneurship,
                            citizen_impact, legal_compliance, best_practices,
@@ -62,11 +63,15 @@ def startup_gate():
 
 def main():
     toolkit.inject_theme()
-    startup_gate()
+    settings = startup_gate()
     report = _boot()
     if not report.get("schema_ok", True):
         st.error(report["warnings"][0])
         st.stop()
+    actor = auth_gate.require_actor(settings)
+    if actor is None:
+        st.stop()
+    st.session_state["_actor"] = actor
 
     # Resolve current page (programmatic nav sets _nav).
     if "_nav" in st.session_state:
@@ -75,6 +80,7 @@ def main():
     if page not in PAGES:
         page = "home"
 
+    auth_gate.sidebar_account(actor)
     toolkit.sidebar_nav(page)
 
     if report.get("warnings"):

@@ -33,7 +33,7 @@ workstream at a time; `pytest -q` after each; commit and push the branch when gr
 | WS-Q | Security | Done | WS-Q commit | 380 passed, 1 skipped; ruff, bandit (-ll), pip-audit clean |
 | WS-R | Tests and CI | Done | WS-R commit | 385 passed, 1 skipped (Postgres RLS); coverage core+services 88% |
 | WS-S | Docs and deploy | Done | WS-S commit | 386 passed, 1 skipped; CI green incl. Docker image health check |
-| Part 5 | Acceptance scenario | Done (local, 11 of 11 pass; Supabase re-run not done: no credentials) | Part 5 commit | 387 passed, 1 skipped |
+| Part 5 | Acceptance scenario | Done (local, 11 of 11 pass; Supabase re-run not done: no credentials) | Part 5 commit | 388 passed, 1 skipped |
 | Part 6 | Checks, push, PR | Done — PR opened, not merged, not deployed | Part 5 commit | ruff, bandit, pip-audit clean; coverage 87.8% |
 
 ## Decisions
@@ -162,6 +162,7 @@ workstream at a time; `pytest -q` after each; commit and push the branch when gr
 - WS-S: the Postgres engine disables server-side prepared statements (`prepare_threshold=None`), so either Supabase pooler mode works.
 - WS-S: dates in services now come from `core.models.utctoday()` (UTC, follows the injected clock) instead of the server's local date; the golden package no longer depends on the day it runs (CI in UTC had failed against references generated in IST). Instrument dates up to one day ahead are accepted, because "today" in India can be tomorrow in UTC until 05:30 IST. The sample uses one fixed instant for every timestamp, so the golden text does not depend on how often the code reads the clock.
 - WS-S: Docker image not built locally (Docker Desktop not running); the CI `docker` job builds it and waits for the health check — passed on GitHub Actions.
+- Final check before the PR: the Best practices page did not yet carry the "summary — source not yet verified" label recorded as an assumption above. Fixed: international summaries are labelled on the page and in the Copilot's passage titles; the two Appendix A Indian precedents (Delhi GSDI Act 2011, AP G.O. Ms. No. 6 of 2026) are listed with their official URLs; the page states it is reference only and never a State's own evidence (tested).
 
 ## Owner decisions at the WS-M checkpoint (15 Dec 2026)
 1. A confirmed version shows both "FINAL DRAFT — not an approved policy" and "DRAFT – contains unverified items" while any statement rests on unverified answers or a [DATA REQUIRED] box remains.
@@ -214,7 +215,7 @@ process, so changed secrets take effect after an app reboot (as DEPLOYMENT.md sa
 - Tracked files scanned for email addresses and key-shaped strings: only deliberate fakes
   on example.org / example.com in tests.
 - `ruff check .` clean; `bandit -ll` no medium/high issues; `pip-audit -r requirements.txt`
-  no known vulnerabilities; `pytest` 387 passed, 1 skipped (Postgres RLS, needs
+  no known vulnerabilities; `pytest` 388 passed, 1 skipped (Postgres RLS, needs
   TEST_DATABASE_URL); coverage of core + services 87.8%.
 - CI green on GitHub Actions (checks and Docker image health check).
 - All commits authored by Gopal Tomar (no-reply address); no AI attribution lines.

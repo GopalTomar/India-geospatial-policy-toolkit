@@ -42,6 +42,10 @@ CITIZEN_USE_CASES = [
     ("Welfare targeting", "Spatial targeting and saturation tracking of schemes."),
 ]
 
+# International case summaries carried over from v1. They have no documented source yet:
+# shown only with UNVERIFIED_LABEL, never used as a State's evidence.
+UNVERIFIED_LABEL = "Summary — source not yet verified"
+
 BEST_PRACTICES = [
     ("United Kingdom — Geospatial Commission", "National strategy + economic-value focus; coordinated data ownership.",
      "A central coordinating body unlocks cross-sector value."),
@@ -109,7 +113,8 @@ def as_corpus():
     for name, desc in CITIZEN_USE_CASES:
         chunks.append((f"Citizen use case — {name}", desc))
     for name, summary, lesson in BEST_PRACTICES:
-        chunks.append((f"Best practice — {name}", f"{summary} Key lesson: {lesson}"))
+        chunks.append((f"Best practice — {name} ({UNVERIFIED_LABEL.lower()})",
+                       f"{summary} Key lesson: {lesson}"))
     for tier, horizons in ROADMAP_TIERS.items():
         for horizon, items in horizons.items():
             chunks.append((f"Roadmap — {tier} {horizon}", "; ".join(items)))

@@ -1,5 +1,6 @@
 """WS-P: navigation stepper, role-filtered sidebar, accessible chips, escaping."""
 from datetime import UTC, datetime
+from pathlib import Path
 
 from services import workflow as W
 from ui import components as C
@@ -81,3 +82,21 @@ def test_progress_matches_meter(people):
     pr = W.progress(people["view"], aid)
     assert pr.meter.answered == 1 and sum(m.answered for m in pr.by_dimension.values()) == 1
     assert pr.meter.asked == sum(m.asked for m in pr.by_dimension.values())
+
+
+def test_best_practices_page_labels_unsourced_cases_and_links_sources():
+    from streamlit.testing.v1 import AppTest
+
+    from core import content, framework_content
+    root = Path(__file__).resolve().parents[1].as_posix()
+    at = AppTest.from_string(f"import sys\nsys.path.insert(0, {root!r})\n"
+                             "from pages_modules import best_practices\n"
+                             "best_practices.render()\n")
+    at.run(timeout=60)
+    assert not at.exception
+    text = " ".join(e.value for e in [*at.markdown, *at.caption])
+    for src in content.best_practice_sources():
+        assert src["url"].startswith("https://") and src["url"] in text
+    assert text.count(framework_content.UNVERIFIED_LABEL) >= len(framework_content.BEST_PRACTICES)
+    chunks = [t for t, _ in framework_content.as_corpus() if t.startswith("Best practice")]
+    assert chunks and all("source not yet verified" in t for t in chunks)

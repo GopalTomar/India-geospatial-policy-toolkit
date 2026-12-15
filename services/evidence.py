@@ -106,7 +106,13 @@ def add_evidence(actor, assessment_id: int, item_id: str, evidence_type: str,
         eid, state_code = ev.id, a.state_code
     telemetry.log_event(actor, "evidence_uploaded", "evidence", eid, state_code,
                         meta={"item": item_id, "file": checked is not None})
+    _recheck(actor, assessment_id, f"Evidence added ({item_id})")
     return eid
+
+
+def _recheck(actor, assessment_id: int, reason: str) -> None:
+    from services import workflow
+    workflow.recheck(actor, assessment_id, reason)
 
 
 def _as_dict(e: Evidence) -> dict:
@@ -128,6 +134,12 @@ def list_evidence(actor, assessment_id: int, item_id: str | None = None) -> list
         if a is None:
             raise EvidenceError("Assessment not found.")
         authz.require(actor, "assessment.read", a.state_code)
+    return evidence_rows(assessment_id, item_id)
+
+
+def evidence_rows(assessment_id: int, item_id: str | None = None) -> list[dict]:
+    """Internal (no authorisation): callers must have authorised the read already."""
+    with session_scope() as s:
         q = select(Evidence).where(Evidence.assessment_id == assessment_id)
         if item_id:
             q = q.where(Evidence.item_id == item_id)
@@ -219,9 +231,10 @@ def verify(actor, evidence_id: int, review_by: date | None = None) -> dict:
         e.review_by = review_by or date.today() + timedelta(days=REVIEW_PERIOD_DAYS)
         audit.record(s, actor.user_id, "verify", "evidence", e.id, field="status", old=old,
                      new={"status": e.status, "confidence": e.confidence})
-        result, state_code, item_id = _as_dict(e), a.state_code, e.item_id
+        result, state_code, item_id, aid = _as_dict(e), a.state_code, e.item_id, a.id
     telemetry.log_event(actor, "evidence_verified", "evidence", evidence_id, state_code,
                         meta={"item": item_id, "confidence": result["confidence"]})
+    _recheck(actor, aid, f"Evidence verified ({item_id})")
     return result
 
 
@@ -239,9 +252,10 @@ def return_evidence(actor, evidence_id: int, note: str) -> dict:
         e.return_note, e.returned_by, e.returned_at = note, actor.user_id, utcnow()
         audit.record(s, actor.user_id, "return", "evidence", e.id, field="return_note",
                      new={"note": note})
-        result, state_code, item_id = _as_dict(e), a.state_code, e.item_id
+        result, state_code, item_id, aid = _as_dict(e), a.state_code, e.item_id, a.id
     telemetry.log_event(actor, "evidence_returned", "evidence", evidence_id, state_code,
                         meta={"item": item_id})
+    _recheck(actor, aid, f"Evidence returned ({item_id})")
     return result
 
 

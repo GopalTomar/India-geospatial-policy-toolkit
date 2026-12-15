@@ -250,7 +250,13 @@ def current_gaps(actor, assessment_id: int) -> list[GapResult]:
     from services import evidence as E
 
     answers = A.answer_set(actor, assessment_id)  # authorises assessment.read
-    gaps = compute_gaps(Q.get(), rules(), answers, E.list_evidence(actor, assessment_id))
+    return gaps_with_selections(assessment_id, answers, E.evidence_rows(assessment_id))
+
+
+def gaps_with_selections(assessment_id: int, answers: Q.AnswerSet,
+                         evidence: list[dict]) -> list[GapResult]:
+    """Internal (no authorisation)."""
+    gaps = compute_gaps(Q.get(), rules(), answers, evidence)
     with session_scope() as s:
         _sync_rows(s, assessment_id, gaps)
         sel = _selections(s, assessment_id)
@@ -292,10 +298,11 @@ def select_gap(actor, assessment_id: int, code: str, row_key: str, selected: boo
         audit.record(s, actor.user_id, "select", "gap_selection", row.id, field=code,
                      old=old, new={"selected": selected, "note": note})
         from services import workflow
-        workflow.invalidate(s, assessment_id, f"Gap selection changed ({code})",
-                            actor_id=actor.user_id)
+        n = workflow.invalidate(s, assessment_id, f"Gap selection changed ({code})",
+                                actor_id=actor.user_id)
     telemetry.log_event(actor, "gap_selection_changed", "gap", code, state_code,
                         meta={"selected": selected})
+    workflow.log_invalidation(actor, assessment_id, n)
 
 
 @dataclass

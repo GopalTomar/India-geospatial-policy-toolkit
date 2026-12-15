@@ -193,48 +193,33 @@ class Register:
     notes: list[str] = field(default_factory=list)
 
 
-def _inputs(actor, assessment_id: int):
-    from services import assessments as A
-    from services import evidence as E
-    from services import gaps as G
+def proposals(answers, evidence, gaps) -> dict[str, Proposal]:
+    """Engine proposals for every requirement (pure)."""
     from services import scoring as S
-
-    answers = A.answer_set(actor, assessment_id)  # authorises assessment.read
-    evs = E.list_evidence(actor, assessment_id)
     q = Q.get()
-    report = S.compute(q, S.rubric(), answers, evs)
-    gaps = G.compute_gaps(q, G.rules(), answers, evs)
-    return q, answers, report, gaps, evs
+    report = S.compute(q, S.rubric(), answers, evidence)
+    return {rid: propose(req, q, answers, report, gaps, evidence)
+            for rid, req in content.requirements().items()}
 
 
-def register(actor, assessment_id: int, today: date | None = None) -> Register:
-    q, answers, report, gaps, evs = _inputs(actor, assessment_id)
+def assemble(props: dict[str, Proposal], saved: dict[str, dict],
+             today: date | None = None) -> Register:
+    """Pure: proposals + stored reviewer decisions → register. A stored confirmation of an
+    engine status no longer holds when the proposal has since changed."""
     reqs, srcs = content.requirements(), content.sources()
-    rows: list[RegisterRow] = []
-    with session_scope() as s:
-        seed_reference(s)
-        saved = {a.requirement_id: a for a in s.scalars(
-            select(Alignment).where(Alignment.assessment_id == assessment_id))}
-        for req in reqs.values():
-            p = propose(req, q, answers, report, gaps, evs)
-            a = saved.get(req.id)
-            stale = False
-            if a is None:
-                a = Alignment(assessment_id=assessment_id, requirement_id=req.id,
-                              proposed_status=p.status)
-            elif a.proposed_status != p.status:
-                # inputs changed: an earlier confirmation of an engine status no longer holds
-                if a.status is not None and a.status not in REVIEWER_ONLY:
-                    a.status, a.confirmed_by, a.confirmed_at = None, None, None
-                    stale = True
-                a.proposed_status = p.status
-            a.state_evidence_ids = p.evidence_ids
-            a.updated_at = utcnow()
-            s.add(a)
-            rows.append(RegisterRow(req, srcs[req.source_id], p, a.status, a.confirmed_by,
-                                    a.confirmed_at, a.reason,
-                                    a.quoted_state_text or p.quoted_state_text,
-                                    a.quoted_national_text, stale))
+    rows = []
+    for rid, req in reqs.items():
+        p, sv = props[rid], saved.get(rid) or {}
+        status = sv.get("status")
+        stale = bool(sv.get("stale"))
+        if status is not None and status not in REVIEWER_ONLY and \
+                sv.get("proposed_status") not in (None, p.status):
+            status, stale = None, True
+        rows.append(RegisterRow(req, srcs[req.source_id], p, status,
+                                sv.get("confirmed_by") if status else None,
+                                sv.get("confirmed_at") if status else None, sv.get("reason"),
+                                sv.get("quoted_state_text") or p.quoted_state_text,
+                                sv.get("quoted_national_text"), stale))
     counts = {st: 0 for st in STATUSES}
     for r in rows:
         counts[r.display_status] += 1
@@ -245,6 +230,56 @@ def register(actor, assessment_id: int, today: date | None = None) -> Register:
     legal += [r for r in rows if r.display_status == "Conflicting" and r not in legal]
     cited = sorted({r.requirement.source_id for r in rows})
     return Register(rows, counts, unresolved, legal, stale_sources(today, cited))
+
+
+def saved_decisions(assessment_id: int, props: dict[str, Proposal] | None = None) -> dict:
+    """Read (and, given fresh proposals, keep in step) the stored reviewer decisions."""
+    out = {}
+    with session_scope() as s:
+        seed_reference(s)
+        rows = {a.requirement_id: a for a in s.scalars(
+            select(Alignment).where(Alignment.assessment_id == assessment_id))}
+        for rid in content.requirements():
+            a = rows.get(rid)
+            stale = False
+            if props is not None:
+                p = props[rid]
+                if a is None:
+                    a = Alignment(assessment_id=assessment_id, requirement_id=rid,
+                                  proposed_status=p.status)
+                elif a.proposed_status != p.status:
+                    if a.status is not None and a.status not in REVIEWER_ONLY:
+                        a.status, a.confirmed_by, a.confirmed_at = None, None, None
+                        stale = True
+                    a.proposed_status = p.status
+                a.state_evidence_ids = p.evidence_ids
+                a.updated_at = utcnow()
+                s.add(a)
+            if a is not None:
+                out[rid] = {"status": a.status, "proposed_status": a.proposed_status,
+                            "reason": a.reason, "quoted_state_text": a.quoted_state_text,
+                            "quoted_national_text": a.quoted_national_text,
+                            "confirmed_by": a.confirmed_by, "confirmed_at": a.confirmed_at,
+                            "stale": stale}
+    return out
+
+
+def load_register(assessment_id: int, answers, evidence, gaps,
+                  today: date | None = None) -> Register:
+    """Internal (no authorisation)."""
+    props = proposals(answers, evidence, gaps)
+    return assemble(props, saved_decisions(assessment_id, props), today)
+
+
+def register(actor, assessment_id: int, today: date | None = None) -> Register:
+    from services import assessments as A
+    from services import evidence as E
+    from services import gaps as G
+
+    answers = A.answer_set(actor, assessment_id)  # authorises assessment.read
+    evs = E.evidence_rows(assessment_id)
+    gaps = G.compute_gaps(Q.get(), G.rules(), answers, evs)
+    return load_register(assessment_id, answers, evs, gaps, today)
 
 
 def set_status(actor, assessment_id: int, requirement_id: str, status: str, *,
@@ -289,7 +324,8 @@ def set_status(actor, assessment_id: int, requirement_id: str, status: str, *,
         audit.record(s, actor.user_id, "set_status", "alignment", al.id, field=requirement_id,
                      old=old, new={"status": status, "reason": reason})
         from services import workflow
-        workflow.invalidate(s, assessment_id, f"Legal register changed ({requirement_id})",
-                            actor_id=actor.user_id)
+        n = workflow.invalidate(s, assessment_id, f"Legal register changed ({requirement_id})",
+                                actor_id=actor.user_id)
     telemetry.log_event(actor, "legal_status_set", "requirement", requirement_id, state_code,
                         meta={"status": status})
+    workflow.log_invalidation(actor, assessment_id, n)

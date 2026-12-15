@@ -454,6 +454,16 @@ def build(inp: Inputs) -> PolicyDraft:
 
 
 def inputs_for(actor, assessment_id: int) -> Inputs:
+    with session_scope() as s:
+        a = s.get(Assessment, assessment_id)
+        if a is None:
+            raise ValueError("Assessment not found.")
+        authz.require(actor, "preview.view", a.state_code)
+    return load_inputs(assessment_id)
+
+
+def load_inputs(assessment_id: int) -> Inputs:
+    """Internal (no authorisation): callers must have authorised the read already."""
     from services import assessments as A
     from services import evidence as E
     from services import states
@@ -462,11 +472,10 @@ def inputs_for(actor, assessment_id: int) -> Inputs:
         a = s.get(Assessment, assessment_id)
         if a is None:
             raise ValueError("Assessment not found.")
-        authz.require(actor, "preview.view", a.state_code)
         state_code, mode = a.state_code, a.mode
-    answers = A.answer_set(actor, assessment_id)
-    evs = E.list_evidence(actor, assessment_id)
-    gaps = G.current_gaps(actor, assessment_id)
+    answers = A.load_answer_set(assessment_id)
+    evs = E.evidence_rows(assessment_id)
+    gaps = G.gaps_with_selections(assessment_id, answers, evs)
     ids = {x.respondent_id for x in answers.answers.values() if x.respondent_id}
     ids |= {x.respondent_id for rows in answers.rows.values() for x in rows.values()
             if x.respondent_id}

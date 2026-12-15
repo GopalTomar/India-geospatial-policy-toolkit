@@ -313,6 +313,13 @@ def render():
     if not can_write:
         st.info("You can read this assessment. Only the State representative can answer.")
     q = Q.get()
+    from pages_modules.review_confirm import confirmation_banner
+    confirmation_banner(actor, aid)
+    focus = st.session_state.pop("focus_item", None)
+    if focus in q.items:
+        it = q.items[focus]
+        st.info(f"From the policy preview: question {focus} is in tab {it.dimension} "
+                f"({q.dimensions[it.dimension]}). {it.text}")
     aset = A.answer_set(actor, aid)
     visible = Q.visible_items(q, aset)
     edited = A.last_edited(actor, aid)

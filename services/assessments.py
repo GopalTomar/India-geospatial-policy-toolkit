@@ -162,6 +162,12 @@ def answer_set(actor, assessment_id: int) -> Q.AnswerSet:
     with session_scope() as s:
         a = _get(s, assessment_id)
         authz.require(actor, "assessment.read", a.state_code)
+    return load_answer_set(assessment_id)
+
+
+def load_answer_set(assessment_id: int) -> Q.AnswerSet:
+    """Internal (no authorisation): callers must have authorised the read already."""
+    with session_scope() as s:
         return build_answer_set(_responses(s, assessment_id), _disputes(s, assessment_id))
 
 
@@ -218,7 +224,13 @@ def save_answer(actor, assessment_id: int, item_id: str, state: str, value=None,
         state_code = a.state_code
     telemetry.log_event(actor, "item_answered", "response", rid, state_code,
                         meta={"item": item_id})
+    _recheck(actor, assessment_id, f"Answer changed ({item_id})")
     return rid
+
+
+def _recheck(actor, assessment_id: int, reason: str) -> None:
+    from services import workflow
+    workflow.recheck(actor, assessment_id, reason)
 
 
 def new_register_row_key() -> str:
@@ -243,6 +255,7 @@ def remove_register_row(actor, assessment_id: int, item_id: str, row_key: str) -
         s.flush()
         _sync_dispute(s, assessment_id, item_id, row_key)
         a.updated_by, a.updated_at = actor.user_id, utcnow()
+    _recheck(actor, assessment_id, f"Register row removed ({item_id})")
 
 
 @dataclass
@@ -330,9 +343,10 @@ def resolve_dispute(actor, dispute_id: int, response_id: int, note: str) -> None
         audit.record(s, actor.user_id, "resolve", "dispute", d.id,
                      field=f"{d.item_id}{'/' + d.row_key if d.row_key else ''}",
                      new={"response_id": response_id})
-        state_code, item_id = a.state_code, d.item_id
+        state_code, item_id, aid = a.state_code, d.item_id, a.id
     telemetry.log_event(actor, "dispute_resolved", "dispute", dispute_id, state_code,
                         meta={"item": item_id})
+    _recheck(actor, aid, f"Dispute resolved ({item_id})")
 
 
 def disputed_items(assessment_id: int) -> set[tuple[str, str]]:

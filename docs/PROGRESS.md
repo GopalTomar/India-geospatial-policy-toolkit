@@ -24,7 +24,7 @@ workstream at a time; `pytest -q` after each; commit and push the branch when gr
 | WS-I | Legal and Regulatory Alignment Register | Done | d3886f7 | 282 passed, 1 skipped |
 | WS-J | Clause library, policy builder | Done | WS-J commit | 291 passed, 1 skipped |
 | WS-K | Implementation Roadmap | Done | WS-K commit | 297 passed, 1 skipped |
-| WS-L | Review workflow | Not started | | |
+| WS-L | Review workflow | Done | WS-L commit | 302 passed, 1 skipped |
 | WS-M | Six deliverables | Not started | | |
 | ⏸ | **Checkpoint: owner reviews sample Testland deliverables** | | | |
 | WS-N | LLM (Groq) polish + Copilot, fact check, budgets | Not started | | |
@@ -121,6 +121,12 @@ workstream at a time; `pytest -q` after each; commit and push the branch when gr
 
 - WS-K: content/actions.yaml (38 actions) and content/kpis.yaml (one KPI definition per action, no target field — the loader rejects one). Actions enter the roadmap only from selected gaps; an action shared by several gaps (A-FIN-01) appears once. Default phases are a design proposal (foundations in Year 1, infrastructure and frameworks in Years 2–3, outcomes in Year 5); a dependency in the roadmap pushes an action to the dependency's year or later; dependencies whose gap is not selected are listed as "not in this roadmap", not assumed. The evidenced tier does not shift phases (tiers are often unpublished for lack of evidence); to confirm with the Geospatial Programme.
 - WS-K: owners are institution types; for actions marked owner_from_item (1.1) the body is named only when the 1.1 detail is backed by Documented or Verified evidence. KPI baselines come only from Documented/Verified answers to the KPI's question (with attribution or the citation); self-declared, expired, disputed or unanswered → no baseline, with the reason. Seven actions carry "order or notification may be required" with the relevant authority type only (designation, coordination mechanism, authoritative sources, sharing framework, licence, posts, budget sanction).
+
+- WS-L: confirmation stores an immutable snapshot of every input (answers with provenance, evidence metadata and effective status on the day, gaps with selections, reviewer legal decisions, content versions) and the SHA-256 of the content generated from that snapshot (policy paragraphs and notes, data requests, roadmap, scores, register, gap decisions; labels and dates excluded). Deliverables are rebuilt from the snapshot and must reproduce the stored hash. Confirming again creates a new version and supersedes the previous one.
+- WS-L: invalidation — gap selection and legal status changes always invalidate (as specified); answer, register-row, dispute and evidence changes invalidate only when the regenerated content differs from the confirmed hash (so an identical re-save or a self-declared evidence note does not). The reason is stored and shown as a banner on the questionnaire and review pages; a telemetry event is logged.
+- WS-L: confirmation needs the version.confirm permission (State representative of that State), the exact checkbox statement, no gap awaiting a decision and no open dispute. [DATA REQUIRED] placeholders do not block confirmation: they stay visible in the FINAL DRAFT and the Data Request list. Re-confirming unchanged content is refused.
+- WS-L: "recompute only affected outputs" — the engines are deterministic and fast, so the whole draft is regenerated; the item → gap → clause → action (+ requirement, KPI) dependency map is used to explain what each change affects in the change summary, which also lists paragraphs, actions, scores, register rows and gap decisions that changed since the latest confirmed version.
+- WS-L: tabs cannot be switched programmatically in Streamlit, so "go to the question" from the preview opens the questionnaire with a banner naming the question and its dimension tab.
 
 ## Open questions
 - Privacy notice: contact address for deletion requests, retention period confirmation, and data-location requirements (Takshashila to provide).

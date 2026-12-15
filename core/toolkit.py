@@ -304,39 +304,3 @@ def sidebar_nav(active_page):
                     nav_to(key)
     st.sidebar.divider()
     summary_panel()
-
-
-def ai_settings_panel(location=None):
-    """Let each user supply their OWN Groq API key (session-only, never saved to disk).
-    The whole toolkit works without a key; a key only enables AI prose synthesis."""
-    from core import llm
-    target = location or st.sidebar
-    source = llm.key_source()
-    icon = {"session": "🟢", "server": "🟢", "none": "⚪"}[source]
-    label = {"session": "AI on (your key)",
-             "server": "AI on (server key)",
-             "none": "AI off (offline mode)"}[source]
-    with target.expander(f"{icon} AI settings — {label}", expanded=(source == "none")):
-        st.caption("Bring your own Groq API key to enable AI-assisted policy drafting "
-                   "and the Q&A copilot. The toolkit works fully without it — every "
-                   "feature falls back to framework-only output.")
-        key = st.text_input("Groq API key", type="password",
-                            value=st.session_state.get("groq_api_key", ""),
-                            placeholder="gsk_…", key="groq_api_key_input")
-        model = st.text_input("Model (optional)",
-                              value=st.session_state.get("groq_model", ""),
-                              placeholder=config.GROQ_MODEL, key="groq_model_input")
-        c1, c2 = st.columns(2)
-        if c1.button("Save & test", key="ai_save_test", type="primary"):
-            st.session_state["groq_api_key"] = key.strip()
-            st.session_state["groq_model"] = model.strip()
-            ok, msg = llm.ping()
-            (st.success if ok else st.warning)(msg)
-        if c2.button("Clear key", key="ai_clear"):
-            st.session_state.pop("groq_api_key", None)
-            st.session_state.pop("groq_model", None)
-            st.session_state.pop("groq_api_key_input", None)
-            st.session_state.pop("groq_model_input", None)
-            st.rerun()
-        st.caption("🔒 Your key is kept only for this browser session and is never "
-                   "written to disk or shared. Get a free key at console.groq.com/keys.")

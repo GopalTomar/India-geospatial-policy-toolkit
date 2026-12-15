@@ -8,6 +8,7 @@ state context → readiness diagnosis → gaps → planning → policy draft →
 import streamlit as st
 
 import bootstrap
+import config
 from core import toolkit
 from pages_modules import (home, india_map, state_explorer, readiness,
                            policy_generator, copilot, comparison, entrepreneurship,
@@ -41,8 +42,27 @@ def _boot():
     return bootstrap.bootstrap()
 
 
+def startup_gate():
+    """Stop with an error screen if the deployment is misconfigured (names only)."""
+    settings = config.get_settings()
+    errors = config.self_check(settings)
+    if errors:
+        st.error("The toolkit cannot start because its configuration is incomplete or unsafe. "
+                 "An administrator must fix the items below (see docs/DEPLOYMENT.md).")
+        for e in errors:
+            st.markdown(f"- {e}")
+        st.stop()
+    if settings.dev_bypass_active:
+        st.markdown(
+            "<div style='background:#B00020;color:#fff;padding:.5rem .8rem;border-radius:6px;"
+            "font-weight:700'>LOCAL DEVELOPMENT MODE — sign-in bypass is ON. "
+            "Never use this setting in production.</div>", unsafe_allow_html=True)
+    return settings
+
+
 def main():
     toolkit.inject_theme()
+    startup_gate()
     report = _boot()
 
     # Resolve current page (programmatic nav sets _nav).
@@ -53,8 +73,6 @@ def main():
         page = "home"
 
     toolkit.sidebar_nav(page)
-    if hasattr(toolkit, "ai_settings_panel"):
-        toolkit.ai_settings_panel()
 
     if report.get("warnings"):
         with st.sidebar.expander("⚠️ Build notes"):
@@ -72,6 +90,7 @@ def main():
         st.rerun()
 
     PAGES[page]()
+    st.caption(f"State Geospatial Policy Toolkit v{config.__version__}")
 
 
 if __name__ == "__main__":

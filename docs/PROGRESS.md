@@ -12,7 +12,7 @@ workstream at a time; `pytest -q` after each; commit and push the branch when gr
 | WS | Scope | Status | Commit | Tests |
 |---|---|---|---|---|
 | Setup | Specs → Markdown, branch, plan | Done | a23e059 | 20 passed |
-| WS-A | Config, secrets, startup self-check | Not started | | |
+| WS-A | Config, secrets, startup self-check | Done | WS-A commit | 41 passed |
 | WS-B | SQLAlchemy + Alembic, RLS | Not started | | |
 | WS-C | Supabase OTP auth, approval, roles | Not started | | |
 | WS-D | Usage tracking, admin dashboard, privacy | Not started | | |
@@ -43,6 +43,8 @@ workstream at a time; `pytest -q` after each; commit and push the branch when gr
 - Owner checkpoints after WS-E and WS-M; backup push of this branch after every green workstream; never push to `main`; ask before using real Supabase/Brevo/Groq credentials.
 
 ## Assumptions
+- WS-A: `GROQ_API_KEY` is optional in production (the app is complete with AI off); all other brief keys except budgets/limits are required. The v1 drafter no longer calls the LLM (it wrote prose, which v2 forbids); polishing returns in WS-N.
+- WS-A: the self-check flags a browser-facing key that is the service-role key by equality, by the `sb_secret_` prefix, or by the JWT `role` claim.
 - Analyst, reviewer and viewer are scoped to an admin-assigned list of State codes; a state_representative has exactly one.
 - "Testland (fictional)" (`TL`) is selectable only when `APP_ENV=local` (tests and acceptance run); never in production. The seed CSV stays at 36 rows.
 - An extra table `otp_requests` (hashed email + timestamp) enforces the login-code throttle.

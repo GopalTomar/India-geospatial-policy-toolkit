@@ -16,9 +16,8 @@ def render():
         step="draft")
 
     if not llm.available():
-        st.caption("No API key set — sections are assembled from the framework template "
-                   "and clearly labelled (no AI synthesis). Add your own Groq key in the "
-                   "sidebar under “AI settings” to enable AI-assisted drafting.")
+        st.caption("AI polishing is off — sections are assembled from the framework "
+                   "template and clearly labelled.")
 
     name = toolkit.require_state()
     if not name:

@@ -16,8 +16,20 @@ __pycache__/
 # Logs
 *.log
 
-# Local database
+# Local database and data-bearing folders
 *.db
+*.db-journal
+uploads/
+storage/
+backups/
+
+# Test / coverage output
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.ruff_cache/
 
 # Spec sources kept local (not published): original .docx files and two
 # internal specs. Only the questionnaire Markdown is committed.

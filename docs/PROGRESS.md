@@ -13,7 +13,7 @@ workstream at a time; `pytest -q` after each; commit and push the branch when gr
 |---|---|---|---|---|
 | Setup | Specs → Markdown, branch, plan | Done | a23e059 | 20 passed |
 | WS-A | Config, secrets, startup self-check | Done | WS-A commit | 41 passed |
-| WS-B | SQLAlchemy + Alembic, RLS | Not started | | |
+| WS-B | SQLAlchemy + Alembic, RLS | Done | WS-B commit | 47 passed, 1 skipped (RLS test needs TEST_DATABASE_URL) |
 | WS-C | Supabase OTP auth, approval, roles | Not started | | |
 | WS-D | Usage tracking, admin dashboard, privacy | Not started | | |
 | WS-E | Questionnaire v2 engine | Not started | | |
@@ -51,6 +51,11 @@ workstream at a time; `pytest -q` after each; commit and push the branch when gr
 - International best-practice summaries in v1 carry no sources; they are kept only with a visible "summary — source not yet verified" label.
 - Rubric ladders, thresholds, clause wording and gap rules are design proposals, labelled "pending Geospatial Programme review".
 - v1 assessments in a local `data/app.db` are not migrated.
+
+- WS-B: local development (APP_ENV=local) applies migrations automatically at first boot; production never runs DDL from the app and shows a 'run scripts/migrate.py' screen if the schema is behind. The brief's optional in-app admin 'Run migrations' action is not built: admins cannot sign in before the schema exists, so `scripts/migrate.py` is the single path.
+- WS-B: RLS migration also revokes table privileges from Supabase's `anon` and `authenticated` roles (defence in depth); the app connects as the owner, which RLS does not restrict.
+- WS-B: temporary table `legacy_v1_assessments` keeps the v1 pages working until they are retired; it is removed from migration 0001 before release (nothing has been deployed).
+- WS-B: `audit_log` stores assessment-content changes only, never users' personal data, so anonymisation never needs to edit it.
 
 ## Open questions
 - International best-practice cases: provide sources or remove?

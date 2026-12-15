@@ -1,110 +1,77 @@
-"""SQLite persistence. Readiness scores exist ONLY as real user submissions."""
-import json
-import sqlite3
-from datetime import datetime, timezone
+"""Compatibility layer over core.database for the v1 pages still in use.
 
-import config
+State-attribute overrides stay. The v1 self-assessment functions use the temporary
+``legacy_v1_assessments`` table and are removed when the v1 pages are retired.
+"""
+from datetime import timezone
 
+from sqlalchemy import func, select
 
-def _conn():
-    c = sqlite3.connect(config.DB_PATH)
-    c.row_factory = sqlite3.Row
-    return c
+from core.database import session_scope
+from core.models import LegacyV1Assessment, StateAttribute, utcnow
 
 
 def init_db():
-    with _conn() as c:
-        c.executescript(
-            """
-            CREATE TABLE IF NOT EXISTS assessments (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                state_code TEXT NOT NULL,
-                state_name TEXT NOT NULL,
-                composite_score REAL NOT NULL,
-                tier TEXT NOT NULL,
-                dimension_scores TEXT NOT NULL,   -- json
-                responses TEXT NOT NULL,          -- json
-                created_by TEXT NOT NULL,
-                created_at TEXT NOT NULL
-            );
-            CREATE TABLE IF NOT EXISTS state_attributes (
-                state_code TEXT PRIMARY KEY,
-                economy_type TEXT,
-                development_priorities TEXT,
-                updated_by TEXT,
-                updated_at TEXT
-            );
-            """
-        )
+    """No-op: the schema is created by migrations (core.database.migrate)."""
+    return None
 
 
-def save_assessment(state_code, state_name, composite, tier, dim_scores, responses, created_by):
-    ts = datetime.now(timezone.utc).isoformat()
-    with _conn() as c:
-        c.execute(
-            """INSERT INTO assessments
-               (state_code,state_name,composite_score,tier,dimension_scores,responses,created_by,created_at)
-               VALUES (?,?,?,?,?,?,?,?)""",
-            (state_code, state_name, composite, tier, json.dumps(dim_scores),
-             json.dumps(responses), created_by or "anonymous", ts),
-        )
-    return ts
-
-
-def latest_assessment(state_code):
-    with _conn() as c:
-        r = c.execute(
-            "SELECT * FROM assessments WHERE state_code=? ORDER BY created_at DESC LIMIT 1",
-            (state_code,),
-        ).fetchone()
-    if not r:
-        return None
-    d = dict(r)
-    d["dimension_scores"] = json.loads(d["dimension_scores"])
-    d["responses"] = json.loads(d["responses"])
+def _as_dict(row):
+    d = {c.name: getattr(row, c.name) for c in row.__table__.columns}
+    ts = d.get("created_at")
+    if ts is not None:
+        if ts.tzinfo is None:
+            ts = ts.replace(tzinfo=timezone.utc)
+        d["created_at"] = ts.isoformat()
     return d
 
 
+def save_assessment(state_code, state_name, composite, tier, dim_scores, responses, created_by):
+    ts = utcnow()
+    with session_scope() as s:
+        s.add(LegacyV1Assessment(state_code=state_code, state_name=state_name,
+                                 composite_score=composite, tier=tier,
+                                 dimension_scores=dim_scores, responses=responses,
+                                 created_by=created_by or "anonymous", created_at=ts))
+    return ts.isoformat()
+
+
+def latest_assessment(state_code):
+    with session_scope() as s:
+        row = s.scalars(select(LegacyV1Assessment)
+                        .where(LegacyV1Assessment.state_code == state_code)
+                        .order_by(LegacyV1Assessment.created_at.desc(),
+                                  LegacyV1Assessment.id.desc())).first()
+        return _as_dict(row) if row else None
+
+
 def assessed_states():
-    """Return latest assessment per assessed state — drives Comparison/Roadmap."""
-    with _conn() as c:
-        rows = c.execute(
-            """SELECT a.* FROM assessments a
-               JOIN (SELECT state_code, MAX(created_at) mx FROM assessments GROUP BY state_code) m
-               ON a.state_code=m.state_code AND a.created_at=m.mx
-               ORDER BY a.composite_score DESC"""
-        ).fetchall()
-    out = []
-    for r in rows:
-        d = dict(r)
-        d["dimension_scores"] = json.loads(d["dimension_scores"])
-        out.append(d)
-    return out
+    """Latest v1 assessment per State/UT, highest composite first."""
+    with session_scope() as s:
+        latest = (select(LegacyV1Assessment.state_code,
+                         func.max(LegacyV1Assessment.id).label("mx"))
+                  .group_by(LegacyV1Assessment.state_code).subquery())
+        rows = s.scalars(select(LegacyV1Assessment)
+                         .join(latest, LegacyV1Assessment.id == latest.c.mx)
+                         .order_by(LegacyV1Assessment.composite_score.desc())).all()
+        return [_as_dict(r) for r in rows]
 
 
 def set_state_attributes(state_code, economy_type, priorities, updated_by):
-    ts = datetime.now(timezone.utc).isoformat()
-    with _conn() as c:
-        c.execute(
-            """INSERT INTO state_attributes(state_code,economy_type,development_priorities,updated_by,updated_at)
-               VALUES(?,?,?,?,?)
-               ON CONFLICT(state_code) DO UPDATE SET
-                 economy_type=excluded.economy_type,
-                 development_priorities=excluded.development_priorities,
-                 updated_by=excluded.updated_by,
-                 updated_at=excluded.updated_at""",
-            (state_code, economy_type, priorities, updated_by or "anonymous", ts),
-        )
+    with session_scope() as s:
+        row = s.get(StateAttribute, state_code) or StateAttribute(state_code=state_code)
+        row.economy_type = economy_type
+        row.development_priorities = priorities
+        row.updated_by = updated_by or "anonymous"
+        row.updated_at = utcnow()
+        s.add(row)
 
 
 def get_state_attributes(state_code):
-    with _conn() as c:
-        r = c.execute("SELECT * FROM state_attributes WHERE state_code=?", (state_code,)).fetchone()
-    return dict(r) if r else None
-
-
-# Ensure the schema exists as soon as the module is used (idempotent).
-try:
-    init_db()
-except Exception:
-    pass
+    with session_scope() as s:
+        row = s.get(StateAttribute, state_code)
+        if not row:
+            return None
+        return {"state_code": row.state_code, "economy_type": row.economy_type,
+                "development_priorities": row.development_priorities,
+                "updated_by": row.updated_by, "updated_at": row.updated_at}

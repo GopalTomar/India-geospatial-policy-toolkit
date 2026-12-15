@@ -50,7 +50,6 @@ NULL_TOKEN = "NULL"
 # Local-development defaults (never used in production: self_check forbids SQLite).
 LOCAL_DATABASE_URL = "sqlite:///" + (BASE_PATH / "data" / "app.db").as_posix()
 LOCAL_STORAGE_DIR = str(BASE_PATH / "storage")
-DB_PATH = str(BASE_PATH / "data" / "app.db")  # v1 core/db.py; removed in WS-B
 
 # ---------------------------------------------------------------------------
 # v1 constants still used by v1 modules until they are retired (WS-G / WS-M).

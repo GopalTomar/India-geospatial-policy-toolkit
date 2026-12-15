@@ -64,6 +64,9 @@ def main():
     toolkit.inject_theme()
     startup_gate()
     report = _boot()
+    if not report.get("schema_ok", True):
+        st.error(report["warnings"][0])
+        st.stop()
 
     # Resolve current page (programmatic nav sets _nav).
     if "_nav" in st.session_state:

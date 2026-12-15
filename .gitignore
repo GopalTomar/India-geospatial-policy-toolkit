@@ -18,3 +18,9 @@ __pycache__/
 
 # Local database
 *.db
+
+# Spec sources kept local (not published): original .docx files and two
+# internal specs. Only the questionnaire Markdown is committed.
+docs/specs/*.docx
+docs/specs/confirmed_decisions.md
+docs/specs/design_document.md

@@ -36,5 +36,7 @@
   evidenced scores only.
 - The user-pasted AI key; AI polishing uses a server-side key only.
 - v1 self-assessments stored locally are not migrated (they were self-rated).
+- Hand-assigned State ratings without a documented source (major industries; tourism,
+  startup and digital-governance strength) — now NULL until sourced.
 - The v1 Markdown/DOCX/PDF exporters (`exporters/*_exporter.py`), replaced by the
   deliverable writers.

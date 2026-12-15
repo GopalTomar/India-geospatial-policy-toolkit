@@ -1,7 +1,6 @@
 """Questionnaire v2 with evidence: conditional display, autosave, resume, glossary tips."""
 from __future__ import annotations
 
-import html
 from datetime import date
 
 import streamlit as st
@@ -9,10 +8,12 @@ import streamlit as st
 from core import questionnaire as Q
 from core import storage
 from services import assessments as A
-from services import scoring
-from services import authz, states
+from services import authz, scoring, states
 from services import evidence as E
+from services import workflow as W
+from ui import components as C
 from ui import context
+from ui.format import md
 
 STATE_CHOICES = {"answered": "Answer", "do_not_know": "Do not know",
                  "not_applicable": "Not applicable", "skipped": "Skip for now"}
@@ -110,7 +111,7 @@ def _render_table(actor, aid, item, aset, can_write):
         base = f"q_{aid}_{item.id}_{row_key}"
         with st.container(border=True):
             title = row.label if row else (val.get("system_name") or "New system")
-            st.markdown(f"**{html.escape(title)}**" + (" — ⚠ respondents disagree"
+            st.markdown(f"**{md(title)}**" + (" — ⚠ respondents disagree"
                                                       if ans and ans.state == "disputed" else ""))
             if row and row.label_editable:
                 st.text_input("Specify", value=val.get("row_label", ""), key=f"{base}_label",
@@ -169,16 +170,16 @@ def _render_evidence(actor, aid, item, state_code):
             chip = STATUS_CHIP.get(status, status) + (f" ({e['confidence']})"
                                                       if status == "verified" else "")
             st.markdown(
-                f"{chip} · **{html.escape(e['evidence_type'])}**"
-                f"{' — ' + html.escape(e['title']) if e['title'] else ''}"
-                f"{' · ' + html.escape(e['issuer']) if e['issuer'] else ''}"
+                f"{chip} · **{md(e['evidence_type'])}**"
+                f"{' — ' + md(e['title']) if e['title'] else ''}"
+                f"{' · ' + md(e['issuer']) if e['issuer'] else ''}"
                 f"{' · ' + e['date'].isoformat() if e['date'] else ''}"
-                f"{' · row ' + html.escape(e['row_key']) if e['row_key'] else ''}")
+                f"{' · row ' + md(e['row_key']) if e['row_key'] else ''}")
             if e["excerpt"]:
-                st.caption(f"“{e['excerpt']}”" + (f" ({e['page_clause']})" if e["page_clause"]
-                                                  else ""))
+                st.caption(f"“{md(e['excerpt'])}”" + (f" ({md(e['page_clause'])})"
+                                                      if e["page_clause"] else ""))
             if e["url"]:
-                st.caption(e["url"])
+                st.caption(md(e["url"]))
             if e["has_file"] and authz.allowed(actor, "evidence.download", state_code):
                 if st.button("Open attached file", key=f"open_{e['id']}"):
                     f = E.open_file(actor, e["id"])
@@ -225,7 +226,7 @@ def _render_evidence(actor, aid, item, state_code):
 
 def _render_item(actor, aid, q, item, aset, edited, state_code, can_write):
     with st.container(border=True):
-        st.markdown(f"**{item.id}** {html.escape(item.text)}",
+        st.markdown(f"**{item.id}** {md(item.text)}",
                     help=_glossary_help(q, item))
         if item.help:
             st.caption(item.help)
@@ -268,23 +269,28 @@ def _render_item(actor, aid, q, item, aset, edited, state_code, can_write):
         _render_evidence(actor, aid, item, state_code)
 
 
+def new_assessment_form(actor, expanded: bool = False) -> None:
+    if not (authz.allowed(actor, "assessment.create") or any(
+            authz.allowed(actor, "assessment.create", c) for c in actor.state_codes)):
+        return
+    with st.expander("Start a new assessment", expanded=expanded):
+        options = [(c, n) for c, n in states.available_states()
+                   if authz.allowed(actor, "assessment.create", c)]
+        with st.form("new_assessment"):
+            state = st.selectbox("State/UT", options, format_func=lambda p: p[1])
+            title = st.text_input("Title (optional)")
+            mode = st.radio("Package mode", A.MODES, horizontal=True,
+                            format_func={"new": "New policy",
+                                         "revision": "Revision of an existing policy"}.get)
+            if st.form_submit_button("Create assessment", type="primary") and state:
+                aid = A.create_assessment(actor, state[0], title, mode)
+                st.session_state["assessment_id"] = aid
+                st.rerun()
+
+
 def _pick_assessment(actor):
     items = A.list_assessments(actor)
-    if authz.allowed(actor, "assessment.create") or any(
-            authz.allowed(actor, "assessment.create", c) for c in actor.state_codes):
-        with st.expander("Start a new assessment", expanded=not items):
-            options = [(c, n) for c, n in states.available_states()
-                       if authz.allowed(actor, "assessment.create", c)]
-            with st.form("new_assessment"):
-                state = st.selectbox("State/UT", options, format_func=lambda p: p[1])
-                title = st.text_input("Title (optional)")
-                mode = st.radio("Package mode", A.MODES, horizontal=True,
-                                format_func={"new": "New policy",
-                                             "revision": "Revision of an existing policy"}.get)
-                if st.form_submit_button("Create assessment", type="primary") and state:
-                    aid = A.create_assessment(actor, state[0], title, mode)
-                    st.session_state["assessment_id"] = aid
-                    st.rerun()
+    new_assessment_form(actor, expanded=not items)
     if not items:
         st.info("No assessments are available to you yet. An analyst creates an assessment "
                 "for a State/UT; its State representative then answers it.")
@@ -328,6 +334,8 @@ def render():
     if whole and whole.at:
         st.caption(f"Last edited by {whole.by_name or 'a former user'} on "
                    f"{whole.at.strftime('%d %b %Y, %H:%M')} UTC")
+    with st.expander("Evidence by dimension"):
+        C.evidence_meter(W.progress(actor, aid).by_dimension, q.dimensions)
     _render_scores(actor, aid)
     pending = {pf.item_id: pf for pf in Q.pending_follow_ons(q, aset)}
     tabs = st.tabs([f"{d}. {t}  ({prog[d]['answered']}/{prog[d]['visible']})"

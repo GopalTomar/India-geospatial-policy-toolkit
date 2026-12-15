@@ -292,9 +292,14 @@ def render():
     confirmation_banner(actor, aid)
     st_ = W.status(actor, aid)
     labels = [f"{n}. {t}" for n, (_, t) in enumerate(W.STAGES, 1)]
+    wanted = st.session_state.pop("workflow_stage", None)     # set by the sidebar stepper
+    keys = [k for k, _ in W.STAGES]
+    if wanted in keys:
+        st.session_state[f"stage_{aid}"] = labels[keys.index(wanted)]
     stage = st.radio("Stage", labels, horizontal=True, key=f"stage_{aid}",
                      label_visibility="collapsed")
     key = W.STAGES[labels.index(stage)][0]
+    st.session_state[f"stage_key_{aid}"] = key
     if key == "assess":
         _stage_assess(actor, aid, st_)
     elif key == "preview":

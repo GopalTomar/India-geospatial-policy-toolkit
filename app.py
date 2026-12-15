@@ -11,15 +11,23 @@ import config
 from core import toolkit
 from pages_modules import admin as admin_page
 from pages_modules import assessment as assessment_page
-from pages_modules import best_practices, copilot, home, india_map, state_explorer
+from pages_modules import (
+    best_practices,
+    copilot,
+    home,
+    india_map,
+    my_assessments,
+    state_explorer,
+)
 from pages_modules import gaps as gaps_page
 from pages_modules import glossary as glossary_page
 from pages_modules import legal_register as legal_page
+from pages_modules import registers as registers_page
 from pages_modules import review as review_page
 from pages_modules import review_confirm as confirm_page
 from pages_modules import roadmap as roadmap_page
 from services import authz
-from ui import auth_gate, privacy
+from ui import auth_gate, nav, privacy
 
 st.set_page_config(page_title="State Geospatial Policy Toolkit",
                    page_icon="🛰️", layout="wide")
@@ -39,6 +47,8 @@ PAGES = {
     "workflow": confirm_page.render,
     "review": review_page.render,
     "privacy": privacy.render_page,
+    "assessments": my_assessments.render,
+    "registers": registers_page.render,
 }
 
 
@@ -88,17 +98,9 @@ def main():
         page = "home"
 
     auth_gate.sidebar_account(actor)
-    if authz.allowed(actor, "users.manage"):
-        if st.sidebar.button("Administration", key="nav_admin",
-                             type="primary" if page == "admin" else "secondary"):
-            toolkit.nav_to("admin")
-    if authz.allowed(actor, "evidence.verify"):
-        if st.sidebar.button("Review evidence", key="nav_review",
-                             type="primary" if page == "review" else "secondary"):
-            toolkit.nav_to("review")
-    toolkit.sidebar_nav(page)
-    if st.sidebar.button("Privacy notice", key="nav_privacy"):
-        toolkit.nav_to("privacy")
+    nav.render_sidebar(actor, page)
+    st.sidebar.divider()
+    toolkit.summary_panel()
 
     if report.get("warnings"):
         with st.sidebar.expander("⚠️ Build notes"):

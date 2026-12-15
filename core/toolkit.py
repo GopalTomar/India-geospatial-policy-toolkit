@@ -5,11 +5,13 @@ Provides:
   * inject_theme()      — institutional (Takshashila-style) CSS
   * workflow state       — selected State/UT + per-step completion, in session_state
   * UI components        — tool_intro, next_action, summary_panel, action_card,
-                           progress, status_pill, sidebar_nav
+                           progress, status_pill
 
 Everything is grounded in real artifacts (DB assessments, session outputs); no
 state facts or scores are invented here.
 """
+import html
+
 import streamlit as st
 
 # ---------------------------------------------------------------------------
@@ -166,17 +168,18 @@ def tool_intro(title, helps, inputs, outputs, step=None):
         if i is not None:
             st.markdown(
                 f'<div class="tk-kicker">Step {i + 1} of {len(STEPS)} · '
-                f'{STEP_LABELS[step]}</div>', unsafe_allow_html=True)
+                f'{html.escape(STEP_LABELS[step])}</div>', unsafe_allow_html=True)
     st.markdown(
-        f'<div class="tk-intro"><b>What this tool helps you do:</b> {helps}<br>'
-        f'<b>Required input:</b> {inputs}<br>'
-        f'<b>You will get:</b> {outputs}</div>',
+        f'<div class="tk-intro"><b>What this tool helps you do:</b> {html.escape(helps)}<br>'
+        f'<b>Required input:</b> {html.escape(inputs)}<br>'
+        f'<b>You will get:</b> {html.escape(outputs)}</div>',
         unsafe_allow_html=True)
 
 
 def next_action(message, page_key, button_label):
     """'Next recommended action' block with a navigation button."""
-    st.markdown(f'<div class="tk-next"><b>Next recommended action:</b> {message}</div>',
+    st.markdown(f'<div class="tk-next"><b>Next recommended action:</b> '
+                f'{html.escape(message)}</div>',
                 unsafe_allow_html=True)
     if st.button(f"➡️ {button_label}", key=f"next_{page_key}_{button_label}", type="primary"):
         nav_to(page_key)
@@ -199,12 +202,12 @@ def require_state():
 def action_card(title, what, need, give, button_label, page_key):
     """Homepage action card."""
     with st.container(border=True):
-        st.markdown(f"#### {title}")
-        st.markdown(f"<span class='tk-kicker'>What it does</span><br>{what}",
+        st.markdown(f"#### {html.escape(title)}")
+        st.markdown(f"<span class='tk-kicker'>What it does</span><br>{html.escape(what)}",
                     unsafe_allow_html=True)
-        st.markdown(f"<span class='tk-kicker'>You provide</span><br>{need}",
+        st.markdown(f"<span class='tk-kicker'>You provide</span><br>{html.escape(need)}",
                     unsafe_allow_html=True)
-        st.markdown(f"<span class='tk-kicker'>You get</span><br>{give}",
+        st.markdown(f"<span class='tk-kicker'>You get</span><br>{html.escape(give)}",
                     unsafe_allow_html=True)
         if st.button(button_label, key=f"card_{page_key}", type="primary",
                      use_container_width=True):
@@ -225,39 +228,4 @@ def summary_panel(location=None):
     target = location or st.sidebar
     name = active_state() or "— none —"
     target.markdown('<div class="tk-section">Context</div>', unsafe_allow_html=True)
-    target.markdown(f"**Active State/UT:** {name}")
-
-
-# ---------------------------------------------------------------------------
-# Sidebar workflow navigation
-# ---------------------------------------------------------------------------
-NAV_SECTIONS = [
-    ("Start", [("Toolkit home", "home")]),
-    ("Assessment", [
-        ("Questionnaire and evidence", "assessment"),
-        ("Gaps and selection", "gaps"),
-        ("Legal register", "legal"),
-        ("Implementation roadmap", "roadmap"),
-        ("Review and confirm", "workflow"),
-        ("Glossary", "glossary")]),
-    ("Context and reference", [
-        ("India map / State selector", "india_map"),
-        ("State context", "state_explorer"),
-        ("Best practices", "best_practices"),
-        ("Framework Q&A", "copilot")]),
-]
-
-
-def sidebar_nav(active_page):
-    st.sidebar.markdown(f"### 🛰️ State Geospatial<br>Policy Toolkit", unsafe_allow_html=True)
-    st.sidebar.caption("A practical toolkit for Indian States & UTs")
-    for section, items in NAV_SECTIONS:
-        st.sidebar.markdown(f'<div class="tk-section">{section}</div>', unsafe_allow_html=True)
-        for label, key in items:
-            is_active = (key == active_page)
-            if st.sidebar.button(label, key=f"nav_{key}_{label}",
-                                 type="primary" if is_active else "secondary"):
-                if not is_active:
-                    nav_to(key)
-    st.sidebar.divider()
-    summary_panel()
+    target.markdown(f"**Active State/UT:** {html.escape(name)}")

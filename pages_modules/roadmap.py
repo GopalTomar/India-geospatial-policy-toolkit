@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import streamlit as st
 
+from services import authz
 from services import roadmap as R
 from ui import context
 
@@ -17,6 +18,9 @@ def render():
                "evidence names the body. Targets are for the State to set.")
     pick = _pick_assessment(actor)
     if not pick:
+        return
+    if not authz.allowed(actor, "preview.view", pick["state_code"]):
+        st.info("Your role cannot open the roadmap for this assessment.")
         return
     rm = R.build_roadmap(actor, pick["id"])
     st.markdown(f"**{rm.label}**")

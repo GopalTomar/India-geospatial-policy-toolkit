@@ -287,31 +287,63 @@ class WorkflowStatus:
         return self.latest is not None and self.latest.valid
 
 
-def meter(inp) -> Meter:
+def _item_meter(q, inp, best, i) -> tuple[bool, bool, bool]:
+    """(answered, documented or verified, verified) for one visible item."""
+    item = q.items[i]
+    if item.is_table:
+        ok = any(a.state in ("answered", "not_applicable")
+                 for a in inp.answers.rows.get(i, {}).values())
+    else:
+        a = inp.answers.answers.get(i)
+        ok = a is not None and a.state in ("answered", "not_applicable")
+    sts = best.get(i, set()) if ok else set()
+    return ok, bool(sts & {"verified", "documented_unverified"}), "verified" in sts
+
+
+def meter_by_dimension(inp) -> dict[int, Meter]:
+    """Evidence meter per dimension: questions asked, answered, documented, verified."""
     q = Q.get()
-    visible = Q.visible_items(q, inp.answers)
     best: dict[str, set] = {}
     for e in inp.evidence:
         best.setdefault(e["item_id"], set()).add(e["effective_status"])
-    answered = documented = verified = 0
-    for i in visible:
-        item = q.items[i]
-        if item.is_table:
-            ok = any(a.state in ("answered", "not_applicable")
-                     for a in inp.answers.rows.get(i, {}).values())
-        else:
-            a = inp.answers.answers.get(i)
-            ok = a is not None and a.state in ("answered", "not_applicable")
-        if not ok:
-            continue
-        answered += 1
-        sts = best.get(i, set())
-        if "verified" in sts:
-            verified += 1
-            documented += 1
-        elif "documented_unverified" in sts:
-            documented += 1
-    return Meter(len(visible), answered, documented, verified)
+    out = {d: Meter(0, 0, 0, 0) for d in q.dimensions}
+    for i in Q.visible_items(q, inp.answers):
+        m = out[q.items[i].dimension]
+        ok, doc, ver = _item_meter(q, inp, best, i)
+        m.asked += 1
+        m.answered += ok
+        m.documented += doc
+        m.verified += ver
+    return out
+
+
+def meter(inp) -> Meter:
+    ms = meter_by_dimension(inp).values()
+    return Meter(*(sum(getattr(m, f) for m in ms)
+                   for f in ("asked", "answered", "documented", "verified")))
+
+
+@dataclass
+class Progress:
+    """Light summary for the sidebar stepper (no policy build)."""
+    meter: Meter
+    by_dimension: dict[int, Meter]
+    awaiting_decisions: int
+    open_disputes: int
+    latest: VersionInfo | None
+
+
+def progress(actor, assessment_id: int) -> Progress:
+    from services import policy_builder as P
+    authz.require(actor, "assessment.read", _state(assessment_id))
+    inp = P.load_inputs(assessment_id)
+    dims = meter_by_dimension(inp)
+    awaiting = sum(1 for g in inp.gaps if g.needs_decision and g.selected is None)
+    disputes = sum(1 for a in inp.answers.answers.values() if a.state == "disputed") + \
+        sum(1 for rows in inp.answers.rows.values() for a in rows.values()
+            if a.state == "disputed")
+    vs = _versions(assessment_id)
+    return Progress(meter(inp), dims, awaiting, disputes, vs[-1] if vs else None)
 
 
 def _versions(assessment_id: int) -> list[VersionInfo]:

@@ -4,7 +4,7 @@ Light / Dark) switchable via a layer control, a choropleth/category overlay keye
 robustly to whatever property names your GeoJSON uses, hover tooltips, and an
 optional district-boundary overlay.
 
-Rendering uses streamlit.components.v1.html(map.get_root().render(), ...) which
+Rendering uses st.iframe(map.get_root().render(), ...) which
 renders reliably across streamlit-folium versions (the previous st_folium(width=None)
 call could collapse to zero size and show a blank area).
 """
@@ -12,7 +12,6 @@ import os
 import re
 
 import streamlit as st
-import streamlit.components.v1 as components
 
 import config
 from core import data_loader, geojson_loader
@@ -105,7 +104,7 @@ def render():
         return
 
     html, matched, total = _build_map(df, gj, field, field_label, show_districts)
-    components.html(html, height=580, scrolling=False)
+    st.iframe(html, height=580)   # map HTML is built only from repository data
 
     if field is not None:
         st.caption(f"Matched {matched}/{total} GeoJSON features to dataset rows. "

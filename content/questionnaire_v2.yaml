@@ -515,7 +515,8 @@ items:
   type: single
   printed_type: 'Single choice · Ask if: more than one platform exists'
   ask_if_text: more than one platform exists
-  ask_if: rows(2.2) > 1
+  ask_if: count(2.2.status in ["Pilot", "Operational for selected departments", "Operational statewide",
+    "Operational but currently unavailable"]) > 1
   options:
   - Common platform or shared services
   - APIs or automated exchange

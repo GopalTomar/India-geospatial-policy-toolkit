@@ -10,6 +10,7 @@ Grammar::
     primary := "(" expr ")"
              | "any" "(" ITEM "." NAME tail ")"     # any table row matches
              | "rows" "(" ITEM ")" NUMOP NUMBER     # number of answered rows
+             | "count" "(" ITEM "." NAME tail ")" NUMOP NUMBER  # rows matching
              | (ITEM | NAME) tail                    # NAME = column of the current row
     tail    := ("==" | "!=") STRING | "in" LIST | "not" "in" LIST
              | "contains" STRING | "contains" "any" LIST
@@ -35,7 +36,7 @@ TOKEN_RE = re.compile(r"""
     | (?P<punct>[()\[\],.])
     | (?P<name>[A-Za-z_][A-Za-z0-9_]*)
     )""", re.VERBOSE)
-KEYWORDS = {"and", "or", "not", "in", "contains", "any", "rows"}
+KEYWORDS = {"and", "or", "not", "in", "contains", "any", "rows", "count"}
 
 MISSING = object()
 
@@ -127,6 +128,17 @@ class _Parser:
             op, val = self.tail()
             self.take("punct", ")")
             return ("any", item, col, op, val)
+        if self.peek("kw", "count"):
+            self.take()
+            self.take("punct", "(")
+            item = self.take("item").value
+            self.take("punct", ".")
+            col = self.take("name").value
+            op, val = self.tail()
+            self.take("punct", ")")
+            numop = self.take("op").value
+            num = int(self.take("number").value)
+            return ("count", item, col, op, val, numop, num)
         if self.peek("kw", "rows"):
             self.take()
             self.take("punct", "(")
@@ -183,7 +195,7 @@ def references(node) -> set[str]:
         return references(node[1]) | references(node[2])
     if kind == "not":
         return references(node[1])
-    if kind in ("any", "rows"):
+    if kind in ("any", "rows", "count"):
         return {node[1]}
     if kind == "cmp" and node[1] == "item":
         return {node[2]}
@@ -197,7 +209,7 @@ def literals(node) -> list[tuple[str, str | None, str]]:
         return literals(node[1]) + literals(node[2])
     if kind == "not":
         return literals(node[1])
-    if kind == "any":
+    if kind in ("any", "count"):
         vals = node[4] if isinstance(node[4], tuple) else (node[4],)
         return [(node[1], node[2], v) for v in vals]
     if kind == "cmp":
@@ -249,6 +261,10 @@ def evaluate(node, value_of: Callable[[str], Any], rows_of: Callable[[str], list
     if kind == "any":
         _, item, col, op, ref = node
         return any(_compare(r.get(col, MISSING), op, ref) for r in rows_of(item))
+    if kind == "count":
+        _, item, col, op, ref, numop, num = node
+        n = sum(1 for r in rows_of(item) if _compare(r.get(col, MISSING), op, ref))
+        return _NUMOPS[numop](n, num)
     if kind == "rows":
         _, item, op, num = node
         return _NUMOPS[op](len(rows_of(item)), num)

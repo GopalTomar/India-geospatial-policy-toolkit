@@ -318,6 +318,7 @@ def render():
     if whole and whole.at:
         st.caption(f"Last edited by {whole.by_name or 'a former user'} on "
                    f"{whole.at.strftime('%d %b %Y, %H:%M')} UTC")
+    pending = {pf.item_id: pf for pf in Q.pending_follow_ons(q, aset)}
     tabs = st.tabs([f"{d}. {t}  ({prog[d]['answered']}/{prog[d]['visible']})"
                     for d, t in q.dimensions.items()])
     for tab, dim in zip(tabs, q.dimensions):
@@ -325,6 +326,11 @@ def render():
             for item in q.by_dimension(dim):
                 if item.id in visible:
                     _render_item(actor, aid, q, item, aset, edited, state_code, can_write)
-            hidden = [i.id for i in q.by_dimension(dim) if i.id not in visible]
+            waiting = [pending[i.id] for i in q.by_dimension(dim) if i.id in pending]
+            for pf in waiting:
+                st.info(f"{pf.item_id} {q.items[pf.item_id].text} — {pf.note} "
+                        "(listed in the Data Request list).")
+            hidden = [i.id for i in q.by_dimension(dim)
+                      if i.id not in visible and i.id not in pending]
             if hidden:
                 st.caption("Not asked, given the answers so far: " + ", ".join(hidden))

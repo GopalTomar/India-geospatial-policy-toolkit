@@ -361,3 +361,36 @@ def _validate_row(item: Item, row_key: str, value: Any) -> dict:
     if not any(k != "row_label" for k in out):
         raise AnswerError("Fill in at least one column, or mark the row 'Do not know'.")
     return out
+
+
+@dataclass(frozen=True)
+class PendingFollowOn:
+    """A question not asked yet because a question it depends on is 'Do not know' (or is
+    itself pending). Listed in the Data Request list so nothing disappears silently."""
+    item_id: str
+    trigger_id: str
+
+    @property
+    def note(self) -> str:
+        return f"to be asked once {self.trigger_id} is answered"
+
+
+def pending_follow_ons(q: Questionnaire, answers: AnswerSet) -> list[PendingFollowOn]:
+    pending: dict[str, PendingFollowOn] = {}
+    for item_id in q.order:
+        item = q.items[item_id]
+        if item.ask_if_ast is None:
+            continue
+        for ref in sorted(cond.references(item.ask_if_ast), key=q.order.index):
+            ref_item = q.items[ref]
+            if ref_item.is_table:
+                rows = answers.rows.get(ref, {})
+                unknown = bool(rows) and not answers.answered_rows(ref) and all(
+                    a.state == "do_not_know" for a in rows.values())
+            else:
+                a = answers.answers.get(ref)
+                unknown = a is not None and a.state == "do_not_know"
+            if unknown or ref in pending:
+                pending[item_id] = PendingFollowOn(item_id, ref)
+                break
+    return list(pending.values())

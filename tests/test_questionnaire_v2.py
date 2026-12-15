@@ -172,7 +172,10 @@ def test_table_triggered_rules():
     assert "3.3" not in v and "3.4" not in v
     a.rows["2.2"]["r-2"] = Q.Answer("answered", {"system_name": "B", "status": "Pilot"})
     v = Q.visible_items(q, a)
-    assert "3.3" in v and "3.4" in v
+    assert "3.3" in v and "3.4" not in v  # only one Pilot/Operational system
+    a.rows["2.2"]["r-3"] = Q.Answer("answered", {"system_name": "C",
+                                                 "status": "Operational but currently unavailable"})
+    assert "3.4" in Q.visible_items(q, a)
     a.rows["6.2"] = {"agriculture": Q.Answer("answered", {"status": "Pilot"})}
     assert "6.3" not in Q.visible_items(q, a)
     a.rows["6.2"]["land_administration"] = Q.Answer("answered", {"status": "Operational"})
@@ -376,3 +379,40 @@ def test_evidence_capture_and_download(people):
     assert (rows[eid]["review_by"] - rows[eid]["submitted_at"].date()).days in (364, 365, 366)
     f = E.open_file(people["rev"], eid, LOCAL)
     assert f["data"] == _pdf() and f["name"].endswith(".pdf")
+
+
+@pytest.mark.parametrize("statuses,shown", [
+    (["Proposed", "Under development", "Pilot"], False),
+    (["Proposed", "Under development", "Proposed"], False),
+    (["Pilot", "Operational statewide"], True),
+    (["Operational for selected departments", "Operational but currently unavailable"], True),
+    (["Operational statewide", "Under development"], False),
+])
+def test_3_4_counts_only_pilot_or_operational_platforms(statuses, shown):
+    q = Q.get()
+    a = _aset(i2_1=["Department-specific GIS portals"])
+    a.rows["2.2"] = {f"r-{n}": Q.Answer("answered", {"system_name": f"S{n}", "status": st})
+                     for n, st in enumerate(statuses)}
+    assert ("3.4" in Q.visible_items(q, a)) is shown
+
+
+def test_do_not_know_trigger_lists_pending_follow_ons():
+    q = Q.get()
+    a = Q.AnswerSet()
+    a.answers["1.4"] = Q.Answer("do_not_know")
+    a.answers["2.1"] = Q.Answer("do_not_know")
+    a.answers["1.6"] = Q.Answer("answered", "None")  # real answer: 1.7 simply not asked
+    pend = {p.item_id: p for p in Q.pending_follow_ons(q, a)}
+    assert pend["1.5"].note == "to be asked once 1.4 is answered"
+    assert pend["2.2"].trigger_id == "2.1"
+    assert pend["3.3"].note == "to be asked once 2.2 is answered"  # chained
+    assert pend["3.4"].trigger_id == "2.2"
+    assert "1.7" not in pend and "1.2" not in pend  # unanswered triggers are not listed
+    for item_id in pend:
+        assert item_id not in Q.visible_items(q, a)
+    a.answers["1.4"] = Q.Answer("answered", "Under development")
+    assert "1.5" not in {p.item_id for p in Q.pending_follow_ons(q, a)}
+    t = Q.AnswerSet()
+    t.answers["6.1"] = Q.Answer("answered", "Pilot use")
+    t.rows["6.2"] = {"agriculture": Q.Answer("do_not_know")}
+    assert {p.item_id for p in Q.pending_follow_ons(q, t)} == {"6.3"}

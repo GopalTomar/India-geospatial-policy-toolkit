@@ -16,7 +16,7 @@ workstream at a time; `pytest -q` after each; commit and push the branch when gr
 | WS-B | SQLAlchemy + Alembic, RLS | Done | WS-B commit | 47 passed, 1 skipped (RLS test needs TEST_DATABASE_URL) |
 | WS-C | Supabase OTP auth, approval, roles | Done | WS-C commit | 110 passed, 1 skipped |
 | WS-D | Usage tracking, admin dashboard, privacy | Done | WS-D commit | 128 passed, 1 skipped |
-| WS-E | Questionnaire v2 engine | Done — awaiting owner checkpoint | WS-E commit | 217 passed, 1 skipped |
+| WS-E | Questionnaire v2 engine | Done — checkpoint approved 15 Dec 2026 | WS-E commit + checkpoint changes | 223 passed, 1 skipped |
 | ⏸ | **Checkpoint: owner reviews questionnaire YAML item by item** | | | |
 | WS-F | Evidence verification | Not started | | |
 | WS-G | Scoring | Not started | | |
@@ -41,6 +41,12 @@ workstream at a time; `pytest -q` after each; commit and push the branch when gr
 - Spec handling (owner, 15 Dec 2026): the .docx originals, `docs/specs/confirmed_decisions.md` and `docs/specs/design_document.md` stay local and git-ignored; only `docs/specs/policy_toolkit_questions.md` and `docs/BUILD_BRIEF.md` are committed. The public explanation goes in `docs/METHODOLOGY.md` (WS-S), marked "pending Geospatial Programme review".
 - The questionnaire Markdown is named `policy_toolkit_questions.md` (the brief's `policy_toolkit_questions_updated_4.md` name is superseded by the owner).
 - Owner checkpoints after WS-E and WS-M; backup push of this branch after every green workstream; never push to `main`; ask before using real Supabase/Brevo/Groq credentials.
+
+## Owner decisions — WS-E checkpoint (15 Dec 2026)
+- Readings 1, 2, 4, 6, 7, 8 and 9 approved as recorded under Assumptions.
+- Reading 3 changed: 3.4 ("more than one platform exists") counts only 2.2 systems with status Pilot, Operational for selected departments, Operational statewide or Operational but currently unavailable; Proposed and Under development do not count (`count(2.2.status in [...]) > 1`). Tested.
+- Reading 5 changed: follow-on questions stay hidden when their trigger is "Do not know", but each is listed in the Data Request list as "to be asked once <trigger item> is answered" (chains included, e.g. 2.1 → 2.2 → 3.3/3.4). Implemented as `core.questionnaire.pending_follow_ons`; shown on the questionnaire page now and written to the Data Request list in WS-H. Tested.
+- Reading 9 clarified: a blank "give …" box stays NULL and renders as [DATA REQUIRED] wherever the policy needs it (e.g. the agency name from 1.1). Never filled with generic text (WS-J).
 
 ## Assumptions
 - WS-A: `GROQ_API_KEY` is optional in production (the app is complete with AI off); all other brief keys except budgets/limits are required. The v1 drafter no longer calls the LLM (it wrote prose, which v2 forbids); polishing returns in WS-N.

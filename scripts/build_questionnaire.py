@@ -47,7 +47,8 @@ RULES: dict[str, dict] = {
     "2.6": {"follow_when": '2.6 in ["Yes, for all key datasets", "Yes, for selected datasets"]'},
     "3.2": {"ask_if": '3.1 != "None"'},
     "3.3": {"ask_if": "any(2.2.status in " + str(OPERATIONAL_2_2).replace("'", '"') + ")"},
-    "3.4": {"ask_if": "rows(2.2) > 1"},
+    # Owner decision (WS-E checkpoint): only Pilot/Operational systems count as platforms.
+    "3.4": {"ask_if": "count(2.2.status in " + str(OPERATIONAL_2_2).replace("'", '"') + ") > 1"},
     "3.5": {"follow_when": '3.5 not in ["Not used", "Planned"]'},
     "3.7": {"follow_when": 'not 3.7 contains "None"'},
     "4.2": {"ask_if": '4.1 != "No trained personnel available"'},

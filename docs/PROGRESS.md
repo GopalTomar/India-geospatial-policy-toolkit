@@ -18,7 +18,7 @@ workstream at a time; `pytest -q` after each; commit and push the branch when gr
 | WS-D | Usage tracking, admin dashboard, privacy | Done | WS-D commit | 128 passed, 1 skipped |
 | WS-E | Questionnaire v2 engine | Done — checkpoint approved 15 Dec 2026 | WS-E commit + checkpoint changes | 223 passed, 1 skipped |
 | ⏸ | **Checkpoint: owner reviews questionnaire YAML item by item** | | | |
-| WS-F | Evidence verification | Not started | | |
+| WS-F | Evidence verification | Done | WS-F commit | 231 passed, 1 skipped |
 | WS-G | Scoring | Not started | | |
 | WS-H | Gaps and selection | Not started | | |
 | WS-I | Legal and Regulatory Alignment Register | Not started | | |
@@ -85,6 +85,13 @@ workstream at a time; `pytest -q` after each; commit and push the branch when gr
 - WS-E: evidence other than "Self-declared" needs a URL or an uploaded file; "Uploaded document" needs a file. New evidence is "Documented, unverified" (confidence M) or "Self-declared" (L), with review_by 12 months ahead. Uploads: 10 MB default, type by content (PDF, DOCX, XLSX, CSV, PNG, JPG), SHA-256 key assessment/<id>/<sha256>; signed URLs last 120 s.
 - WS-E: until WS-F, respondents who disagree on an item are shown as "disputed" (no value, not scored); WS-F adds dispute records and resolution.
 - WS-E: glossary tips link each item to the terms it uses (automatic match plus five paraphrased links: 1.1 Establishing instrument, 1.8 Data custodianship, 2.5 Data currency, 2.6 Authoritative data source, 3.2 Hybrid hosting).
+
+- WS-F: verified confidence is H for Act, Rules, Gazette notification and Government Order; M for every other source type (official web page, Office Memorandum, Cabinet decision, official statement, uploaded document).
+- WS-F: self-declared evidence has nothing to open, so it cannot be verified; the reviewer may return it asking for a document, or leave it self-declared (weight 0.4).
+- WS-F: "returned" and "expired" are computed, not stored statuses: returned evidence (with the reviewer's note, who and when; migration 0003) and evidence past review_by weigh 0. Every accepted record gets review_by = 12 months; the reviewer can set another future date when verifying.
+- WS-F: a reviewer cannot verify or return evidence they submitted.
+- WS-F: when a respondent changes an answer, their verified evidence for that item/row returns to "Documented, unverified" (the verification was of the old answer); adding only explanatory text keeps it.
+- WS-F: disputes are opened automatically when respondents disagree on an item or table row, close as "agreed" when the answers converge, and are resolved by a reviewer choosing the answer that stands (reason required). A resolution holds until any respondent changes their answer again. All answers are kept; disputed items are not scored and their evidence shows as Disputed.
 
 ## Open questions
 - Privacy notice: contact address for deletion requests, retention period confirmation, and data-location requirements (Takshashila to provide).

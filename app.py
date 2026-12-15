@@ -14,6 +14,7 @@ from ui import auth_gate, privacy
 from pages_modules import admin as admin_page
 from pages_modules import assessment as assessment_page
 from pages_modules import glossary as glossary_page
+from pages_modules import review as review_page
 from services import authz
 from pages_modules import (home, india_map, state_explorer, readiness,
                            policy_generator, copilot, comparison, entrepreneurship,
@@ -42,6 +43,7 @@ PAGES = {
     "admin": admin_page.render,
     "assessment": assessment_page.render,
     "glossary": glossary_page.render,
+    "review": review_page.render,
     "privacy": privacy.render_page,
 }
 
@@ -96,6 +98,10 @@ def main():
         if st.sidebar.button("Administration", key="nav_admin",
                              type="primary" if page == "admin" else "secondary"):
             toolkit.nav_to("admin")
+    if authz.allowed(actor, "evidence.verify"):
+        if st.sidebar.button("Review evidence", key="nav_review",
+                             type="primary" if page == "review" else "secondary"):
+            toolkit.nav_to("review")
     toolkit.sidebar_nav(page)
     if st.sidebar.button("Privacy notice", key="nav_privacy"):
         toolkit.nav_to("privacy")

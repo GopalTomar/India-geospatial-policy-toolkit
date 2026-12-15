@@ -208,6 +208,8 @@ class Evidence(Base):
     verified_by: Mapped[str | None] = mapped_column(String(64))
     verified_at: Mapped[datetime | None] = _ts(nullable=True, default=False)
     return_note: Mapped[str | None] = mapped_column(String(1000))
+    returned_by: Mapped[str | None] = mapped_column(String(64))
+    returned_at: Mapped[datetime | None] = _ts(nullable=True, default=False)
     review_by: Mapped[date | None] = mapped_column(Date)
 
 

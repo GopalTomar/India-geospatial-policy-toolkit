@@ -17,7 +17,7 @@ STATE_CHOICES = {"answered": "Answer", "do_not_know": "Do not know",
                  "not_applicable": "Not applicable", "skipped": "Skip for now"}
 STATUS_CHIP = {"verified": "✔ Verified", "documented_unverified": "◐ Documented, unverified",
                "self_declared": "○ Self-declared", "disputed": "⚠ Disputed",
-               "expired": "⌛ Expired"}
+               "expired": "⌛ Expired", "returned": "↩ Returned by reviewer"}
 
 
 def _glossary_help(q: Q.Questionnaire, item: Q.Item) -> str | None:
@@ -164,7 +164,9 @@ def _render_evidence(actor, aid, item, state_code):
     label = f"Evidence ({len(ev)})" if ev else "Evidence (none yet)"
     with st.expander(label):
         for e in ev:
-            chip = STATUS_CHIP.get(e["status"], e["status"])
+            status = e.get("effective_status", e["status"])
+            chip = STATUS_CHIP.get(status, status) + (f" ({e['confidence']})"
+                                                      if status == "verified" else "")
             st.markdown(
                 f"{chip} · **{html.escape(e['evidence_type'])}**"
                 f"{' — ' + html.escape(e['title']) if e['title'] else ''}"

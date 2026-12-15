@@ -1,6 +1,7 @@
 """Shared fixtures. Tests never touch a real database or real credentials:
 each session gets a fresh, migrated SQLite file in a temporary folder."""
 import os
+import shutil
 
 import pytest
 
@@ -16,21 +17,32 @@ from core import database  # noqa: E402
 config.reset_settings()
 
 
+_TEMPLATE = {}
+
+
 @pytest.fixture(scope="session", autouse=True)
 def _session_db(tmp_path_factory):
-    path = tmp_path_factory.mktemp("db") / "test.db"
-    database.init_engine(f"sqlite:///{path.as_posix()}")
+    folder = tmp_path_factory.mktemp("db")
+    template = folder / "template.db"
+    database.init_engine(f"sqlite:///{template.as_posix()}")
     database.migrate()
+    database.engine().dispose()
+    _TEMPLATE["path"] = template
+    path = folder / "test.db"
+    shutil.copyfile(template, path)
+    database.init_engine(f"sqlite:///{path.as_posix()}")
     yield
     database.engine().dispose()
 
 
 @pytest.fixture()
 def fresh_db(tmp_path):
-    """A brand-new migrated database for tests that need isolation; restores the
-    session database afterwards."""
+    """A brand-new migrated database (a copy of the session's migrated template) for
+    tests that need isolation; restores the session database afterwards."""
     previous = database._URL
-    database.init_engine(f"sqlite:///{(tmp_path / 'fresh.db').as_posix()}")
-    database.migrate()
+    path = tmp_path / "fresh.db"
+    shutil.copyfile(_TEMPLATE["path"], path)
+    database.init_engine(f"sqlite:///{path.as_posix()}")
     yield database.engine()
+    database.engine().dispose()
     database.init_engine(previous)

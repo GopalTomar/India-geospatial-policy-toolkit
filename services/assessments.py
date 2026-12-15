@@ -9,7 +9,7 @@ from sqlalchemy import select
 
 from core import questionnaire as Q
 from core.database import session_scope
-from core.models import Assessment, Response, User, utcnow
+from core.models import Assessment, Dispute, Response, User, utcnow
 from services import audit, authz, states, telemetry
 
 RUBRIC_VERSION = "rubric_v1"
@@ -81,24 +81,52 @@ def _responses(s, assessment_id: int) -> list[Response]:
                           .order_by(Response.updated_at)).all())
 
 
-def build_answer_set(responses: list[Response]) -> Q.AnswerSet:
+def _aware(ts):
+    return ts if ts is None or ts.tzinfo else ts.replace(tzinfo=utcnow().tzinfo)
+
+
+def _distinct(rs: list[Response]) -> set:
+    return {(r.answer_state, repr(r.value)) for r in rs}
+
+
+def _disputes(s, assessment_id: int) -> list[Dispute]:
+    return list(s.scalars(select(Dispute).where(Dispute.assessment_id == assessment_id)
+                          .order_by(Dispute.id)).all())
+
+
+def _valid_resolution(d: Dispute | None, rs: list[Response]) -> Response | None:
+    """A reviewer's resolution holds until any respondent changes their answer again."""
+    if d is None or d.status != "resolved" or d.resolution_response_id is None:
+        return None
+    chosen = next((r for r in rs if r.id == d.resolution_response_id), None)
+    if chosen is None:
+        return None
+    latest = max(_aware(r.updated_at) for r in rs)
+    return chosen if latest <= _aware(d.resolved_at) else None
+
+
+def build_answer_set(responses: list[Response],
+                     disputes: list[Dispute] | None = None) -> Q.AnswerSet:
     """Effective answers. Where respondents disagree, the item/row is 'disputed' (no
-    value) until a reviewer resolves it; nothing is overwritten."""
+    value, not scored) until a reviewer resolves it; nothing is overwritten."""
     q = Q.get()
     grouped: dict[tuple[str, str], list[Response]] = {}
     for r in responses:
         grouped.setdefault((r.item_id, r.row_key or ""), []).append(r)
+    last_resolved = {}
+    for d in disputes or []:
+        if d.status == "resolved":
+            last_resolved[(d.item_id, d.row_key or "")] = d
     aset = Q.AnswerSet()
     for (item_id, row_key), rs in grouped.items():
         item = q.items.get(item_id)
         if item is None:
             continue
-        distinct = {(r.answer_state, repr(r.value)) for r in rs}
-        if len(distinct) > 1:
-            ans = Q.Answer("disputed")
-        else:
-            r = rs[-1]
-            ans = Q.Answer(r.answer_state, r.value, r.text_note, r.na_justification)
+        r = rs[-1]
+        if len(_distinct(rs)) > 1:
+            r = _valid_resolution(last_resolved.get((item_id, row_key)), rs)
+        ans = Q.Answer("disputed") if r is None else \
+            Q.Answer(r.answer_state, r.value, r.text_note, r.na_justification)
         if item.is_table:
             aset.rows.setdefault(item_id, {})[row_key] = ans
         else:
@@ -106,11 +134,33 @@ def build_answer_set(responses: list[Response]) -> Q.AnswerSet:
     return aset
 
 
+def _sync_dispute(s, assessment_id: int, item_id: str, row_key: str) -> None:
+    """Open a dispute when respondents disagree; close it when they agree again."""
+    rs = list(s.scalars(select(Response).where(
+        Response.assessment_id == assessment_id, Response.item_id == item_id,
+        Response.row_key == row_key).order_by(Response.id)).all())
+    ds = [d for d in _disputes(s, assessment_id) if d.item_id == item_id
+          and (d.row_key or "") == row_key]
+    open_d = next((d for d in ds if d.status == "open"), None)
+    if len(_distinct(rs)) > 1:
+        resolved = [d for d in ds if d.status == "resolved"]
+        if _valid_resolution(resolved[-1] if resolved else None, rs) is not None:
+            return
+        if open_d is None:
+            s.add(Dispute(assessment_id=assessment_id, item_id=item_id, row_key=row_key,
+                          response_ids=[r.id for r in rs]))
+        else:
+            open_d.response_ids = [r.id for r in rs]
+    elif open_d is not None:
+        open_d.status, open_d.resolved_at = "agreed", utcnow()
+        open_d.note = "Respondents' answers now agree."
+
+
 def answer_set(actor, assessment_id: int) -> Q.AnswerSet:
     with session_scope() as s:
         a = _get(s, assessment_id)
         authz.require(actor, "assessment.read", a.state_code)
-        return build_answer_set(_responses(s, assessment_id))
+        return build_answer_set(_responses(s, assessment_id), _disputes(s, assessment_id))
 
 
 def save_answer(actor, assessment_id: int, item_id: str, state: str, value=None,
@@ -126,7 +176,7 @@ def save_answer(actor, assessment_id: int, item_id: str, state: str, value=None,
         authz.require(actor, "response.write", a.state_code)
         if a.status == "confirmed_locked":
             raise Q.AnswerError("This assessment is locked.")
-        current = build_answer_set(_responses(s, assessment_id))
+        current = build_answer_set(_responses(s, assessment_id), _disputes(s, assessment_id))
         if item_id not in Q.visible_items(q, current):
             raise Q.AnswerError("This question is not asked, given the earlier answers.")
         if item.is_table and not row_key:
@@ -155,6 +205,11 @@ def save_answer(actor, assessment_id: int, item_id: str, state: str, value=None,
         resp.updated_by, resp.updated_at = actor.user_id, utcnow()
         a.updated_by, a.updated_at = actor.user_id, utcnow()
         s.flush()
+        if old is not None and (old["state"], old["value"]) != (new["state"], new["value"]):
+            from services import evidence as E
+            E.reset_verification(s, assessment_id, item_id, row_key, actor.user_id,
+                                 actor.user_id)
+        _sync_dispute(s, assessment_id, item_id, row_key)
         audit.record(s, actor.user_id, "answer", "response", resp.id,
                      field=f"{item_id}{'/' + row_key if row_key else ''}", old=old, new=new)
         rid = resp.id
@@ -183,6 +238,8 @@ def remove_register_row(actor, assessment_id: int, item_id: str, row_key: str) -
         audit.record(s, actor.user_id, "remove_row", "response", resp.id,
                      field=f"{item_id}/{row_key}", old={"value": resp.value})
         s.delete(resp)
+        s.flush()
+        _sync_dispute(s, assessment_id, item_id, row_key)
         a.updated_by, a.updated_at = actor.user_id, utcnow()
 
 
@@ -224,4 +281,63 @@ def progress(actor, assessment_id: int) -> dict:
         recorded = [i for i in vis if (i in aset.answers) or aset.rows.get(i)]
         answered = [i for i in vis if aset.is_answered(q.items[i])]
         out[dim] = {"visible": len(vis), "recorded": len(recorded), "answered": len(answered)}
+    return out
+
+
+# ---------------------------------------------------------------------------
+# WS-F: disputes
+# ---------------------------------------------------------------------------
+def list_disputes(actor, assessment_id: int, status: str | None = "open") -> list[dict]:
+    with session_scope() as s:
+        a = _get(s, assessment_id)
+        authz.require(actor, "assessment.read", a.state_code)
+        out = []
+        for d in _disputes(s, assessment_id):
+            if status and d.status != status:
+                continue
+            rs = [s.get(Response, rid) for rid in d.response_ids or []]
+            names = {u.id: u.full_name for u in s.scalars(select(User).where(
+                User.id.in_([r.respondent_id for r in rs if r])))}
+            out.append({"id": d.id, "item_id": d.item_id, "row_key": d.row_key,
+                        "status": d.status, "note": d.note, "created_at": d.created_at,
+                        "resolution_response_id": d.resolution_response_id,
+                        "responses": [{"id": r.id, "respondent": names.get(r.respondent_id),
+                                       "department": r.department, "state": r.answer_state,
+                                       "value": r.value, "text": r.text_note,
+                                       "updated_at": r.updated_at} for r in rs if r]})
+        return out
+
+
+def resolve_dispute(actor, dispute_id: int, response_id: int, note: str) -> None:
+    """Reviewer chooses which respondent's answer stands; the others are kept."""
+    note = (note or "").strip()[:1000]
+    if not note:
+        raise ValueError("Record why this answer was chosen.")
+    with session_scope() as s:
+        d = s.get(Dispute, dispute_id)
+        if d is None:
+            raise NotFound("Dispute not found.")
+        a = _get(s, d.assessment_id)
+        authz.require(actor, "dispute.resolve", a.state_code)
+        if d.status != "open":
+            raise ValueError("This dispute is already closed.")
+        if response_id not in (d.response_ids or []):
+            raise ValueError("Choose one of the disputed answers.")
+        d.status, d.resolution_response_id = "resolved", response_id
+        d.resolved_by, d.resolved_at, d.note = actor.user_id, utcnow(), note
+        audit.record(s, actor.user_id, "resolve", "dispute", d.id,
+                     field=f"{d.item_id}{'/' + d.row_key if d.row_key else ''}",
+                     new={"response_id": response_id})
+        state_code, item_id = a.state_code, d.item_id
+    telemetry.log_event(actor, "dispute_resolved", "dispute", dispute_id, state_code,
+                        meta={"item": item_id})
+
+
+def disputed_items(assessment_id: int) -> set[tuple[str, str]]:
+    """(item, row) pairs currently disputed (internal use by evidence and scoring)."""
+    with session_scope() as s:
+        aset = build_answer_set(_responses(s, assessment_id), _disputes(s, assessment_id))
+    out = {(i, "") for i, a in aset.answers.items() if a.state == "disputed"}
+    out |= {(i, rk) for i, rows in aset.rows.items() for rk, a in rows.items()
+            if a.state == "disputed"}
     return out

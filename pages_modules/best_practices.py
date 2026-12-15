@@ -17,5 +17,5 @@ def render():
             st.write(summary)
             st.success(f"Key lesson: {lesson}")
     st.divider()
-    toolkit.next_action("Apply these lessons in your implementation roadmap.",
-                        "roadmap_generator", "Go to Roadmap Generator")
+    toolkit.next_action("Record your State's current position, with evidence.",
+                        "assessment", "Go to the questionnaire")

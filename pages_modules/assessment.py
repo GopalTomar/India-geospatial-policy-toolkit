@@ -9,6 +9,7 @@ import streamlit as st
 from core import questionnaire as Q
 from core import storage
 from services import assessments as A
+from services import scoring
 from services import authz, states
 from services import evidence as E
 from ui import context
@@ -320,6 +321,7 @@ def render():
     if whole and whole.at:
         st.caption(f"Last edited by {whole.by_name or 'a former user'} on "
                    f"{whole.at.strftime('%d %b %Y, %H:%M')} UTC")
+    _render_scores(actor, aid)
     pending = {pf.item_id: pf for pf in Q.pending_follow_ons(q, aset)}
     tabs = st.tabs([f"{d}. {t}  ({prog[d]['answered']}/{prog[d]['visible']})"
                     for d, t in q.dimensions.items()])
@@ -336,3 +338,38 @@ def render():
                       if i.id not in visible and i.id not in pending]
             if hidden:
                 st.caption("Not asked, given the answers so far: " + ", ".join(hidden))
+
+
+STATUS_TEXT = {"published": "Published", "provisional": "Provisional: evidence quality below "
+               "threshold", "insufficient": "Insufficient evidence: too few items answered"}
+
+
+def _fmt(x, pct=False):
+    if x is None:
+        return "—"
+    return f"{x * 100:.0f}%" if pct else f"{x:.0f}"
+
+
+def _render_scores(actor, aid):
+    r = scoring.score_assessment(actor, aid)
+    with st.expander("Readiness scores (preview)"):
+        st.caption(f"Rubric {r.rubric_version} ({r.rubric_status}). Claimed counts every "
+                   "answer; evidenced counts only Verified and Documented answers. A tier is "
+                   f"published only when every dimension has coverage ≥ "
+                   f"{r.thresholds['coverage']:.0%} and evidence quality ≥ "
+                   f"{r.thresholds['evidence_quality']:.2f}.")
+        st.dataframe([{"Dimension": f"{d.dimension}. {d.title}",
+                       "Claimed": _fmt(d.claimed) if d.status != "insufficient" else "—",
+                       "Evidenced": _fmt(d.evidenced) if d.status != "insufficient" else "—",
+                       "Coverage": _fmt(d.coverage, True),
+                       "Evidence quality": "—" if d.evidence_quality is None
+                       else f"{d.evidence_quality:.2f}",
+                       "Status": STATUS_TEXT[d.status]} for d in r.dimensions.values()],
+                     hide_index=True, width="stretch")
+        if r.tier_status == "published":
+            st.success(f"Tier: {r.tier} (evidenced composite {r.evidenced_composite:.0f}/100; "
+                       f"claimed {r.claimed_composite:.0f}/100)")
+        elif r.tier_status == "provisional":
+            st.info("Tier withheld: provisional until more answers are verified.")
+        else:
+            st.info("Tier withheld: insufficient evidence.")

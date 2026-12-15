@@ -52,21 +52,6 @@ LOCAL_DATABASE_URL = "sqlite:///" + (BASE_PATH / "data" / "app.db").as_posix()
 LOCAL_STORAGE_DIR = str(BASE_PATH / "storage")
 
 # ---------------------------------------------------------------------------
-# v1 constants still used by v1 modules until they are retired (WS-G / WS-M).
-# ---------------------------------------------------------------------------
-READINESS_DIMENSIONS = [
-    "Institutional & Governance",
-    "Data Infrastructure & Standards",
-    "Technology & Platforms",
-    "Human Capacity & Skills",
-    "Legal, Privacy & Sharing",
-    "Applications & Citizen Services",
-]
-QUESTIONS_PER_DIMENSION = 4
-MAX_SCORE_PER_QUESTION = 4
-TIER_THRESHOLDS = {"Emerging": (0, 40), "Developing": (40, 70), "Advanced": (70, 100.0001)}
-
-# ---------------------------------------------------------------------------
 # Settings
 # ---------------------------------------------------------------------------
 APP_ENVS = ("local", "production")

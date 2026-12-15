@@ -4,7 +4,7 @@ import os
 import streamlit as st
 
 import config
-from core import rag, llm, pdf_ingest, toolkit
+from core import llm, pdf_ingest, rag, toolkit
 
 
 def render():

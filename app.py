@@ -1,45 +1,31 @@
 """
 State Geospatial Policy Toolkit — application shell.
 
-A practical, workflow-driven toolkit (not a dashboard) that guides a user from
-state context → readiness diagnosis → gaps → planning → policy draft → compliance
-→ benchmarking → a complete exported policy package.
+Signed-in State/UT representatives answer the questionnaire with evidence; the toolkit
+turns confirmed, evidence-backed answers into a six-deliverable policy package.
 """
 import streamlit as st
 
 import bootstrap
 import config
 from core import toolkit
-from ui import auth_gate, privacy
 from pages_modules import admin as admin_page
 from pages_modules import assessment as assessment_page
+from pages_modules import best_practices, copilot, home, india_map, state_explorer
 from pages_modules import glossary as glossary_page
 from pages_modules import review as review_page
 from services import authz
-from pages_modules import (home, india_map, state_explorer, readiness,
-                           policy_generator, copilot, comparison, entrepreneurship,
-                           citizen_impact, legal_compliance, best_practices,
-                           roadmap_generator, exporter, gap_analysis, workflow)
+from ui import auth_gate, privacy
 
 st.set_page_config(page_title="State Geospatial Policy Toolkit",
                    page_icon="🛰️", layout="wide")
 
 PAGES = {
     "home": home.render,
-    "workflow": workflow.render,
     "india_map": india_map.render,
     "state_explorer": state_explorer.render,
     "copilot": copilot.render,
-    "readiness": readiness.render,
-    "legal_compliance": legal_compliance.render,
-    "gap_analysis": gap_analysis.render,
-    "roadmap_generator": roadmap_generator.render,
     "best_practices": best_practices.render,
-    "citizen_impact": citizen_impact.render,
-    "entrepreneurship": entrepreneurship.render,
-    "policy_generator": policy_generator.render,
-    "comparison": comparison.render,
-    "exporter": exporter.render,
     "admin": admin_page.render,
     "assessment": assessment_page.render,
     "glossary": glossary_page.render,

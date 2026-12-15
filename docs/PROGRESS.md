@@ -19,7 +19,7 @@ workstream at a time; `pytest -q` after each; commit and push the branch when gr
 | WS-E | Questionnaire v2 engine | Done — checkpoint approved 15 Dec 2026 | WS-E commit + checkpoint changes | 223 passed, 1 skipped |
 | ⏸ | **Checkpoint: owner reviews questionnaire YAML item by item** | | | |
 | WS-F | Evidence verification | Done | WS-F commit | 231 passed, 1 skipped |
-| WS-G | Scoring | Not started | | |
+| WS-G | Scoring | Done | WS-G commit | 248 passed, 1 skipped |
 | WS-H | Gaps and selection | Not started | | |
 | WS-I | Legal and Regulatory Alignment Register | Not started | | |
 | WS-J | Clause library, policy builder | Not started | | |
@@ -92,6 +92,14 @@ workstream at a time; `pytest -q` after each; commit and push the branch when gr
 - WS-F: a reviewer cannot verify or return evidence they submitted.
 - WS-F: when a respondent changes an answer, their verified evidence for that item/row returns to "Documented, unverified" (the verification was of the old answer); adding only explanatory text keeps it.
 - WS-F: disputes are opened automatically when respondents disagree on an item or table row, close as "agreed" when the answers converge, and are resolved by a reviewer choosing the answer that stands (reason required). A resolution holds until any respondent changes their answer again. All answers are kept; disputed items are not scored and their evidence shows as Disputed.
+
+- WS-G: rubric_v1.yaml copies the design document's ladders (worst → best) as exact option labels; the loader checks every ladder against the questionnaire. Where the design mapping attaches an evidence condition, it is applied as a gate: 1.2 "Binding directions" counts only with Act/Rules/Gazette/G.O. evidence ("legal basis cited"); 3.3 "Tested disaster recovery" counts only with dated evidence ("needs a test date"); 2.3 and 6.7 reach 4 only with Verified evidence, else 3 ("mandatory" / "published findings" have no structured answer); 3.7 scores 4 for CORS only with Verified evidence ("statewide coverage evidenced"). Gates apply to claimed and evidenced scores alike.
+- WS-G: 3.7 "Other GNSS systems" scores 2 with the precision survey tools (the design mapping does not place it). 4.5 "No evaluation" scores 0 with "Attendance only". 5.4 "Not applicable (explain)" is excluded, not scored.
+- WS-G: an item's evidence status is the best status among its evidence (returned evidence ignored); an answer with no usable evidence is self-declared (0.4). Expired-only evidence weighs 0.
+- WS-G: coverage counts only items actually asked (follow-ons hidden by their "Ask if" are not counted); justified "Not applicable" is excluded from both sides; "Do not know", skipped and disputed lower coverage. A table item scores the mean of its scorable rows; a 2.5 row marked Available but missing coverage, digitisation or currency is not scored (unknown, not zero); 4.2 scores adequacy only.
+- WS-G: the composite needs a value for all six dimensions; otherwise it is not shown. Tier: published when every dimension is published; "provisional" when coverage is met everywhere but evidence quality is not; else "insufficient evidence".
+- WS-G: v1 pages built on the retired readiness flow were retired now rather than in WS-M (they could not run without it); see CHANGELOG.md. Migration 0004 drops the temporary legacy_v1_assessments table (0001 left unchanged).
+- WS-P to do: the India map uses st.components.v1.html, deprecated in Streamlit 1.68 (replace with st.iframe).
 
 ## Open questions
 - Privacy notice: contact address for deletion requests, retention period confirmation, and data-location requirements (Takshashila to provide).

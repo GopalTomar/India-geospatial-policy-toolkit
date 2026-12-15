@@ -1,0 +1,29 @@
+# Changelog
+
+## 2.0.0 — unreleased (branch `feature/v2-evidence-auth`)
+
+### Added
+- Sign-in with an emailed one-time code (Supabase Auth), onboarding, administrator approval,
+  roles and State/UT scoping enforced in the service layer.
+- Usage tracking (who, for what, from where) with an administrator dashboard, backups and
+  a privacy notice.
+- Questionnaire v4 (50 items) with conditional questions, "Do not know" / "Not applicable",
+  evidence for every answer, private uploads and a glossary.
+- Evidence review: verify or return, expiry after 12 months, disputes between respondents.
+- Rubric-driven scoring (`content/rubric_v1.yaml`, pending Geospatial Programme review):
+  claimed and evidenced scores, coverage and evidence quality per dimension; a tier is
+  published only on the evidenced composite when every dimension meets the thresholds.
+
+### Removed
+- The v1 24-question self-rated readiness assessment (`READINESS_QUESTIONS`) and its
+  capacity tiers, replaced by the 50-item questionnaire and rubric scoring.
+- The v1 five-yes/no legal compliance checker (`LEGAL_COMPONENTS`) and its percentage
+  score; legal alignment is reported requirement by requirement, without a percentage.
+- v1 pages built on that flow: Readiness Assessment, Legal Compliance Checker, Gap
+  Analysis, Roadmap Generator, Policy Drafting Tool, Policy Package Exporter, Guided
+  Workflow, State Benchmarking, Citizen Impact Planner, Entrepreneurship Explorer.
+  Their v2 replacements (gaps, legal register, policy builder, roadmap, six deliverables)
+  follow in later workstreams. State Benchmarking is recorded as a future feature using
+  evidenced scores only.
+- The user-pasted AI key; AI polishing uses a server-side key only.
+- v1 self-assessments stored locally are not migrated (they were self-rated).

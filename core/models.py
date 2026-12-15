@@ -462,19 +462,4 @@ class StateAttribute(Base):
     updated_at: Mapped[datetime] = _ts()
 
 
-class LegacyV1Assessment(Base):
-    """TEMPORARY: v1 24-question self-assessments, kept only so the v1 pages run until
-    they are retired (WS-G/WS-M). Removed from migration 0001 before release."""
-    __tablename__ = "legacy_v1_assessments"
-    id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    state_code: Mapped[str] = mapped_column(String(16), index=True)
-    state_name: Mapped[str] = mapped_column(String(200))
-    composite_score: Mapped[float] = mapped_column()
-    tier: Mapped[str] = mapped_column(String(32))
-    dimension_scores: Mapped[dict[str, Any]] = mapped_column(JSON)
-    responses: Mapped[dict[str, Any]] = mapped_column(JSON)
-    created_by: Mapped[str] = mapped_column(String(200))
-    created_at: Mapped[datetime] = _ts()
-
-
 APPEND_ONLY_TABLES = ("audit_log",)

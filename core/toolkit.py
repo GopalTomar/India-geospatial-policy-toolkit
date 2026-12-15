@@ -12,20 +12,13 @@ state facts or scores are invented here.
 """
 import streamlit as st
 
-import config
-
 # ---------------------------------------------------------------------------
 # Workflow definition (the 8 guided steps -> the tool page that fulfils each)
 # ---------------------------------------------------------------------------
 STEPS = [
     ("select", "Select State/UT", "india_map"),
     ("context", "Build State Context", "state_explorer"),
-    ("readiness", "Readiness Assessment", "readiness"),
-    ("gaps", "Review Gaps", "gap_analysis"),
-    ("roadmap", "Generate Roadmap", "roadmap_generator"),
-    ("draft", "Draft Policy", "policy_generator"),
-    ("compliance", "Check Compliance", "legal_compliance"),
-    ("export", "Export Toolkit Package", "exporter"),
+    ("assess", "Answer the questionnaire with evidence", "assessment"),
 ]
 STEP_KEYS = [s[0] for s in STEPS]
 STEP_LABELS = {s[0]: s[1] for s in STEPS}
@@ -76,25 +69,8 @@ def is_done(step, name=None):
     name = name or active_state()
     if not name:
         return False
-    # Derive completion from real artifacts where possible.
     if step == "select":
         return bool(name)
-    if step == "readiness":
-        from core import db, data_loader
-        r = data_loader.get_state(name)
-        return bool(r and db.latest_assessment(r["state_code"]))
-    if step == "roadmap":
-        rm = st.session_state.get("last_roadmap")
-        return bool(rm and rm.get("state") == name)
-    if step == "draft":
-        p = st.session_state.get("last_policy")
-        return bool(p and p.get("state_name") == name)
-    if step == "compliance":
-        c = st.session_state.get("last_compliance")
-        return bool(c and c.get("state") == name)
-    if step == "export":
-        pk = st.session_state.get("last_package")
-        return bool(pk and pk.get("state_name") == name)
     return name in _done_set(step)
 
 
@@ -245,52 +221,26 @@ def progress(step_key):
 
 
 def summary_panel(location=None):
-    """Toolkit status panel (active state + workflow statuses)."""
+    """Active State/UT for the context tools."""
     target = location or st.sidebar
     name = active_state() or "— none —"
-    target.markdown('<div class="tk-section">Toolkit status</div>', unsafe_allow_html=True)
+    target.markdown('<div class="tk-section">Context</div>', unsafe_allow_html=True)
     target.markdown(f"**Active State/UT:** {name}")
-    cs = current_step()
-    target.markdown(f"**Current step:** {cs + 1} of {len(STEPS)} · {STEP_LABELS[STEP_KEYS[cs]]}")
-    rows = [
-        ("Readiness", status_label("readiness")),
-        ("Roadmap", status_label("roadmap")),
-        ("Policy draft", status_label("draft")),
-        ("Compliance", status_label("compliance")),
-        ("Export package", status_label("export")),
-    ]
-    html = "".join(f"<div style='margin:.15rem 0'>{lbl}: {_pill(stt)}</div>"
-                   for lbl, stt in rows)
-    target.markdown(html, unsafe_allow_html=True)
 
 
 # ---------------------------------------------------------------------------
 # Sidebar workflow navigation
 # ---------------------------------------------------------------------------
 NAV_SECTIONS = [
-    ("Start", [("🧭 Toolkit Home", "home"), ("▶️ Guided Workflow", "workflow")]),
-    ("Assessment (v2)", [
+    ("Start", [("Toolkit home", "home")]),
+    ("Assessment", [
         ("Questionnaire and evidence", "assessment"),
         ("Glossary", "glossary")]),
-    ("Step 1 · Context", [
-        ("State Context Builder", "state_explorer"),
-        ("India Map / State Selector", "india_map"),
-        ("Framework Q&A Assistant", "copilot")]),
-    ("Step 2 · Diagnose", [
-        ("Readiness Assessment Tool", "readiness"),
-        ("Legal Compliance Checker", "legal_compliance"),
-        ("Gap Analysis Summary", "gap_analysis")]),
-    ("Step 3 · Plan", [
-        ("Roadmap Generator", "roadmap_generator"),
-        ("Best Practices Reference", "best_practices"),
-        ("Citizen Impact Planner", "citizen_impact"),
-        ("Entrepreneurship Explorer", "entrepreneurship")]),
-    ("Step 4 · Draft", [
-        ("Policy Drafting Tool", "policy_generator"),
-        ("Policy Copilot", "copilot")]),
-    ("Step 5 · Compare & Export", [
-        ("State Benchmarking Tool", "comparison"),
-        ("Policy Package Exporter", "exporter")]),
+    ("Context and reference", [
+        ("India map / State selector", "india_map"),
+        ("State context", "state_explorer"),
+        ("Best practices", "best_practices"),
+        ("Framework Q&A", "copilot")]),
 ]
 
 

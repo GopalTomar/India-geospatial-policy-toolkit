@@ -24,46 +24,6 @@ GUIDING_PRINCIPLES = [
     "Inclusivity — services reach the last citizen.",
 ]
 
-# Six readiness dimensions x four questions (24 items).
-READINESS_QUESTIONS = {
-    "Institutional & Governance": [
-        "Is there a designated state geospatial nodal agency / cell?",
-        "Does a state geospatial strategy or policy exist and is it funded?",
-        "Is there inter-departmental coordination for spatial data?",
-        "Are roles, ownership and update responsibilities clearly assigned?",
-    ],
-    "Data Infrastructure & Standards": [
-        "Is a state Spatial Data Infrastructure (SDI) / GIS portal operational?",
-        "Are common data standards and metadata catalogues adopted?",
-        "Is foundational data (base maps, parcels, addresses) maintained?",
-        "Is there a single authoritative source for key datasets?",
-    ],
-    "Technology & Platforms": [
-        "Is there a shared GIS platform / cloud infrastructure?",
-        "Are remote-sensing and satellite data pipelines in use?",
-        "Are APIs/services available for departments and the public?",
-        "Is positioning infrastructure (CORS/NavIC) leveraged?",
-    ],
-    "Human Capacity & Skills": [
-        "Are trained GIS personnel available across departments?",
-        "Are regular capacity-building / training programmes run?",
-        "Is there academic / industry collaboration for skills?",
-        "Is geospatial literacy embedded in decision-making?",
-    ],
-    "Legal, Privacy & Sharing": [
-        "Is there a data-sharing and access policy?",
-        "Are privacy and security safeguards defined for location data?",
-        "Is licensing for open and restricted data defined?",
-        "Are liability and quality-assurance norms in place?",
-    ],
-    "Applications & Citizen Services": [
-        "Are geospatial applications used for planning and monitoring?",
-        "Are citizen-facing location services deployed?",
-        "Is GIS used for disaster early warning and response?",
-        "Are outcomes measured and published?",
-    ],
-}
-
 ENTREPRENEURSHIP_COMPONENTS = [
     ("Start-up enablement", "Incubation, challenge grants and access to state geospatial data for ventures."),
     ("Skilling & talent", "GIS/RS skilling pipelines linking academia, ITIs and industry."),
@@ -80,14 +40,6 @@ CITIZEN_USE_CASES = [
     ("Urban services", "Property tax, utilities and mobility on a city digital twin."),
     ("Health access", "Facility mapping, outreach routing and tele-health locators."),
     ("Welfare targeting", "Spatial targeting and saturation tracking of schemes."),
-]
-
-LEGAL_COMPONENTS = [
-    ("Data-sharing & access policy", "Defines who can access which datasets and how."),
-    ("Privacy & data protection", "Safeguards for personal and sensitive location data."),
-    ("Security & restricted data", "Handling of sensitive sites and attributes."),
-    ("Licensing & open data", "Open-by-default licensing with clear restricted classes."),
-    ("Quality, liability & standards", "Accuracy norms, metadata and accountability."),
 ]
 
 BEST_PRACTICES = [
@@ -152,14 +104,10 @@ def as_corpus():
     chunks = []
     chunks.append(("Objectives", " ".join(OBJECTIVES)))
     chunks.append(("Guiding Principles", " ".join(GUIDING_PRINCIPLES)))
-    for dim, qs in READINESS_QUESTIONS.items():
-        chunks.append((f"Readiness — {dim}", " ".join(qs)))
     for name, desc in ENTREPRENEURSHIP_COMPONENTS:
         chunks.append((f"Entrepreneurship — {name}", desc))
     for name, desc in CITIZEN_USE_CASES:
         chunks.append((f"Citizen use case — {name}", desc))
-    for name, desc in LEGAL_COMPONENTS:
-        chunks.append((f"Legal — {name}", desc))
     for name, summary, lesson in BEST_PRACTICES:
         chunks.append((f"Best practice — {name}", f"{summary} Key lesson: {lesson}"))
     for tier, horizons in ROADMAP_TIERS.items():

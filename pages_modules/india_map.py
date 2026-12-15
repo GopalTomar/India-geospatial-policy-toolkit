@@ -129,8 +129,8 @@ def render():
 
 
 def _build_map(df, gj, field, label, show_districts):
-    import folium
     import branca.colormap as cm
+    import folium
 
     m = folium.Map(location=[22.6, 80.0], zoom_start=4, tiles=None, control_scale=True)
 

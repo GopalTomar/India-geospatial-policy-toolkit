@@ -235,6 +235,7 @@ NAV_SECTIONS = [
     ("Start", [("Toolkit home", "home")]),
     ("Assessment", [
         ("Questionnaire and evidence", "assessment"),
+        ("Gaps and selection", "gaps"),
         ("Glossary", "glossary")]),
     ("Context and reference", [
         ("India map / State selector", "india_map"),

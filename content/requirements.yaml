@@ -1,0 +1,29 @@
+# Starter requirement library (design document). Text is paraphrased; clause_ref stays
+# null until a person reads the primary text (Appendix B: NGP 2022 clause numbers are
+# not yet verified). binding is taken from the source's binding class ("yes" = binding).
+# STATUS: pending Geospatial Programme review.
+requirements:
+  - {id: R01, source_id: NGP2022, clause_ref: null, tested_by: ["1.1", "1.2", "1.6"],
+     text: "State arrangements for geospatial information management exist at sub-national level"}
+  - {id: R02, source_id: NGP2022, clause_ref: null, tested_by: ["2.1", "2.2", "3.6"],
+     text: "State data can be offered as a partnering data node to the NGDR / Unified Geospatial Interface"}
+  - {id: R03, source_id: NGP2022, clause_ref: null, tested_by: ["5.1", "5.6", "3.6"],
+     text: "Public-funded geospatial data treated as a common good and made easily available"}
+  - {id: R04, source_id: NGP2022, clause_ref: null, tested_by: ["2.3", "2.4", "3.4"],
+     text: "Open standards, open data and open platforms encouraged"}
+  - {id: R05, source_id: GUIDE2021, clause_ref: null, tested_by: ["5.1", "5.2"],
+     text: "No prior approval demanded of Indian entities for acquiring or publishing non-negative-list data"}
+  - {id: R06, source_id: GUIDE2021, clause_ref: null, tested_by: ["5.2", "5.5"],
+     text: "Sensitive attributes handled per DST's negative list"}
+  - {id: R07, source_id: NDSAP2012, clause_ref: null, tested_by: ["5.2"],
+     text: "Access classes (open, registered, restricted) and a negative list defined"}
+  - {id: R08, source_id: GODL2017, clause_ref: null, tested_by: ["5.6"],
+     text: "A reuse licence stated for published datasets (GODL-India 2017 or a State licence)"}
+  - {id: R09, source_id: DPDP2023, clause_ref: null, tested_by: ["5.4", "5.8"],
+     text: "Lawful basis, notice, rights handling and breach response for personal data in geodata"}
+  - {id: R10, source_id: CERTIN2022, clause_ref: null, tested_by: ["5.5", "3.3"],
+     text: "Cyber incidents reported to CERT-In within 6 hours"}
+  - {id: R11, source_id: NFDS2026, clause_ref: null, tested_by: ["1.6", "5.1"],
+     text: "A State Data Governance Committee chaired by the Chief Secretary"}
+  - {id: R12, source_id: BIS-LITD22, clause_ref: null, tested_by: ["2.4"],
+     text: "Metadata documented to the Indian standard"}

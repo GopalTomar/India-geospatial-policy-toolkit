@@ -12,6 +12,7 @@ from core import toolkit
 from pages_modules import admin as admin_page
 from pages_modules import assessment as assessment_page
 from pages_modules import best_practices, copilot, home, india_map, state_explorer
+from pages_modules import gaps as gaps_page
 from pages_modules import glossary as glossary_page
 from pages_modules import review as review_page
 from services import authz
@@ -29,6 +30,7 @@ PAGES = {
     "admin": admin_page.render,
     "assessment": assessment_page.render,
     "glossary": glossary_page.render,
+    "gaps": gaps_page.render,
     "review": review_page.render,
     "privacy": privacy.render_page,
 }

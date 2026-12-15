@@ -20,7 +20,7 @@ workstream at a time; `pytest -q` after each; commit and push the branch when gr
 | ⏸ | **Checkpoint: owner reviews questionnaire YAML item by item** | | | |
 | WS-F | Evidence verification | Done | WS-F commit | 231 passed, 1 skipped |
 | WS-G | Scoring | Done | WS-G commit | 248 passed, 1 skipped |
-| WS-H | Gaps and selection | Not started | | |
+| WS-H | Gaps and selection | Done | WS-H commit | 268 passed, 1 skipped |
 | WS-I | Legal and Regulatory Alignment Register | Not started | | |
 | WS-J | Clause library, policy builder | Not started | | |
 | WS-K | Implementation Roadmap | Not started | | |
@@ -100,6 +100,13 @@ workstream at a time; `pytest -q` after each; commit and push the branch when gr
 - WS-G: the composite needs a value for all six dimensions; otherwise it is not shown. Tier: published when every dimension is published; "provisional" when coverage is met everywhere but evidence quality is not; else "insufficient evidence".
 - WS-G: v1 pages built on the retired readiness flow were retired now rather than in WS-M (they could not run without it); see CHANGELOG.md. Migration 0004 drops the temporary legacy_v1_assessments table (0001 left unchanged).
 - WS-P to do: the India map uses st.components.v1.html, deprecated in Streamlit 1.68 (replace with st.iframe).
+
+- WS-H: gap_rules.yaml (39 rules, "pending Geospatial Programme review") follows the design document's "Gap raised" column. A gap is raised only where the answer shows an arrangement is absent (none / proposed / informal / under development, as listed per item); partial arrangements lower the score but raise no gap. Items with no gap rule are 1.4 (decides the package mode), 4.2 (staffing record; a missing headcount becomes a Data Request), the priority-ranking items and the registers.
+- WS-H: gap status "identified" when the absence is backed by Documented or Verified evidence, else "reported_absence" (self-declared). "Do not know" → data_required (no severity, no decision asked); justified "Not applicable" → excluded. Disputed and skipped items raise nothing until resolved/answered.
+- WS-H: severity is a design proposal: high when a linked requirement comes from a binding source (Appendix A binding = yes: GUIDE2021, DPDP2023, CERTIN2022 → R05, R06, R09, R10); medium when the answer is the bottom of the rubric ladder; low otherwise. Binding gaps are listed under "For legal review" with the exact sentence whether or not they are selected.
+- WS-H: content/sources.yaml (Appendix A, checked_on 2026-12-08) and content/requirements.yaml (R01–R12, clause_ref null) were created now because the binding flag needs them; WS-I builds the legal register on them.
+- WS-H: gap selections are stored per (gap code, table row) in gap_selections with a note; only a state_representative of that State may decide; each change is audited and invalidates every confirmed version of the assessment (services/workflow.invalidate). Scores are computed without any gap input (tested before/after selection).
+- WS-H: Data Request list (services/data_requests.py) includes "Do not know" answers and rows, unanswered visible items, pending follow-ons ("to be asked once X is answered"), and 4.2 rows without a headcount. Each row names an institution type and an official source from gap_rules.yaml; never a named office. Answered items close their row.
 
 ## Open questions
 - Privacy notice: contact address for deletion requests, retention period confirmation, and data-location requirements (Takshashila to provide).

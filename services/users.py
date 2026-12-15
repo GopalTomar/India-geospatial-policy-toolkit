@@ -175,7 +175,15 @@ def decide(actor: authz.Actor, user_id: str, approve: bool, role: str | None = N
             req.status = "approved" if approve else "rejected"
             req.decided_by, req.decided_at, req.note = actor.user_id, now, note
         s.add(user)
-        return user
+    _log(actor, "access_approved" if approve else "access_rejected", user)
+    return user
+
+
+def _log(actor, event, user):
+    from services import telemetry
+
+    telemetry.log_event(actor, event, entity_type="user", entity_id=user.id,
+                        state_code=user.state_code, meta={"role": user.role})
 
 
 def set_status(actor: authz.Actor, user_id: str, status: str) -> User:
@@ -193,7 +201,8 @@ def set_status(actor: authz.Actor, user_id: str, status: str) -> User:
             raise ValidationError("Approve the access request first.")
         user.status = status
         s.add(user)
-        return user
+    _log(actor, "user_suspended" if status == "suspended" else "user_reactivated", user)
+    return user
 
 
 def touch(user_id: str) -> None:
@@ -201,3 +210,16 @@ def touch(user_id: str) -> None:
         user = s.get(User, user_id)
         if user is not None:
             user.last_seen_at = utcnow()
+
+
+def needs_privacy_acceptance(user: User, settings: config.Settings) -> bool:
+    return bool(settings.privacy_notice_version) and \
+        user.privacy_version != settings.privacy_notice_version
+
+
+def accept_privacy(user_id: str, settings: config.Settings) -> None:
+    with session_scope() as s:
+        user = s.get(User, user_id)
+        if user is not None:
+            user.privacy_version = settings.privacy_notice_version
+            user.privacy_accepted_at = utcnow()

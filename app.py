@@ -10,7 +10,9 @@ import streamlit as st
 import bootstrap
 import config
 from core import toolkit
-from ui import auth_gate
+from ui import auth_gate, privacy
+from pages_modules import admin as admin_page
+from services import authz
 from pages_modules import (home, india_map, state_explorer, readiness,
                            policy_generator, copilot, comparison, entrepreneurship,
                            citizen_impact, legal_compliance, best_practices,
@@ -35,6 +37,8 @@ PAGES = {
     "policy_generator": policy_generator.render,
     "comparison": comparison.render,
     "exporter": exporter.render,
+    "admin": admin_page.render,
+    "privacy": privacy.render_page,
 }
 
 
@@ -80,15 +84,25 @@ def main():
     if page not in PAGES:
         page = "home"
 
+    if page == "admin" and not authz.allowed(actor, "users.manage"):
+        page = "home"
+
     auth_gate.sidebar_account(actor)
+    if authz.allowed(actor, "users.manage"):
+        if st.sidebar.button("Administration", key="nav_admin",
+                             type="primary" if page == "admin" else "secondary"):
+            toolkit.nav_to("admin")
     toolkit.sidebar_nav(page)
+    if st.sidebar.button("Privacy notice", key="nav_privacy"):
+        toolkit.nav_to("privacy")
 
     if report.get("warnings"):
         with st.sidebar.expander("⚠️ Build notes"):
             for w in report["warnings"]:
                 st.write(w)
     st.sidebar.divider()
-    if st.sidebar.button("Rebuild knowledge base", key="rebuild_kb"):
+    if authz.allowed(actor, "library.manage") and \
+            st.sidebar.button("Rebuild knowledge base", key="rebuild_kb"):
         bootstrap.bootstrap(force=True)
         _boot.clear()
         try:

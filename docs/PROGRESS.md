@@ -15,7 +15,7 @@ workstream at a time; `pytest -q` after each; commit and push the branch when gr
 | WS-A | Config, secrets, startup self-check | Done | WS-A commit | 41 passed |
 | WS-B | SQLAlchemy + Alembic, RLS | Done | WS-B commit | 47 passed, 1 skipped (RLS test needs TEST_DATABASE_URL) |
 | WS-C | Supabase OTP auth, approval, roles | Done | WS-C commit | 110 passed, 1 skipped |
-| WS-D | Usage tracking, admin dashboard, privacy | Not started | | |
+| WS-D | Usage tracking, admin dashboard, privacy | Done | WS-D commit | 128 passed, 1 skipped |
 | WS-E | Questionnaire v2 engine | Not started | | |
 | ⏸ | **Checkpoint: owner reviews questionnaire YAML item by item** | | | |
 | WS-F | Evidence verification | Not started | | |
@@ -62,7 +62,14 @@ workstream at a time; `pytest -q` after each; commit and push the branch when gr
 - WS-C: a user who has submitted onboarding cannot resubmit; an admin decides. Rejected users see a message and may contact the administrator.
 - WS-C: when DEV_AUTH_BYPASS is on locally and ADMIN_EMAILS is empty, the fictional admin@example.org is the admin.
 
+- WS-D: telemetry `meta` accepts only short scalars (ids, counts, flags) and rejects keys such as text/answer/query/email, so answer text can never be stored. Events for later features (evidence, gaps, confirmation, exports, LLM) are wired in their workstreams.
+- WS-D: storage usage is computed from evidence file sizes recorded at upload (one object per SHA-256 key), not by listing the bucket, to avoid extra API calls.
+- WS-D: limits shown are the Supabase Free figures stated in the brief (500 MB database, 1 GB storage).
+- WS-D: anonymisation keeps a "Deleted user" row (status suspended) so authorship links in audit history stay valid; email, name, designation, organisation and department are cleared and telemetry is detached.
+- WS-D: the privacy notice has placeholders for the retention confirmation and the contact address; it states no address until Takshashila provides one.
+
 ## Open questions
+- Privacy notice: contact address for deletion requests, retention period confirmation, and data-location requirements (Takshashila to provide).
 - International best-practice cases: provide sources or remove?
 - Rubric ladders and the 70% / 0.6 thresholds (Appendix B) — Geospatial Programme to confirm.
 - Privacy notice text — Takshashila to review before launch.

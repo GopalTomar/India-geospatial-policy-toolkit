@@ -1,7 +1,6 @@
 """
-Interactive India map with multiple base layers (Street / Satellite / Terrain /
-Light / Dark) switchable via a layer control, a choropleth/category overlay keyed
-robustly to whatever property names your GeoJSON uses, hover tooltips, and an
+Interactive India map with base layers (Street / Satellite / Terrain) switchable via a
+layer control, a choropleth/category overlay keyed robustly to whatever property names your GeoJSON uses, hover tooltips, and an
 optional district-boundary overlay.
 
 Rendering uses st.iframe(map.get_root().render(), ...) which
@@ -135,8 +134,7 @@ def _build_map(df, gj, field, label, show_districts):
 
     # --- Base layers (the "different formats") ---
     folium.TileLayer("OpenStreetMap", name="Street", show=True).add_to(m)
-    folium.TileLayer("CartoDB positron", name="Light", show=False).add_to(m)
-    folium.TileLayer("CartoDB dark_matter", name="Dark", show=False).add_to(m)
+    # CartoDB Light/Dark layers removed: CartoDB tiles now need an API key (zero-cost rule).
     folium.TileLayer(
         tiles="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
         attr="Tiles &copy; Esri", name="Satellite", show=False, max_zoom=19).add_to(m)

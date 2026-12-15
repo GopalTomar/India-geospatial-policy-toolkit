@@ -257,3 +257,18 @@ def test_service_role_key_never_reaches_ui_code():
 def test_signature_of_require():
     assert list(inspect.signature(authz.require).parameters)[:3] == ["actor", "action",
                                                                      "state_code"]
+
+
+def test_workflows_do_not_print_secrets():
+    import yaml
+    for f in (ROOT / ".github" / "workflows").glob("*.yml"):
+        src = f.read_text(encoding="utf-8")
+        wf = yaml.safe_load(src)
+        assert wf.get("permissions") is not None, f"{f.name}: set least-privilege permissions"
+        for line in src.splitlines():
+            if "secrets." in line and not line.lstrip().startswith("#"):
+                # secrets may only be mapped into env, never interpolated into commands
+                assert re.match(r"\s+[A-Z_]+: \$\{\{ secrets\.[A-Z_]+ \}\}\s*$", line), line
+        assert "print(url" not in src and "echo $" not in src
+        for m in re.finditer(r"uses: ([^@\s]+)@(\S+)", src):
+            assert re.fullmatch(r"[0-9a-f]{40}", m.group(2)), f"pin {m.group(1)} to a commit"

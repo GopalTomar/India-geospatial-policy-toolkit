@@ -79,7 +79,7 @@ def state_of(assessment_id: int) -> str:
 # ---------------------------------------------------------------------------
 def _responses(s, assessment_id: int) -> list[Response]:
     return list(s.scalars(select(Response).where(Response.assessment_id == assessment_id)
-                          .order_by(Response.updated_at)).all())
+                          .order_by(Response.updated_at, Response.id)).all())
 
 
 def _aware(ts):

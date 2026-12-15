@@ -23,9 +23,17 @@ from sqlalchemy import (
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
+_clock = None  # set only by reproducible sample/golden runs (set_clock)
+
 
 def utcnow() -> datetime:
-    return datetime.now(UTC)
+    return _clock() if _clock is not None else datetime.now(UTC)
+
+
+def set_clock(fn) -> None:
+    """Use `fn()` instead of the wall clock for every timestamp (None restores it)."""
+    global _clock
+    _clock = fn
 
 
 class Base(DeclarativeBase):

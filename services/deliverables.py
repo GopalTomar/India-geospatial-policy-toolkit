@@ -16,12 +16,12 @@ import io
 import json
 import zipfile
 from dataclasses import dataclass, field
-from datetime import UTC, datetime
+from datetime import datetime
 
 import config
 from core import questionnaire as Q
 from core.database import session_scope
-from core.models import Export
+from core.models import Export, utcnow
 from exporters import docx_writer, md_writer, pdf_writer, xlsx_writer
 from exporters.model import (
     Bullets,
@@ -627,7 +627,7 @@ def zip_files(files: dict[str, bytes], generated_at: datetime) -> bytes:
 def build(pkg, history: list, generated_at: datetime | None = None,
           snapshot: dict | None = None) -> PackageFiles:
     """Pure: package → all files, package.json, MANIFEST.txt and the ZIP."""
-    generated_at = generated_at or datetime.now(UTC).replace(microsecond=0)
+    generated_at = generated_at or utcnow().replace(microsecond=0)
     snapshot = snapshot or W.snapshot(pkg.inputs, pkg.legal_saved, pkg.as_of)
     h = W.content_hash(pkg)
     warnings = []

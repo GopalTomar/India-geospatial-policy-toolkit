@@ -1,0 +1,44 @@
+# Lint, security checks and tests on every push and pull request. Uses no secrets.
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      APP_ENV: local
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Install dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Lint (ruff)
+        run: ruff check .
+      - name: Security lint (bandit, medium and high)
+        run: bandit -q -r core services pages_modules exporters ui app.py config.py bootstrap.py -ll
+      - name: Dependency audit (pip-audit)
+        run: pip-audit -r requirements.txt --progress-spinner off
+      - name: Tests with coverage (core and services at least 80%)
+        run: >
+          python -m pytest -q -p no:cacheprovider
+          --cov=core --cov=services --cov-report=term --cov-fail-under=80

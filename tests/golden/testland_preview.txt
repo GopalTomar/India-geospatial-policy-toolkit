@@ -1,0 +1,4041 @@
+===== MANIFEST.txt
+State Geospatial Policy Toolkit — package manifest
+label: DRAFT FOR REVIEW
+state: Testland (fictional) (TL)
+confirmed_version: none (preview)
+content_hash: 14bd2aa0686a44336f924b3527786728e261120ce3a3d265dbac616712b547a7
+app_version: 2.0.0
+questionnaire_version: v4-2026-12
+rubric_version: rubric_v1
+gap_rules_version: gap_rules_v1
+clause_library: draft wording, pending Geospatial Programme review
+action_library: actions_v1
+generated_at_utc: 2026-12-15T12:00:00+00:00
+
+sha256  bytes  file
+TL_1_State_Geospatial_Assessment_Report.docx
+TL_1_State_Geospatial_Assessment_Report.pdf
+TL_2_Draft_State_Geospatial_Policy.docx
+TL_2_Draft_State_Geospatial_Policy.md
+TL_2_Draft_State_Geospatial_Policy.pdf
+TL_3_Legal_and_Regulatory_Alignment_Register.pdf
+TL_3_Legal_and_Regulatory_Alignment_Register.xlsx
+TL_4_Geospatial_Data_and_Institutional_Register.pdf
+TL_4_Geospatial_Data_and_Institutional_Register.xlsx
+TL_5_Implementation_Roadmap.pdf
+TL_5_Implementation_Roadmap.xlsx
+TL_6_Evidence_and_Consultation_Annex.pdf
+TL_6_Evidence_and_Consultation_Annex.xlsx
+package.json
+===== package.json
+{
+ "app_version": "2.0.0",
+ "content_hash": "14bd2aa0686a44336f924b3527786728e261120ce3a3d265dbac616712b547a7",
+ "generated_at": "2026-12-15T12:00:00+00:00",
+ "inputs": {
+  "answers": {
+   "1.1": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:00:27",
+    "state": "answered",
+    "text": "Testland Remote Sensing Application Centre (fictional)",
+    "value": "An existing department informally performs nodal functions"
+   },
+   "1.2": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:00:35",
+    "state": "answered",
+    "text": null,
+    "value": [
+     "Policy formulation",
+     "Interdepartmental coordination"
+    ]
+   },
+   "1.3": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:00:40",
+    "state": "answered",
+    "text": null,
+    "value": [
+     "Dedicated personnel"
+    ]
+   },
+   "1.4": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:00:45",
+    "state": "answered",
+    "text": "Draft Testland Geospatial Policy (fictional), 2026",
+    "value": "Under development"
+   },
+   "1.5": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:00:50",
+    "state": "answered",
+    "text": null,
+    "value": "Proposed but not approved"
+   },
+   "1.6": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:00:55",
+    "state": "answered",
+    "text": null,
+    "value": "Informal or ad hoc"
+   },
+   "1.7": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:01:00",
+    "state": "answered",
+    "text": null,
+    "value": "No"
+   },
+   "1.9": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:01:20",
+    "state": "answered",
+    "text": null,
+    "value": [
+     "Lack of technical expertise",
+     "Financial constraints",
+     "Absence of a designated authority"
+    ]
+   },
+   "2.1": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:01:25",
+    "state": "answered",
+    "text": null,
+    "value": [
+     "Department-specific GIS portals",
+     "Infrastructure under development"
+    ]
+   },
+   "2.3": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:01:40",
+    "state": "answered",
+    "text": "Metadata standard for land records (fictional record)",
+    "value": "Yes, for selected departments or datasets"
+   },
+   "2.4": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:01:48",
+    "state": "answered",
+    "text": null,
+    "value": "No"
+   },
+   "2.6": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:02:23",
+    "state": "answered",
+    "text": null,
+    "value": "Informal sources are used"
+   },
+   "2.7": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:02:28",
+    "state": "answered",
+    "text": null,
+    "value": "Partial or informal mechanism"
+   },
+   "2.8": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:02:33",
+    "state": "answered",
+    "text": null,
+    "value": [
+     "Statewide SDI or portal",
+     "Metadata catalogue",
+     "Missing foundational datasets"
+    ]
+   },
+   "3.1": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:02:38",
+    "state": "answered",
+    "text": null,
+    "value": "Department-specific platforms only"
+   },
+   "3.2": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:02:43",
+    "state": "answered",
+    "text": null,
+    "value": [
+     "Government cloud"
+    ]
+   },
+   "3.3": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:02:48",
+    "state": "answered",
+    "text": null,
+    "value": [
+     "Backup",
+     "Security updates"
+    ]
+   },
+   "3.4": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:02:53",
+    "state": "answered",
+    "text": null,
+    "value": "Manual exchange"
+   },
+   "3.5": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": null,
+    "state": "disputed",
+    "text": null,
+    "value": null
+   },
+   "3.7": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:03:29",
+    "state": "answered",
+    "text": null,
+    "value": [
+     "Planned adoption"
+    ]
+   },
+   "3.8": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:03:34",
+    "state": "answered",
+    "text": null,
+    "value": [
+     "Technical staff",
+     "Departmental integration"
+    ]
+   },
+   "4.1": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:03:39",
+    "state": "answered",
+    "text": null,
+    "value": "Selected departments"
+   },
+   "4.3": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:03:49",
+    "state": "answered",
+    "text": null,
+    "value": "Informal assignments"
+   },
+   "4.4": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:03:54",
+    "state": "answered",
+    "text": "Introductory GIS course, Testland Administrative Training Institute (fictional)",
+    "value": "Occasional programmes"
+   },
+   "4.5": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:03:59",
+    "state": "answered",
+    "text": null,
+    "value": [
+     "Attendance only"
+    ]
+   },
+   "4.6": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:04:04",
+    "state": "answered",
+    "text": null,
+    "value": "Informal engagement"
+   },
+   "4.7": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:04:09",
+    "state": "answered",
+    "text": null,
+    "value": "Occasional or ad hoc"
+   },
+   "4.8": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:04:14",
+    "state": "answered",
+    "text": null,
+    "value": [
+     "Upskilling of existing staff",
+     "Recruitment"
+    ]
+   },
+   "5.1": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:04:19",
+    "state": "answered",
+    "text": null,
+    "value": "National framework relied upon"
+   },
+   "5.2": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:04:24",
+    "state": "answered",
+    "text": null,
+    "value": [
+     "Open access",
+     "Restricted access"
+    ]
+   },
+   "5.3": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:04:29",
+    "state": "answered",
+    "text": null,
+    "value": "Documented only"
+   },
+   "5.4": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:04:34",
+    "state": "answered",
+    "text": null,
+    "value": "None identified"
+   },
+   "5.5": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:04:39",
+    "state": "answered",
+    "text": null,
+    "value": "National requirements relied upon"
+   },
+   "5.6": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:04:44",
+    "state": "do_not_know",
+    "text": null,
+    "value": null
+   },
+   "5.7": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:04:49",
+    "state": "answered",
+    "text": null,
+    "value": "Informal practices"
+   },
+   "5.8": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:04:54",
+    "state": "answered",
+    "text": null,
+    "value": "Under development"
+   },
+   "5.9": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:04:59",
+    "state": "answered",
+    "text": null,
+    "value": [
+     "Missing or unclear legal authority",
+     "Personal-data safeguards"
+    ]
+   },
+   "6.1": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:05:04",
+    "state": "answered",
+    "text": null,
+    "value": "Pilot use"
+   },
+   "6.4": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:05:24",
+    "state": "answered",
+    "text": "Land record map viewer pilot (fictional), two districts",
+    "value": "Pilot services only"
+   },
+   "6.5": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:05:29",
+    "state": "answered",
+    "text": null,
+    "value": [
+     "Regional language support"
+    ]
+   },
+   "6.6": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:05:34",
+    "state": "answered",
+    "text": null,
+    "value": "Pilot use"
+   },
+   "6.7": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:05:39",
+    "state": "answered",
+    "text": null,
+    "value": "No"
+   },
+   "6.8": {
+    "department": null,
+    "na_justification": null,
+    "reported_at": "2026-12-15T09:05:44",
+    "state": "answered",
+    "text": null,
+    "value": [
+     "Citizen-facing services",
+     "Disaster risk management"
+    ]
+   }
+  },
+  "as_of": "2026-12-16",
+  "comments": [],
+  "disputes": [
+   {
+    "item_id": "3.5",
+    "positions": [
+     {
+      "reported_by": "Testland Department of Science and Technology (fictional)",
+      "reported_on": "2026-12-15",
+      "state": "answered",
+      "text": null,
+      "value": "Pilot projects only"
+     },
+     {
+      "reported_by": "Testland Revenue Department (fictional)",
+      "reported_on": "2026-12-15",
+      "state": "answered",
+      "text": null,
+      "value": "Not used"
+     }
+    ],
+    "row_key": ""
+   }
+  ],
+  "evidence": [
+   {
+    "confidence": "M",
+    "date": "2026-04-02",
+    "effective_status": "documented_unverified",
+    "evidence_type": "Official web page",
+    "excerpt": "The Centre supports departments with mapping services.",
+    "has_file": false,
+    "id": 1,
+    "issuer": "Testland RSAC (fictional)",
+    "item_id": "1.1",
+    "page_clause": null,
+    "review_by": "2027-12-16",
+    "row_key": "",
+    "sha256": null,
+    "status": "documented_unverified",
+    "title": "Testland RSAC about page (fictional)",
+    "url": "https://example.org/tl/rsac"
+   },
+   {
+    "confidence": "M",
+    "date": "2026-03-01",
+    "effective_status": "verified",
+    "evidence_type": "Uploaded document",
+    "excerpt": "Land records metadata shall follow the stated standard.",
+    "has_file": true,
+    "id": 2,
+    "issuer": "Testland IT Department (fictional)",
+    "item_id": "2.3",
+    "page_clause": "para 2",
+    "review_by": "2027-12-16",
+    "row_key": "",
+    "sha256": "194a2a7fb16c40a39cd2ebea628ba85b0c707faa16a93c3ae16ef9ea7e787e3e",
+    "status": "verified",
+    "title": "Testland Standards Circular (fictional)",
+    "url": null
+   }
+  ],
+  "gaps": [
+   {
+    "actions": [
+     "A-INST-01"
+    ],
+    "binding": false,
+    "clauses": [
+     "INST-01"
+    ],
+    "code": "G1.1",
+    "detail": null,
+    "evidence_status": "documented_unverified",
+    "implications": "Without a formally designated agency, responsibility for coordinating geospatial data, standards and investment across departments is not clearly assigned.",
+    "item_id": "1.1",
+    "requirement_ids": [
+     "R01"
+    ],
+    "row_key": "",
+    "row_label": null,
+    "selected": true,
+    "selection_note": null,
+    "severity": "low",
+    "status": "identified",
+    "title": "No formally designated geospatial nodal agency or cell"
+   },
+   {
+    "actions": [
+     "A-INST-02"
+    ],
+    "binding": false,
+    "clauses": [
+     "INST-02"
+    ],
+    "code": "G1.2",
+    "detail": "Not in place: Data management and sharing; Technical standards",
+    "evidence_status": "self_declared",
+    "implications": "If the nodal body lacks coordination, data-management or standards functions, it cannot drive common data sharing or consistent standards across departments.",
+    "item_id": "1.2",
+    "requirement_ids": [
+     "R01"
+    ],
+    "row_key": "",
+    "row_label": null,
+    "selected": true,
+    "selection_note": null,
+    "severity": "low",
+    "status": "reported_absence",
+    "title": "Core coordination, data or standards functions not assigned to the nodal body"
+   },
+   {
+    "actions": [
+     "A-FIN-01"
+    ],
+    "binding": false,
+    "clauses": [
+     "FIN-02"
+    ],
+    "code": "G1.3",
+    "detail": "Not in place: Dedicated budget",
+    "evidence_status": "self_declared",
+    "implications": "Without a dedicated budget, the nodal body's work depends on ad hoc allocations from other departments.",
+    "item_id": "1.3",
+    "requirement_ids": [],
+    "row_key": "",
+    "row_label": null,
+    "selected": true,
+    "selection_note": null,
+    "severity": "medium",
+    "status": "reported_absence",
+    "title": "No dedicated budget for the nodal body"
+   },
+   {
+    "actions": [
+     "A-FIN-01"
+    ],
+    "binding": false,
+    "clauses": [
+     "FIN-01"
+    ],
+    "code": "G1.5",
+    "detail": null,
+    "evidence_status": "self_declared",
+    "implications": "Implementation commitments cannot be scheduled with confidence without approved funding.",
+    "item_id": "1.5",
+    "requirement_ids": [],
+    "row_key": "",
+    "row_label": null,
+    "selected": true,
+    "selection_note": null,
+    "severity": "low",
+    "status": "reported_absence",
+    "title": "No approved funding for implementing the geospatial policy or strategy"
+   },
+   {
+    "actions": [
+     "A-INST-03"
+    ],
+    "binding": false,
+    "clauses": [
+     "INST-03"
+    ],
+    "code": "G1.6",
+    "detail": null,
+    "evidence_status": "self_declared",
+    "implications": "Without a formal mechanism, departments may duplicate data collection and decisions on shared datasets have no agreed forum.",
+    "item_id": "1.6",
+    "requirement_ids": [
+     "R01",
+     "R11"
+    ],
+    "row_key": "",
+    "row_label": null,
+    "selected": true,
+    "selection_note": null,
+    "severity": "low",
+    "status": "reported_absence",
+    "title": "No formal interdepartmental coordination mechanism"
+   },
+   {
+    "actions": [
+     "A-INST-04"
+    ],
+    "binding": false,
+    "clauses": [
+     "INST-04"
+    ],
+    "code": "G1.7",
+    "detail": null,
+    "evidence_status": "self_declared",
+    "implications": "Disputes over data ownership or priorities between departments have no defined route to resolution.",
+    "item_id": "1.7",
+    "requirement_ids": [],
+    "row_key": "",
+    "row_label": null,
+    "selected": false,
+    "selection_note": "Not in this policy cycle (fictional note)",
+    "severity": "medium",
+    "status": "reported_absence",
+    "title": "No mechanism to resolve disagreements between departments"
+   },
+   {
+    "actions": [
+     "A-DGOV-01"
+    ],
+    "binding": false,
+    "clauses": [
+     "DGOV-01"
+    ],
+    "code": "G1.8/quality_assurance",
+    "detail": null,
+    "evidence_status": "self_declared",
+    "implications": "Where no authority is responsible for a data governance function, that function (for example updating or quality assurance) is unlikely to be performed consistently.",
+    "item_id": "1.8",
+    "requirement_ids": [],
+    "row_key": "quality_assurance",
+    "row_label": "Quality assurance",
+    "selected": true,
+    "selection_note": null,
+    "severity": "medium",
+    "status": "reported_absence",
+    "title": "Data governance function not assigned"
+   },
+   {
+    "actions": [
+     "A-DGOV-01"
+    ],
+    "binding": false,
+    "clauses": [
+     "DGOV-01"
+    ],
+    "code": "G1.8/security",
+    "detail": null,
+    "evidence_status": null,
+    "implications": "Where no authority is responsible for a data governance function, that function (for example updating or quality assurance) is unlikely to be performed consistently.",
+    "item_id": "1.8",
+    "requirement_ids": [],
+    "row_key": "security",
+    "row_label": "Security",
+    "selected": null,
+    "selection_note": null,
+    "severity": null,
+    "status": "data_required",
+    "title": "Data governance function not assigned"
+   },
+   {
+    "actions": [
+     "A-SDI-03"
+    ],
+    "binding": false,
+    "clauses": [
+     "SDI-03"
+    ],
+    "code": "G2.4",
+    "detail": null,
+    "evidence_status": "self_declared",
+    "implications": "Without a metadata catalogue, users cannot find out what datasets exist, how current they are or who holds them.",
+    "item_id": "2.4",
+    "requirement_ids": [
+     "R04",
+     "R12"
+    ],
+    "row_key": "",
+    "row_label": null,
+    "selected": true,
+    "selection_note": null,
+    "severity": "medium",
+    "status": "reported_absence",
+    "title": "No metadata catalogue maintained"
+   },
+   {
+    "actions": [
+     "A-SDI-04"
+    ],
+    "binding": false,
+    "clauses": [
+     "SDI-04"
+    ],
+    "code": "G2.5/administrative_boundaries",
+    "detail": null,
+    "evidence_status": "self_declared",
+    "implications": "Missing or out-of-date foundational datasets limit every application that depends on a common geographic reference.",
+    "item_id": "2.5",
+    "requirement_ids": [],
+    "row_key": "administrative_boundaries",
+    "row_label": "Administrative boundaries",
+    "selected": true,
+    "selection_note": null,
+    "severity": "low",
+    "status": "reported_absence",
+    "title": "Foundational dataset unavailable, in development or overdue"
+   },
+   {
+    "actions": [
+     "A-SDI-04"
+    ],
+    "binding": false,
+    "clauses": [
+     "SDI-04"
+    ],
+    "code": "G2.5/addresses_and_location_identifiers",
+    "detail": null,
+    "evidence_status": "self_declared",
+    "implications": "Missing or out-of-date foundational datasets limit every application that depends on a common geographic reference.",
+    "item_id": "2.5",
+    "requirement_ids": [],
+    "row_key": "addresses_and_location_identifiers",
+    "row_label": "Addresses and location identifiers",
+    "selected": true,
+    "selection_note": null,
+    "severity": "medium",
+    "status": "reported_absence",
+    "title": "Foundational dataset unavailable, in development or overdue"
+   },
+   {
+    "actions": [
+     "A-SDI-04"
+    ],
+    "binding": false,
+    "clauses": [
+     "SDI-04"
+    ],
+    "code": "G2.5/hydrography_water_bodies",
+    "detail": null,
+    "evidence_status": "self_declared",
+    "implications": "Missing or out-of-date foundational datasets limit every application that depends on a common geographic reference.",
+    "item_id": "2.5",
+    "requirement_ids": [],
+    "row_key": "hydrography_water_bodies",
+    "row_label": "Hydrography / water bodies",
+    "selected": true,
+    "selection_note": null,
+    "severity": "low",
+    "status": "reported_absence",
+    "title": "Foundational dataset unavailable, in development or overdue"
+   },
+   {
+    "actions": [
+     "A-SDI-04"
+    ],
+    "binding": false,
+    "clauses": [
+     "SDI-04"
+    ],
+    "code": "G2.5/elevation_and_terrain",
+    "detail": null,
+    "evidence_status": null,
+    "implications": "Missing or out-of-date foundational datasets limit every application that depends on a common geographic reference.",
+    "item_id": "2.5",
+    "requirement_ids": [],
+    "row_key": "elevation_and_terrain",
+    "row_label": "Elevation and terrain",
+    "selected": null,
+    "selection_note": null,
+    "severity": null,
+    "status": "data_required",
+    "title": "Foundational dataset unavailable, in development or overdue"
+   },
+   {
+    "actions": [
+     "A-DGOV-02"
+    ],
+    "binding": false,
+    "clauses": [
+     "DGOV-02"
+    ],
+    "code": "G2.6",
+    "detail": null,
+    "evidence_status": "self_declared",
+    "implications": "Without designated authoritative sources, conflicting versions of the same dataset can each be treated as official.",
+    "item_id": "2.6",
+    "requirement_ids": [],
+    "row_key": "",
+    "row_label": null,
+    "selected": true,
+    "selection_note": null,
+    "severity": "low",
+    "status": "reported_absence",
+    "title": "Authoritative sources not formally designated"
+   },
+   {
+    "actions": [
+     "A-TECH-05"
+    ],
+    "binding": false,
+    "clauses": [
+     "TECH-05"
+    ],
+    "code": "G3.6/local_authorities",
+    "detail": null,
+    "evidence_status": "self_declared",
+    "implications": "User groups without geospatial services cannot access State data through supported channels.",
+    "item_id": "3.6",
+    "requirement_ids": [
+     "R02",
+     "R03"
+    ],
+    "row_key": "local_authorities",
+    "row_label": "Local authorities",
+    "selected": true,
+    "selection_note": null,
+    "severity": "medium",
+    "status": "reported_absence",
+    "title": "Geospatial services unavailable to a user group"
+   },
+   {
+    "actions": [
+     "A-TECH-05"
+    ],
+    "binding": false,
+    "clauses": [
+     "TECH-05"
+    ],
+    "code": "G3.6/citizens",
+    "detail": null,
+    "evidence_status": "self_declared",
+    "implications": "User groups without geospatial services cannot access State data through supported channels.",
+    "item_id": "3.6",
+    "requirement_ids": [
+     "R02",
+     "R03"
+    ],
+    "row_key": "citizens",
+    "row_label": "Citizens",
+    "selected": true,
+    "selection_note": null,
+    "severity": "low",
+    "status": "reported_absence",
+    "title": "Geospatial services unavailable to a user group"
+   },
+   {
+    "actions": [
+     "A-TECH-05"
+    ],
+    "binding": false,
+    "clauses": [
+     "TECH-05"
+    ],
+    "code": "G3.6/researchers",
+    "detail": null,
+    "evidence_status": null,
+    "implications": "User groups without geospatial services cannot access State data through supported channels.",
+    "item_id": "3.6",
+    "requirement_ids": [
+     "R02",
+     "R03"
+    ],
+    "row_key": "researchers",
+    "row_label": "Researchers",
+    "selected": null,
+    "selection_note": null,
+    "severity": null,
+    "status": "data_required",
+    "title": "Geospatial services unavailable to a user group"
+   },
+   {
+    "actions": [
+     "A-TECH-06"
+    ],
+    "binding": false,
+    "clauses": [
+     "TECH-06"
+    ],
+    "code": "G3.7",
+    "detail": null,
+    "evidence_status": "self_declared",
+    "implications": "Without precision positioning, surveys and asset mapping cannot reach the accuracy needed for cadastral and engineering work.",
+    "item_id": "3.7",
+    "requirement_ids": [],
+    "row_key": "",
+    "row_label": null,
+    "selected": true,
+    "selection_note": null,
+    "severity": "low",
+    "status": "reported_absence",
+    "title": "No precision positioning or surveying technology in use"
+   },
+   {
+    "actions": [
+     "A-CAP-04"
+    ],
+    "binding": false,
+    "clauses": [
+     "CAP-03"
+    ],
+    "code": "G4.5",
+    "detail": null,
+    "evidence_status": "self_declared",
+    "implications": "Without outcome evaluation, the State cannot tell whether training improves work practice.",
+    "item_id": "4.5",
+    "requirement_ids": [],
+    "row_key": "",
+    "row_label": null,
+    "selected": true,
+    "selection_note": null,
+    "severity": "low",
+    "status": "reported_absence",
+    "title": "Training outcomes not evaluated"
+   },
+   {
+    "actions": [
+     "A-SHARE-02"
+    ],
+    "binding": true,
+    "clauses": [
+     "SHARE-02"
+    ],
+    "code": "G5.2",
+    "detail": "Not in place: Registered access; Confidential or classified data; Classification criteria; Approval authority; Published request procedure; Grounds for refusal; Review or appeal",
+    "evidence_status": "self_declared",
+    "implications": "Without prescribed access classes and procedures, sensitive attributes may be released inappropriately and legitimate requests refused inconsistently.",
+    "item_id": "5.2",
+    "requirement_ids": [
+     "R06",
+     "R07"
+    ],
+    "row_key": "",
+    "row_label": null,
+    "selected": true,
+    "selection_note": null,
+    "severity": "high",
+    "status": "reported_absence",
+    "title": "Access and classification arrangements not prescribed"
+   },
+   {
+    "actions": [
+     "A-SHARE-03"
+    ],
+    "binding": false,
+    "clauses": [
+     "MON-01"
+    ],
+    "code": "G5.3",
+    "detail": null,
+    "evidence_status": "self_declared",
+    "implications": "A framework that exists only on paper does not change how data is shared.",
+    "item_id": "5.3",
+    "requirement_ids": [],
+    "row_key": "",
+    "row_label": null,
+    "selected": true,
+    "selection_note": null,
+    "severity": "medium",
+    "status": "reported_absence",
+    "title": "Sharing framework documented but not implemented"
+   },
+   {
+    "actions": [
+     "A-SHARE-04"
+    ],
+    "binding": true,
+    "clauses": [
+     "SHARE-03"
+    ],
+    "code": "G5.4",
+    "detail": null,
+    "evidence_status": "self_declared",
+    "implications": "Geospatial data linked to identifiable individuals (for example land-owner records) needs safeguards for lawful processing, notice, rights and breach response.",
+    "item_id": "5.4",
+    "requirement_ids": [
+     "R09"
+    ],
+    "row_key": "",
+    "row_label": null,
+    "selected": false,
+    "selection_note": "Not in this policy cycle (fictional note)",
+    "severity": "high",
+    "status": "reported_absence",
+    "title": "No safeguards for geospatial data relating to identifiable individuals"
+   },
+   {
+    "actions": [
+     "A-SHARE-06"
+    ],
+    "binding": false,
+    "clauses": [
+     "SHARE-05"
+    ],
+    "code": "G5.6",
+    "detail": null,
+    "evidence_status": null,
+    "implications": "Without a stated licence, users cannot know whether they may reuse or redistribute published data.",
+    "item_id": "5.6",
+    "requirement_ids": [
+     "R03",
+     "R08"
+    ],
+    "row_key": "",
+    "row_label": null,
+    "selected": null,
+    "selection_note": null,
+    "severity": null,
+    "status": "data_required",
+    "title": "No licensing and reuse conditions for geospatial datasets"
+   },
+   {
+    "actions": [
+     "A-SDI-05"
+    ],
+    "binding": false,
+    "clauses": [
+     "SDI-05"
+    ],
+    "code": "G5.7",
+    "detail": null,
+    "evidence_status": "self_declared",
+    "implications": "Without quality requirements, users cannot rely on the accuracy or completeness of published data.",
+    "item_id": "5.7",
+    "requirement_ids": [],
+    "row_key": "",
+    "row_label": null,
+    "selected": true,
+    "selection_note": null,
+    "severity": "low",
+    "status": "reported_absence",
+    "title": "No data quality and assurance requirements"
+   },
+   {
+    "actions": [
+     "A-SHARE-07"
+    ],
+    "binding": true,
+    "clauses": [
+     "SHARE-06"
+    ],
+    "code": "G5.8",
+    "detail": null,
+    "evidence_status": "self_declared",
+    "implications": "Without defined accountability, errors or breaches in data and services have no clear remedy.",
+    "item_id": "5.8",
+    "requirement_ids": [
+     "R09"
+    ],
+    "row_key": "",
+    "row_label": null,
+    "selected": true,
+    "selection_note": null,
+    "severity": "high",
+    "status": "reported_absence",
+    "title": "No accountability and liability arrangements for geospatial data and services"
+   },
+   {
+    "actions": [
+     "A-APP-02"
+    ],
+    "binding": false,
+    "clauses": [
+     "APP-01R"
+    ],
+    "code": "G6.2/urban_and_rural_development",
+    "detail": null,
+    "evidence_status": "self_declared",
+    "implications": "Sectors without geospatial applications miss location-based planning and monitoring.",
+    "item_id": "6.2",
+    "requirement_ids": [],
+    "row_key": "urban_and_rural_development",
+    "row_label": "Urban and rural development",
+    "selected": true,
+    "selection_note": null,
+    "severity": "low",
+    "status": "reported_absence",
+    "title": "No geospatial application in a priority sector"
+   },
+   {
+    "actions": [
+     "A-APP-02"
+    ],
+    "binding": false,
+    "clauses": [
+     "APP-01R"
+    ],
+    "code": "G6.2/health_and_public_facilities",
+    "detail": null,
+    "evidence_status": "self_declared",
+    "implications": "Sectors without geospatial applications miss location-based planning and monitoring.",
+    "item_id": "6.2",
+    "requirement_ids": [],
+    "row_key": "health_and_public_facilities",
+    "row_label": "Health and public facilities",
+    "selected": true,
+    "selection_note": null,
+    "severity": "medium",
+    "status": "reported_absence",
+    "title": "No geospatial application in a priority sector"
+   },
+   {
+    "actions": [
+     "A-MON-01"
+    ],
+    "binding": false,
+    "clauses": [
+     "MON-02"
+    ],
+    "code": "G6.7",
+    "detail": null,
+    "evidence_status": "self_declared",
+    "implications": "Without outcome measurement, the State cannot show what its geospatial investment achieves.",
+    "item_id": "6.7",
+    "requirement_ids": [],
+    "row_key": "",
+    "row_label": null,
+    "selected": false,
+    "selection_note": "Not in this policy cycle (fictional note)",
+    "severity": "medium",
+    "status": "reported_absence",
+    "title": "Outcomes of geospatial applications not measured"
+   }
+  ],
+  "legal": {
+   "R01": {
+    "confirmed_at": null,
+    "proposed_status": "Not addressed",
+    "quoted_national_text": null,
+    "quoted_state_text": null,
+    "reason": null,
+    "stale": false,
+    "status": null
+   },
+   "R02": {
+    "confirmed_at": null,
+    "proposed_status": "Insufficient evidence",
+    "quoted_national_text": null,
+    "quoted_state_text": null,
+    "reason": null,
+    "stale": false,
+    "status": null
+   },
+   "R03": {
+    "confirmed_at": null,
+    "proposed_status": "Insufficient evidence",
+    "quoted_national_text": null,
+    "quoted_state_text": null,
+    "reason": null,
+    "stale": false,
+    "status": null
+   },
+   "R04": {
+    "confirmed_at": "2026-12-15T09:19:08",
+    "proposed_status": "Insufficient evidence",
+    "quoted_national_text": null,
+    "quoted_state_text": "2.3: “Land records metadata shall follow the stated standard.”",
+    "reason": null,
+    "stale": false,
+    "status": "Insufficient evidence"
+   },
+   "R05": {
+    "confirmed_at": null,
+    "proposed_status": "Insufficient evidence",
+    "quoted_national_text": null,
+    "quoted_state_text": null,
+    "reason": null,
+    "stale": false,
+    "status": null
+   },
+   "R06": {
+    "confirmed_at": null,
+    "proposed_status": "Insufficient evidence",
+    "quoted_national_text": null,
+    "quoted_state_text": null,
+    "reason": null,
+    "stale": false,
+    "status": null
+   },
+   "R07": {
+    "confirmed_at": "2026-12-15T09:19:24",
+    "proposed_status": "Not addressed",
+    "quoted_national_text": null,
+    "quoted_state_text": null,
+    "reason": null,
+    "stale": false,
+    "status": "Not addressed"
+   },
+   "R08": {
+    "confirmed_at": null,
+    "proposed_status": "Insufficient evidence",
+    "quoted_national_text": null,
+    "quoted_state_text": null,
+    "reason": null,
+    "stale": false,
+    "status": null
+   },
+   "R09": {
+    "confirmed_at": null,
+    "proposed_status": "Not addressed",
+    "quoted_national_text": null,
+    "quoted_state_text": null,
+    "reason": null,
+    "stale": false,
+    "status": null
+   },
+   "R10": {
+    "confirmed_at": null,
+    "proposed_status": "Insufficient evidence",
+    "quoted_national_text": null,
+    "quoted_state_text": null,
+    "reason": null,
+    "stale": false,
+    "status": null
+   },
+   "R11": {
+    "confirmed_at": null,
+    "proposed_status": "Insufficient evidence",
+    "quoted_national_text": null,
+    "quoted_state_text": null,
+    "reason": null,
+    "stale": false,
+    "status": null
+   },
+   "R12": {
+    "confirmed_at": "2026-12-15T09:19:40",
+    "proposed_status": "Not addressed",
+    "quoted_national_text": null,
+    "quoted_state_text": null,
+    "reason": null,
+    "stale": false,
+    "status": "Not addressed"
+   }
+  },
+  "mode": "new",
+  "organisations": [
+   "Testland Department of Science and Technology (fictional)"
+  ],
+  "polish": {},
+  "rows": {
+   "1.8": {
+    "data_ownership": {
+     "department": null,
+     "na_justification": null,
+     "reported_at": "2026-12-15T09:01:05",
+     "state": "answered",
+     "text": null,
+     "value": {
+      "basis": "Informally assigned",
+      "responsible_authority": "Testland Revenue Department (fictional)"
+     }
+    },
+    "quality_assurance": {
+     "department": null,
+     "na_justification": null,
+     "reported_at": "2026-12-15T09:01:10",
+     "state": "answered",
+     "text": null,
+     "value": {
+      "basis": "Unassigned"
+     }
+    },
+    "security": {
+     "department": null,
+     "na_justification": null,
+     "reported_at": "2026-12-15T09:01:15",
+     "state": "do_not_know",
+     "text": null,
+     "value": null
+    }
+   },
+   "2.2": {
+    "r-00000001": {
+     "department": null,
+     "na_justification": null,
+     "reported_at": "2026-12-15T09:01:30",
+     "state": "answered",
+     "text": null,
+     "value": {
+      "responsible_authority": "Testland Revenue Department (fictional)",
+      "status": "Operational for selected departments",
+      "system_name": "Testland Land Records GIS (fictional)",
+      "url_or_reference": "https://example.org/tl/landgis"
+     }
+    },
+    "r-00000002": {
+     "department": null,
+     "na_justification": null,
+     "reported_at": "2026-12-15T09:01:35",
+     "state": "answered",
+     "text": null,
+     "value": {
+      "responsible_authority": "Testland Water Resources Department (fictional)",
+      "status": "Pilot",
+      "system_name": "Testland Flood Atlas (fictional)",
+      "url_or_reference": "https://example.org/tl/flood"
+     }
+    }
+   },
+   "2.5": {
+    "addresses_and_location_identifiers": {
+     "department": null,
+     "na_justification": null,
+     "reported_at": "2026-12-15T09:02:08",
+     "state": "answered",
+     "text": null,
+     "value": {
+      "availability": "Unavailable"
+     }
+    },
+    "administrative_boundaries": {
+     "department": null,
+     "na_justification": null,
+     "reported_at": "2026-12-15T09:01:58",
+     "state": "answered",
+     "text": null,
+     "value": {
+      "availability": "Available",
+      "coverage": "Statewide",
+      "currency": "Overdue",
+      "digitisation": "Partly digital"
+     }
+    },
+    "base_maps": {
+     "department": null,
+     "na_justification": null,
+     "reported_at": "2026-12-15T09:01:53",
+     "state": "answered",
+     "text": null,
+     "value": {
+      "availability": "Available",
+      "coverage": "Statewide",
+      "currency": "Current against schedule",
+      "digitisation": "Fully digital"
+     }
+    },
+    "elevation_and_terrain": {
+     "department": null,
+     "na_justification": null,
+     "reported_at": "2026-12-15T09:02:18",
+     "state": "do_not_know",
+     "text": null,
+     "value": null
+    },
+    "hydrography_water_bodies": {
+     "department": null,
+     "na_justification": null,
+     "reported_at": "2026-12-15T09:02:13",
+     "state": "answered",
+     "text": null,
+     "value": {
+      "availability": "In development"
+     }
+    },
+    "land_parcels_cadastral_data": {
+     "department": null,
+     "na_justification": null,
+     "reported_at": "2026-12-15T09:02:03",
+     "state": "answered",
+     "text": null,
+     "value": {
+      "availability": "Available",
+      "coverage": "Selected areas",
+      "currency": "No schedule",
+      "digitisation": "Partly digital"
+     }
+    }
+   },
+   "3.6": {
+    "citizens": {
+     "department": null,
+     "na_justification": null,
+     "reported_at": "2026-12-15T09:03:19",
+     "state": "answered",
+     "text": null,
+     "value": {
+      "status": "Planned"
+     }
+    },
+    "local_authorities": {
+     "department": null,
+     "na_justification": null,
+     "reported_at": "2026-12-15T09:03:14",
+     "state": "answered",
+     "text": null,
+     "value": {
+      "status": "Unavailable"
+     }
+    },
+    "researchers": {
+     "department": null,
+     "na_justification": null,
+     "reported_at": "2026-12-15T09:03:24",
+     "state": "do_not_know",
+     "text": null,
+     "value": null
+    },
+    "state_departments": {
+     "department": null,
+     "na_justification": null,
+     "reported_at": "2026-12-15T09:03:09",
+     "state": "answered",
+     "text": null,
+     "value": {
+      "adequate_for_needs": "Mostly",
+      "status": "Operational"
+     }
+    }
+   },
+   "4.2": {
+    "revenue_and_land_administration": {
+     "department": null,
+     "na_justification": null,
+     "reported_at": "2026-12-15T09:03:44",
+     "state": "answered",
+     "text": null,
+     "value": {
+      "adequacy": "Insufficient",
+      "staffing_model": "Contractual"
+     }
+    }
+   },
+   "6.2": {
+    "agriculture": {
+     "department": null,
+     "na_justification": null,
+     "reported_at": "2026-12-15T09:05:09",
+     "state": "answered",
+     "text": null,
+     "value": {
+      "application_and_department": "Crop monitoring pilot, Testland Agriculture Department (fictional)",
+      "status": "Pilot"
+     }
+    },
+    "health_and_public_facilities": {
+     "department": null,
+     "na_justification": null,
+     "reported_at": "2026-12-15T09:05:19",
+     "state": "answered",
+     "text": null,
+     "value": {
+      "status": "None"
+     }
+    },
+    "urban_and_rural_development": {
+     "department": null,
+     "na_justification": null,
+     "reported_at": "2026-12-15T09:05:14",
+     "state": "answered",
+     "text": null,
+     "value": {
+      "status": "Planned"
+     }
+    }
+   }
+  },
+  "state_code": "TL",
+  "state_name": "Testland (fictional)",
+  "versions": {
+   "actions": "actions_v1",
+   "clauses": "draft wording, pending Geospatial Programme review",
+   "gap_rules": "gap_rules_v1",
+   "questionnaire": "v4-2026-12",
+   "rubric": "rubric_v1"
+  }
+ },
+ "label": "DRAFT FOR REVIEW",
+ "outputs": {
+  "data_requests": [
+   {
+    "department": "Nodal geospatial agency or cell",
+    "question": "1.8",
+    "reason": "Answered 'Do not know'",
+    "row": "security",
+    "source": "Instrument assigning the function"
+   },
+   {
+    "department": "Custodian department of the dataset (for example Revenue for cadastral data)",
+    "question": "2.5",
+    "reason": "Answered 'Do not know'",
+    "row": "elevation_and_terrain",
+    "source": "Dataset register or custodian's records"
+   },
+   {
+    "department": "Nodal geospatial agency or IT department",
+    "question": "3.6",
+    "reason": "Answered 'Do not know'",
+    "row": "researchers",
+    "source": "Service URL for each user group"
+   },
+   {
+    "department": "Each listed department",
+    "question": "4.2",
+    "reason": "Headcount not recorded (never estimated)",
+    "row": "revenue_and_land_administration",
+    "source": "Sanctioned-post statement"
+   },
+   {
+    "department": "Nodal geospatial agency or IT department",
+    "question": "5.6",
+    "reason": "Answered 'Do not know'",
+    "row": "",
+    "source": "Licence text and its administrator"
+   },
+   {
+    "department": "Nodal geospatial agency or IT department",
+    "question": "5.1",
+    "reason": "Detail required for the policy: framework",
+    "row": "",
+    "source": "Title, year and legal basis of the framework"
+   }
+  ],
+  "gaps": [
+   {
+    "binding": false,
+    "code": "G1.1",
+    "decision": "Selected",
+    "item": "1.1",
+    "row": "",
+    "severity": "low",
+    "status": "identified"
+   },
+   {
+    "binding": false,
+    "code": "G1.2",
+    "decision": "Selected",
+    "item": "1.2",
+    "row": "",
+    "severity": "low",
+    "status": "reported_absence"
+   },
+   {
+    "binding": false,
+    "code": "G1.3",
+    "decision": "Selected",
+    "item": "1.3",
+    "row": "",
+    "severity": "medium",
+    "status": "reported_absence"
+   },
+   {
+    "binding": false,
+    "code": "G1.5",
+    "decision": "Selected",
+    "item": "1.5",
+    "row": "",
+    "severity": "low",
+    "status": "reported_absence"
+   },
+   {
+    "binding": false,
+    "code": "G1.6",
+    "decision": "Selected",
+    "item": "1.6",
+    "row": "",
+    "severity": "low",
+    "status": "reported_absence"
+   },
+   {
+    "binding": false,
+    "code": "G1.7",
+    "decision": "Not selected",
+    "item": "1.7",
+    "row": "",
+    "severity": "medium",
+    "status": "reported_absence"
+   },
+   {
+    "binding": false,
+    "code": "G1.8/quality_assurance",
+    "decision": "Selected",
+    "item": "1.8",
+    "row": "quality_assurance",
+    "severity": "medium",
+    "status": "reported_absence"
+   },
+   {
+    "binding": false,
+    "code": "G1.8/security",
+    "decision": "Data required",
+    "item": "1.8",
+    "row": "security",
+    "severity": null,
+    "status": "data_required"
+   },
+   {
+    "binding": false,
+    "code": "G2.4",
+    "decision": "Selected",
+    "item": "2.4",
+    "row": "",
+    "severity": "medium",
+    "status": "reported_absence"
+   },
+   {
+    "binding": false,
+    "code": "G2.5/administrative_boundaries",
+    "decision": "Selected",
+    "item": "2.5",
+    "row": "administrative_boundaries",
+    "severity": "low",
+    "status": "reported_absence"
+   },
+   {
+    "binding": false,
+    "code": "G2.5/addresses_and_location_identifiers",
+    "decision": "Selected",
+    "item": "2.5",
+    "row": "addresses_and_location_identifiers",
+    "severity": "medium",
+    "status": "reported_absence"
+   },
+   {
+    "binding": false,
+    "code": "G2.5/hydrography_water_bodies",
+    "decision": "Selected",
+    "item": "2.5",
+    "row": "hydrography_water_bodies",
+    "severity": "low",
+    "status": "reported_absence"
+   },
+   {
+    "binding": false,
+    "code": "G2.5/elevation_and_terrain",
+    "decision": "Data required",
+    "item": "2.5",
+    "row": "elevation_and_terrain",
+    "severity": null,
+    "status": "data_required"
+   },
+   {
+    "binding": false,
+    "code": "G2.6",
+    "decision": "Selected",
+    "item": "2.6",
+    "row": "",
+    "severity": "low",
+    "status": "reported_absence"
+   },
+   {
+    "binding": false,
+    "code": "G3.6/local_authorities",
+    "decision": "Selected",
+    "item": "3.6",
+    "row": "local_authorities",
+    "severity": "medium",
+    "status": "reported_absence"
+   },
+   {
+    "binding": false,
+    "code": "G3.6/citizens",
+    "decision": "Selected",
+    "item": "3.6",
+    "row": "citizens",
+    "severity": "low",
+    "status": "reported_absence"
+   },
+   {
+    "binding": false,
+    "code": "G3.6/researchers",
+    "decision": "Data required",
+    "item": "3.6",
+    "row": "researchers",
+    "severity": null,
+    "status": "data_required"
+   },
+   {
+    "binding": false,
+    "code": "G3.7",
+    "decision": "Selected",
+    "item": "3.7",
+    "row": "",
+    "severity": "low",
+    "status": "reported_absence"
+   },
+   {
+    "binding": false,
+    "code": "G4.5",
+    "decision": "Selected",
+    "item": "4.5",
+    "row": "",
+    "severity": "low",
+    "status": "reported_absence"
+   },
+   {
+    "binding": true,
+    "code": "G5.2",
+    "decision": "Selected",
+    "item": "5.2",
+    "row": "",
+    "severity": "high",
+    "status": "reported_absence"
+   },
+   {
+    "binding": false,
+    "code": "G5.3",
+    "decision": "Selected",
+    "item": "5.3",
+    "row": "",
+    "severity": "medium",
+    "status": "reported_absence"
+   },
+   {
+    "binding": true,
+    "code": "G5.4",
+    "decision": "Not selected",
+    "item": "5.4",
+    "row": "",
+    "severity": "high",
+    "status": "reported_absence"
+   },
+   {
+    "binding": false,
+    "code": "G5.6",
+    "decision": "Data required",
+    "item": "5.6",
+    "row": "",
+    "severity": null,
+    "status": "data_required"
+   },
+   {
+    "binding": false,
+    "code": "G5.7",
+    "decision": "Selected",
+    "item": "5.7",
+    "row": "",
+    "severity": "low",
+    "status": "reported_absence"
+   },
+   {
+    "binding": true,
+    "code": "G5.8",
+    "decision": "Selected",
+    "item": "5.8",
+    "row": "",
+    "severity": "high",
+    "status": "reported_absence"
+   },
+   {
+    "binding": false,
+    "code": "G6.2/urban_and_rural_development",
+    "decision": "Selected",
+    "item": "6.2",
+    "row": "urban_and_rural_development",
+    "severity": "low",
+    "status": "reported_absence"
+   },
+   {
+    "binding": false,
+    "code": "G6.2/health_and_public_facilities",
+    "decision": "Selected",
+    "item": "6.2",
+    "row": "health_and_public_facilities",
+    "severity": "medium",
+    "status": "reported_absence"
+   },
+   {
+    "binding": false,
+    "code": "G6.7",
+    "decision": "Not selected",
+    "item": "6.7",
+    "row": "",
+    "severity": "medium",
+    "status": "reported_absence"
+   }
+  ],
+  "notes": [
+   {
+    "id": 1,
+    "kind": "source",
+    "ref": "NGP2022",
+    "text": "National Geospatial Policy, 2022, DST, S.O. 6095(E), 28 Dec 2022. https://surveyofindia.gov.in/UserFiles/files/National%20Geospatial%20Policy.pdf (checked 8 December 2026)."
+   },
+   {
+    "id": 2,
+    "kind": "source",
+    "ref": "GUIDE2021",
+    "text": "Guidelines for acquiring and producing Geospatial Data and Geospatial Data Services including Maps, DST, 15 Feb 2021. https://onlinemaps.surveyofindia.gov.in/GeospatialGuidelines.aspx (checked 8 December 2026)."
+   },
+   {
+    "id": 3,
+    "kind": "source",
+    "ref": "NDSAP2012",
+    "text": "National Data Sharing and Accessibility Policy, DST, Gazette, 17 Mar 2012. https://dst.gov.in/national-data-sharing-and-accessibility-policy-0 (checked 8 December 2026)."
+   },
+   {
+    "id": 4,
+    "kind": "source",
+    "ref": "DPDP2023",
+    "text": "Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025 (phased), MeitY, Rules notified Nov 2025. https://pib.gov.in/PressReleasePage.aspx?PRID=2190655 (checked 8 December 2026)."
+   },
+   {
+    "id": 5,
+    "kind": "source",
+    "ref": "NFDS2026",
+    "text": "National Framework for Data Sharing within and outside Government, Committee of Secretaries, 15 May 2026. https://negd.gov.in/ndg/ (checked 8 December 2026)."
+   },
+   {
+    "id": 6,
+    "kind": "evidence",
+    "ref": "2",
+    "text": "Testland Standards Circular (fictional), Testland IT Department (fictional), 1 March 2026, para 2. File SHA-256 194a2a7fb16c40a39cd2ebea628ba85b0c707faa16a93c3ae16ef9ea7e787e3e."
+   },
+   {
+    "id": 7,
+    "kind": "source",
+    "ref": "BIS-LITD22",
+    "text": "BIS LITD 22 geospatial standards (IS 16439, IS 16554, IS 13393), BIS. https://services.bis.gov.in/php/BIS_2.0/bisconnect/pow_new/Pow/download_pow_pdf_dept_commtt/66/330 (checked 8 December 2026)."
+   },
+   {
+    "id": 8,
+    "kind": "source",
+    "ref": "SOI-CORS",
+    "text": "Survey of India CORS network, SoI / DST. https://dst.gov.in/node/7365 (checked 8 December 2026)."
+   }
+  ],
+  "policy": [
+   {
+    "clause": "PRE-01",
+    "kind": "provision",
+    "notes": [],
+    "number": "1.1",
+    "polished": false,
+    "questions": [],
+    "text": "This document is a draft geospatial policy for Testland (fictional). It sets out how the State will govern, produce, share and use geospatial information.",
+    "variant": "new"
+   },
+   {
+    "clause": "PRE-02",
+    "kind": "provision",
+    "notes": [
+     1,
+     2,
+     3
+    ],
+    "number": "1.2",
+    "polished": false,
+    "questions": [],
+    "text": "This policy is framed within the national policy and regulatory context for geospatial information, including National Geospatial Policy, 2022, Guidelines for acquiring and producing Geospatial Data and Geospatial Data Services including Maps and National Data Sharing and Accessibility Policy. Other instruments that apply to particular provisions are cited where they arise and listed in the Legal and Regulatory Alignment Register.",
+    "variant": "default"
+   },
+   {
+    "clause": "PRE-02",
+    "kind": "provision",
+    "notes": [],
+    "number": "1.3",
+    "polished": false,
+    "questions": [],
+    "text": "This policy is a statement of intent. It does not itself designate any body, constitute any committee or create legal obligations; where an order or notification may be required, the Implementation Roadmap identifies that requirement and the relevant authority for further consideration.",
+    "variant": "default"
+   },
+   {
+    "clause": "DEF-01",
+    "kind": "provision",
+    "notes": [],
+    "number": "2.1",
+    "polished": false,
+    "questions": [],
+    "text": "In this policy, unless the context requires otherwise, the following terms have the meanings given below.",
+    "variant": "default"
+   },
+   {
+    "clause": null,
+    "kind": "definition",
+    "notes": [],
+    "number": "2.2",
+    "polished": false,
+    "questions": [],
+    "text": "“BIS (Bureau of Indian Standards)”: India's national standards body responsible for developing and promoting standards.",
+    "variant": null
+   },
+   {
+    "clause": null,
+    "kind": "definition",
+    "notes": [],
+    "number": "2.3",
+    "polished": false,
+    "questions": [],
+    "text": "“CORS (Continuously Operating Reference Stations)”: Permanently installed satellite-navigation reference stations that provide data supporting high-accuracy positioning and surveying.",
+    "variant": null
+   },
+   {
+    "clause": null,
+    "kind": "definition",
+    "notes": [],
+    "number": "2.4",
+    "polished": false,
+    "questions": [],
+    "text": "“Data governance”: The institutional arrangements, responsibilities and rules governing the management, access, use and protection of data.",
+    "variant": null
+   },
+   {
+    "clause": null,
+    "kind": "definition",
+    "notes": [],
+    "number": "2.5",
+    "polished": false,
+    "questions": [],
+    "text": "“Foundational datasets”: Essential geospatial datasets that provide a common geographical reference for other datasets and applications.",
+    "variant": null
+   },
+   {
+    "clause": null,
+    "kind": "definition",
+    "notes": [],
+    "number": "2.6",
+    "polished": false,
+    "questions": [],
+    "text": "“Geospatial data”: Information associated with a geographical location on or near the Earth's surface.",
+    "variant": null
+   },
+   {
+    "clause": null,
+    "kind": "definition",
+    "notes": [],
+    "number": "2.7",
+    "polished": false,
+    "questions": [],
+    "text": "“Hydrography”: Geographical information concerning water features, including rivers, lakes and other water bodies.",
+    "variant": null
+   },
+   {
+    "clause": null,
+    "kind": "definition",
+    "notes": [],
+    "number": "2.8",
+    "polished": false,
+    "questions": [],
+    "text": "“Location identifiers”: Codes or references used to uniquely identify geographical locations.",
+    "variant": null
+   },
+   {
+    "clause": null,
+    "kind": "definition",
+    "notes": [],
+    "number": "2.9",
+    "polished": false,
+    "questions": [],
+    "text": "“Metadata catalogue”: A structured inventory containing descriptive information about datasets, including their source, coverage, accuracy, currency and access conditions.",
+    "variant": null
+   },
+   {
+    "clause": null,
+    "kind": "definition",
+    "notes": [],
+    "number": "2.10",
+    "polished": false,
+    "questions": [],
+    "text": "“Remote sensing”: Acquisition of information about geographical features without direct physical contact, typically through satellite or airborne sensors.",
+    "variant": null
+   },
+   {
+    "clause": "VIS-01",
+    "kind": "provision",
+    "notes": [],
+    "number": "3.1",
+    "polished": false,
+    "questions": [],
+    "text": "The vision of this policy is that geospatial information in Testland (fictional) is managed as shared public infrastructure: authoritative, current, interoperable and available to those who need it, with appropriate safeguards.",
+    "variant": "default"
+   },
+   {
+    "clause": "VIS-02",
+    "kind": "provision",
+    "notes": [],
+    "number": "3.2",
+    "polished": false,
+    "questions": [
+     "1.9"
+    ],
+    "text": "The main barriers to a State geospatial policy or institutional arrangement, in the order given by the State, are: (1) Lack of technical expertise; (2) Financial constraints; (3) Absence of a designated authority (as reported by Testland Department of Science and Technology (fictional) on 15 December 2026; not yet documented). This policy is designed with these barriers in view.",
+    "variant": "default"
+   },
+   {
+    "clause": null,
+    "kind": "objective",
+    "notes": [],
+    "number": "3.3",
+    "polished": false,
+    "questions": [],
+    "text": "The objectives of this policy are to:",
+    "variant": null
+   },
+   {
+    "clause": "INST-01",
+    "kind": "objective",
+    "notes": [],
+    "number": "3.4",
+    "polished": false,
+    "questions": [
+     "1.1"
+    ],
+    "text": "(a) formally designate a State geospatial nodal agency or cell;",
+    "variant": null
+   },
+   {
+    "clause": "INST-02",
+    "kind": "objective",
+    "notes": [],
+    "number": "3.5",
+    "polished": false,
+    "questions": [
+     "1.2"
+    ],
+    "text": "(b) assign core coordination, data-management and standards functions to the nodal body;",
+    "variant": null
+   },
+   {
+    "clause": "INST-03",
+    "kind": "objective",
+    "notes": [],
+    "number": "3.6",
+    "polished": false,
+    "questions": [
+     "1.6"
+    ],
+    "text": "(c) establish a formal interdepartmental coordination mechanism for geospatial information;",
+    "variant": null
+   },
+   {
+    "clause": "DGOV-01",
+    "kind": "objective",
+    "notes": [],
+    "number": "3.7",
+    "polished": false,
+    "questions": [
+     "1.8"
+    ],
+    "text": "(d) assign responsibility for each unassigned data governance function;",
+    "variant": null
+   },
+   {
+    "clause": "DGOV-02",
+    "kind": "objective",
+    "notes": [],
+    "number": "3.8",
+    "polished": false,
+    "questions": [
+     "2.6"
+    ],
+    "text": "(e) designate authoritative sources for key datasets;",
+    "variant": null
+   },
+   {
+    "clause": "SDI-05",
+    "kind": "objective",
+    "notes": [],
+    "number": "3.9",
+    "polished": false,
+    "questions": [
+     "5.7"
+    ],
+    "text": "(f) set data quality and assurance requirements;",
+    "variant": null
+   },
+   {
+    "clause": "SDI-03",
+    "kind": "objective",
+    "notes": [],
+    "number": "3.10",
+    "polished": false,
+    "questions": [
+     "2.4"
+    ],
+    "text": "(g) maintain a metadata catalogue of State geospatial datasets;",
+    "variant": null
+   },
+   {
+    "clause": "SDI-04",
+    "kind": "objective",
+    "notes": [],
+    "number": "3.11",
+    "polished": false,
+    "questions": [
+     "2.5"
+    ],
+    "text": "(h) make foundational datasets available and current;",
+    "variant": null
+   },
+   {
+    "clause": "TECH-05",
+    "kind": "objective",
+    "notes": [],
+    "number": "3.12",
+    "polished": false,
+    "questions": [
+     "3.6"
+    ],
+    "text": "(i) extend geospatial services to user groups without access;",
+    "variant": null
+   },
+   {
+    "clause": "TECH-06",
+    "kind": "objective",
+    "notes": [],
+    "number": "3.13",
+    "polished": false,
+    "questions": [
+     "3.7"
+    ],
+    "text": "(j) adopt precision positioning and surveying technology;",
+    "variant": null
+   },
+   {
+    "clause": "SHARE-02",
+    "kind": "objective",
+    "notes": [],
+    "number": "3.14",
+    "polished": false,
+    "questions": [
+     "5.2"
+    ],
+    "text": "(k) prescribe access classes, classification criteria and request procedures;",
+    "variant": null
+   },
+   {
+    "clause": "SHARE-06",
+    "kind": "objective",
+    "notes": [],
+    "number": "3.15",
+    "polished": false,
+    "questions": [
+     "5.8"
+    ],
+    "text": "(l) define accountability and remedies for geospatial data and services;",
+    "variant": null
+   },
+   {
+    "clause": "CAP-03",
+    "kind": "objective",
+    "notes": [],
+    "number": "3.16",
+    "polished": false,
+    "questions": [
+     "4.4"
+    ],
+    "text": "(m) provide geospatial training and evaluate its outcomes;",
+    "variant": null
+   },
+   {
+    "clause": "APP-01R",
+    "kind": "objective",
+    "notes": [],
+    "number": "3.17",
+    "polished": false,
+    "questions": [
+     "6.2"
+    ],
+    "text": "(n) develop geospatial applications in sectors that have none;",
+    "variant": null
+   },
+   {
+    "clause": "FIN-01",
+    "kind": "objective",
+    "notes": [],
+    "number": "3.18",
+    "polished": false,
+    "questions": [
+     "1.5"
+    ],
+    "text": "(o) secure approved funding for implementing the policy;",
+    "variant": null
+   },
+   {
+    "clause": "FIN-02",
+    "kind": "objective",
+    "notes": [],
+    "number": "3.19",
+    "polished": false,
+    "questions": [
+     "1.3"
+    ],
+    "text": "(p) provide a dedicated budget for the nodal body;",
+    "variant": null
+   },
+   {
+    "clause": "MON-01",
+    "kind": "objective",
+    "notes": [],
+    "number": "3.20",
+    "polished": false,
+    "questions": [
+     "5.3"
+    ],
+    "text": "(q) implement the documented data-sharing framework.",
+    "variant": null
+   },
+   {
+    "clause": "PRIN-01",
+    "kind": "provision",
+    "notes": [
+     1
+    ],
+    "number": "4.1",
+    "polished": false,
+    "questions": [],
+    "text": "Public good: geospatial data produced with public funds will be treated as a common good and made available as widely as law and safeguards allow, consistent with National Geospatial Policy, 2022.",
+    "variant": "default"
+   },
+   {
+    "clause": "PRIN-01",
+    "kind": "provision",
+    "notes": [],
+    "number": "4.2",
+    "polished": false,
+    "questions": [],
+    "text": "Open standards: State systems and datasets will follow open, published standards so that data can be combined and reused.",
+    "variant": "default"
+   },
+   {
+    "clause": "PRIN-01",
+    "kind": "provision",
+    "notes": [],
+    "number": "4.3",
+    "polished": false,
+    "questions": [],
+    "text": "Authoritative sources: each key dataset will have one designated authoritative source and custodian.",
+    "variant": "default"
+   },
+   {
+    "clause": "PRIN-01",
+    "kind": "provision",
+    "notes": [
+     4
+    ],
+    "number": "4.4",
+    "polished": false,
+    "questions": [],
+    "text": "Safeguards by design: personal data and sensitive attributes in geospatial data will be protected in line with applicable law, including Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025 (phased).",
+    "variant": "default"
+   },
+   {
+    "clause": "PRIN-01",
+    "kind": "provision",
+    "notes": [],
+    "number": "4.5",
+    "polished": false,
+    "questions": [],
+    "text": "Evidence and review: this policy and its implementation will be reviewed against published indicators.",
+    "variant": "default"
+   },
+   {
+    "clause": "INST-01",
+    "kind": "finding",
+    "notes": [],
+    "number": "5.1",
+    "polished": false,
+    "questions": [
+     "1.1"
+    ],
+    "text": "Finding (question 1.1): according to Testland RSAC about page (fictional), dated 2 April 2026, the State's answer is “An existing department informally performs nodal functions”.",
+    "variant": "formalise"
+   },
+   {
+    "clause": "INST-01",
+    "kind": "provision",
+    "notes": [],
+    "number": "5.2",
+    "polished": false,
+    "questions": [
+     "1.1"
+    ],
+    "text": "The State Government will formalise the nodal functions currently performed informally by Testland Remote Sensing Application Centre (fictional) (according to Testland RSAC about page (fictional), dated 2 April 2026), by designating a State geospatial nodal agency or cell.",
+    "variant": "formalise"
+   },
+   {
+    "clause": "INST-01",
+    "kind": "provision",
+    "notes": [],
+    "number": "5.3",
+    "polished": false,
+    "questions": [
+     "1.1"
+    ],
+    "text": "The designating instrument would need to set out the agency's functions, reporting line, staffing and budget arrangements. Whether an order or notification is required, and which authority would issue it, is identified in the Implementation Roadmap.",
+    "variant": "formalise"
+   },
+   {
+    "clause": "INST-02",
+    "kind": "finding",
+    "notes": [],
+    "number": "5.4",
+    "polished": false,
+    "questions": [
+     "1.2"
+    ],
+    "text": "Finding (question 1.2): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the State's answer is “Policy formulation”; “Interdepartmental coordination” (not in place: Data management and sharing; Technical standards).",
+    "variant": "strengthen"
+   },
+   {
+    "clause": "INST-02",
+    "kind": "provision",
+    "notes": [],
+    "number": "5.5",
+    "polished": false,
+    "questions": [
+     "1.2"
+    ],
+    "text": "The functions of the State geospatial nodal agency will include the following, which the assessment records as not yet assigned: Data management and sharing; Technical standards.",
+    "variant": "strengthen"
+   },
+   {
+    "clause": "INST-03",
+    "kind": "finding",
+    "notes": [],
+    "number": "5.6",
+    "polished": false,
+    "questions": [
+     "1.6"
+    ],
+    "text": "Finding (question 1.6): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the State's answer is “Informal or ad hoc”.",
+    "variant": "formalise"
+   },
+   {
+    "clause": "INST-03",
+    "kind": "provision",
+    "notes": [
+     5
+    ],
+    "number": "5.7",
+    "polished": false,
+    "questions": [
+     "1.6"
+    ],
+    "text": "The State Government will formalise the existing informal or ad hoc coordination between departments into a standing interdepartmental mechanism, consistent with the data-governance arrangements in National Framework for Data Sharing within and outside Government.",
+    "variant": "formalise"
+   },
+   {
+    "clause": "INST-03",
+    "kind": "provision",
+    "notes": [],
+    "number": "5.8",
+    "polished": false,
+    "questions": [
+     "1.6"
+    ],
+    "text": "The instrument constituting the mechanism would need to set out its chair, membership, functions, quorum and meeting frequency.",
+    "variant": "formalise"
+   },
+   {
+    "clause": "DGOV-01",
+    "kind": "finding",
+    "notes": [],
+    "number": "6.1",
+    "polished": false,
+    "questions": [
+     "1.8"
+    ],
+    "text": "Finding (question 1.8): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the assessment records the arrangement as absent for: Quality assurance.",
+    "variant": "establish"
+   },
+   {
+    "clause": "DGOV-01",
+    "kind": "provision",
+    "notes": [],
+    "number": "6.2",
+    "polished": false,
+    "questions": [
+     "1.8"
+    ],
+    "text": "Responsibility will be assigned for the following data governance functions, which the assessment records as unassigned: Quality assurance.",
+    "variant": "establish"
+   },
+   {
+    "clause": "DGOV-02",
+    "kind": "finding",
+    "notes": [],
+    "number": "6.3",
+    "polished": false,
+    "questions": [
+     "2.6"
+    ],
+    "text": "Finding (question 2.6): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the State's answer is “Informal sources are used”.",
+    "variant": "establish"
+   },
+   {
+    "clause": "DGOV-02",
+    "kind": "provision",
+    "notes": [],
+    "number": "6.4",
+    "polished": false,
+    "questions": [
+     "2.6"
+    ],
+    "text": "Each key dataset will have a designated authoritative source and custodian, recorded in the Geospatial Data and Institutional Register.",
+    "variant": "establish"
+   },
+   {
+    "clause": "SDI-05",
+    "kind": "finding",
+    "notes": [],
+    "number": "6.5",
+    "polished": false,
+    "questions": [
+     "5.7"
+    ],
+    "text": "Finding (question 5.7): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the State's answer is “Informal practices”.",
+    "variant": "establish"
+   },
+   {
+    "clause": "SDI-05",
+    "kind": "provision",
+    "notes": [],
+    "number": "6.6",
+    "polished": false,
+    "questions": [
+     "5.7"
+    ],
+    "text": "Data quality requirements covering accuracy, completeness, currency and lineage will be set for State geospatial datasets, with assurance by the custodian before publication.",
+    "variant": "establish"
+   },
+   {
+    "clause": "SDI-02S",
+    "kind": "provision",
+    "notes": [
+     6
+    ],
+    "number": "7.1",
+    "polished": false,
+    "questions": [
+     "2.3"
+    ],
+    "text": "The standards already adopted (Metadata standard for land records (fictional record)) will continue to apply and will be extended to all State geospatial datasets.",
+    "variant": "strengthen"
+   },
+   {
+    "clause": "SDI-03",
+    "kind": "finding",
+    "notes": [],
+    "number": "7.2",
+    "polished": false,
+    "questions": [
+     "2.4"
+    ],
+    "text": "Finding (question 2.4): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the State's answer is “No”.",
+    "variant": "establish"
+   },
+   {
+    "clause": "SDI-03",
+    "kind": "provision",
+    "notes": [
+     7
+    ],
+    "number": "7.3",
+    "polished": false,
+    "questions": [
+     "2.4"
+    ],
+    "text": "Every State geospatial dataset will be described in a metadata catalogue, documented to the Indian metadata standard (BIS LITD 22 geospatial standards (IS 16439, IS 16554, IS 13393)).",
+    "variant": "establish"
+   },
+   {
+    "clause": "SDI-04",
+    "kind": "finding",
+    "notes": [],
+    "number": "7.4",
+    "polished": false,
+    "questions": [
+     "2.5"
+    ],
+    "text": "Finding (question 2.5): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the assessment records the arrangement as absent for: Administrative boundaries; Addresses and location identifiers; Hydrography / water bodies.",
+    "variant": "establish"
+   },
+   {
+    "clause": "SDI-04",
+    "kind": "provision",
+    "notes": [],
+    "number": "7.5",
+    "polished": false,
+    "questions": [
+     "2.5"
+    ],
+    "text": "The State will make the following foundational datasets available and keep them current against a published update schedule: Administrative boundaries; Addresses and location identifiers; Hydrography / water bodies.",
+    "variant": "establish"
+   },
+   {
+    "clause": "TECH-04",
+    "kind": "placeholder",
+    "notes": [],
+    "number": "8.1",
+    "polished": false,
+    "questions": [
+     "3.5"
+    ],
+    "text": "[RESOLUTION REQUIRED: question 3.5 – respondents gave conflicting answers; a reviewer must resolve the dispute]",
+    "variant": null
+   },
+   {
+    "clause": "TECH-05",
+    "kind": "finding",
+    "notes": [],
+    "number": "8.2",
+    "polished": false,
+    "questions": [
+     "3.6"
+    ],
+    "text": "Finding (question 3.6): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the assessment records the arrangement as absent for: Local authorities; Citizens.",
+    "variant": "establish"
+   },
+   {
+    "clause": "TECH-05",
+    "kind": "provision",
+    "notes": [],
+    "number": "8.3",
+    "polished": false,
+    "questions": [
+     "3.6"
+    ],
+    "text": "Geospatial services will be extended to the following user groups, which the assessment records as without services: Local authorities; Citizens.",
+    "variant": "establish"
+   },
+   {
+    "clause": "TECH-06",
+    "kind": "finding",
+    "notes": [],
+    "number": "8.4",
+    "polished": false,
+    "questions": [
+     "3.7"
+    ],
+    "text": "Finding (question 3.7): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the State's answer is “Planned adoption”.",
+    "variant": "establish"
+   },
+   {
+    "clause": "TECH-06",
+    "kind": "provision",
+    "notes": [
+     8
+    ],
+    "number": "8.5",
+    "polished": false,
+    "questions": [
+     "3.7"
+    ],
+    "text": "The State will adopt precision positioning for survey and asset-mapping work, using national positioning infrastructure such as Survey of India CORS network where available.",
+    "variant": "establish"
+   },
+   {
+    "clause": "SHARE-01S",
+    "kind": "provision",
+    "notes": [],
+    "number": "9.1",
+    "polished": false,
+    "questions": [
+     "5.1"
+    ],
+    "text": "Geospatial data sharing will continue to be governed by [DATA REQUIRED: 5.1 framework – Nodal geospatial agency or IT department – Title, year and legal basis of the framework], which will be reviewed against this policy.",
+    "variant": "strengthen"
+   },
+   {
+    "clause": "SHARE-02",
+    "kind": "finding",
+    "notes": [],
+    "number": "9.2",
+    "polished": false,
+    "questions": [
+     "5.2"
+    ],
+    "text": "Finding (question 5.2): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the State's answer is “Open access”; “Restricted access” (not in place: Registered access; Confidential or classified data; Classification criteria; Approval authority; Published request procedure; Grounds for refusal; Review or appeal).",
+    "variant": "establish"
+   },
+   {
+    "clause": "SHARE-02",
+    "kind": "provision",
+    "notes": [],
+    "number": "9.3",
+    "polished": false,
+    "questions": [
+     "5.2"
+    ],
+    "text": "The sharing framework will prescribe the following elements, which the assessment records as not yet in place: Registered access; Confidential or classified data; Classification criteria; Approval authority; Published request procedure; Grounds for refusal; Review or appeal.",
+    "variant": "establish"
+   },
+   {
+    "clause": "SHARE-02",
+    "kind": "provision",
+    "notes": [
+     2
+    ],
+    "number": "9.4",
+    "polished": false,
+    "questions": [
+     "5.2"
+    ],
+    "text": "Sensitive attributes will be handled according to Guidelines for acquiring and producing Geospatial Data and Geospatial Data Services including Maps; data outside that scope will not be made subject to prior approval.",
+    "variant": "establish"
+   },
+   {
+    "clause": "SHARE-05",
+    "kind": "placeholder",
+    "notes": [],
+    "number": "9.5",
+    "polished": false,
+    "questions": [
+     "5.6"
+    ],
+    "text": "[DATA REQUIRED: 5.6 – Nodal geospatial agency or IT department – Licence text and its administrator] This section will be completed once question 5.6 is answered.",
+    "variant": null
+   },
+   {
+    "clause": "SHARE-06",
+    "kind": "finding",
+    "notes": [],
+    "number": "9.6",
+    "polished": false,
+    "questions": [
+     "5.8"
+    ],
+    "text": "Finding (question 5.8): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the State's answer is “Under development”.",
+    "variant": "establish"
+   },
+   {
+    "clause": "SHARE-06",
+    "kind": "provision",
+    "notes": [],
+    "number": "9.7",
+    "polished": false,
+    "questions": [
+     "5.8"
+    ],
+    "text": "Accountability for errors, breaches and service failures in State geospatial data and services will be defined, with the remedies available to affected users.",
+    "variant": "establish"
+   },
+   {
+    "clause": "CAP-03",
+    "kind": "finding",
+    "notes": [],
+    "number": "10.1",
+    "polished": false,
+    "questions": [
+     "4.4"
+    ],
+    "text": "Finding (question 4.4): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the State's answer is “Occasional programmes”.",
+    "variant": "establish"
+   },
+   {
+    "clause": "CAP-03",
+    "kind": "provision",
+    "notes": [],
+    "number": "10.2",
+    "polished": false,
+    "questions": [
+     "4.4"
+    ],
+    "text": "The State will provide geospatial training for officials who produce or use geospatial information, and will evaluate whether training improves work practice.",
+    "variant": "establish"
+   },
+   {
+    "clause": "APP-01R",
+    "kind": "finding",
+    "notes": [],
+    "number": "11.1",
+    "polished": false,
+    "questions": [
+     "6.2"
+    ],
+    "text": "Finding (question 6.2): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the assessment records the arrangement as absent for: Urban and rural development; Health and public facilities.",
+    "variant": "establish"
+   },
+   {
+    "clause": "APP-01R",
+    "kind": "provision",
+    "notes": [],
+    "number": "11.2",
+    "polished": false,
+    "questions": [
+     "6.2"
+    ],
+    "text": "Geospatial applications will be developed for the following sectors, which the assessment records as having none: Urban and rural development; Health and public facilities.",
+    "variant": "establish"
+   },
+   {
+    "clause": "ENT-00",
+    "kind": "provision",
+    "notes": [
+     2
+    ],
+    "number": "12.1",
+    "polished": false,
+    "questions": [],
+    "text": "The State will work with academic institutions, industry and start-ups to build geospatial skills and services, consistent with the liberalised regime for Indian entities under Guidelines for acquiring and producing Geospatial Data and Geospatial Data Services including Maps.",
+    "variant": "default"
+   },
+   {
+    "clause": "FIN-00",
+    "kind": "provision",
+    "notes": [],
+    "number": "13.1",
+    "polished": false,
+    "questions": [],
+    "text": "This policy does not state amounts. Any amount must be taken from sanctioned budget documents.",
+    "variant": "default"
+   },
+   {
+    "clause": "FIN-01",
+    "kind": "finding",
+    "notes": [],
+    "number": "13.2",
+    "polished": false,
+    "questions": [
+     "1.5"
+    ],
+    "text": "Finding (question 1.5): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the State's answer is “Proposed but not approved”.",
+    "variant": "establish"
+   },
+   {
+    "clause": "FIN-01",
+    "kind": "provision",
+    "notes": [],
+    "number": "13.3",
+    "polished": false,
+    "questions": [
+     "1.5"
+    ],
+    "text": "The State will identify a budget head and seek approved funding for implementing this policy and the Implementation Roadmap.",
+    "variant": "establish"
+   },
+   {
+    "clause": "FIN-02",
+    "kind": "finding",
+    "notes": [],
+    "number": "13.4",
+    "polished": false,
+    "questions": [
+     "1.3"
+    ],
+    "text": "Finding (question 1.3): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the State's answer is “Dedicated personnel” (not in place: Dedicated budget).",
+    "variant": "establish"
+   },
+   {
+    "clause": "FIN-02",
+    "kind": "provision",
+    "notes": [],
+    "number": "13.5",
+    "polished": false,
+    "questions": [
+     "1.3"
+    ],
+    "text": "The State geospatial nodal agency or cell will have a dedicated budget for its functions.",
+    "variant": "establish"
+   },
+   {
+    "clause": "IMP-00",
+    "kind": "provision",
+    "notes": [],
+    "number": "14.1",
+    "polished": false,
+    "questions": [],
+    "text": "The actions that give effect to this policy, their owners, dependencies, indicative timelines and indicators are set out in the Implementation Roadmap. Targets for each indicator are for the State to set.",
+    "variant": "default"
+   },
+   {
+    "clause": "IMP-00",
+    "kind": "provision",
+    "notes": [],
+    "number": "14.2",
+    "polished": false,
+    "questions": [],
+    "text": "This policy will be reviewed periodically by the body responsible for its implementation. The review interval, and whether the policy lapses or is renewed at review, are for the State to decide.",
+    "variant": "default"
+   },
+   {
+    "clause": "MON-01",
+    "kind": "finding",
+    "notes": [],
+    "number": "14.3",
+    "polished": false,
+    "questions": [
+     "5.3"
+    ],
+    "text": "Finding (question 5.3): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the State's answer is “Documented only”.",
+    "variant": "establish"
+   },
+   {
+    "clause": "MON-01",
+    "kind": "provision",
+    "notes": [],
+    "number": "14.4",
+    "polished": false,
+    "questions": [
+     "5.3"
+    ],
+    "text": "The documented data-sharing framework will be put into practice, and its implementation reviewed and reported.",
+    "variant": "establish"
+   },
+   {
+    "clause": "ANX-01",
+    "kind": "provision",
+    "notes": [],
+    "number": "15.1",
+    "polished": false,
+    "questions": [],
+    "text": "Annex A, Data Request list: every item of information still required to complete this policy, with the department and official source to consult.",
+    "variant": "default"
+   },
+   {
+    "clause": "ANX-01",
+    "kind": "provision",
+    "notes": [],
+    "number": "15.2",
+    "polished": false,
+    "questions": [],
+    "text": "Annex B, Legal and Regulatory Alignment Register: issued as a separate deliverable.",
+    "variant": "default"
+   },
+   {
+    "clause": "ANX-01",
+    "kind": "provision",
+    "notes": [],
+    "number": "15.3",
+    "polished": false,
+    "questions": [],
+    "text": "Annex C, Evidence ledger: issued with the Evidence and Consultation Annex.",
+    "variant": "default"
+   }
+  ],
+  "register": [
+   {
+    "confirmed": false,
+    "proposal": "Not addressed",
+    "requirement": "R01",
+    "status": "Not addressed"
+   },
+   {
+    "confirmed": false,
+    "proposal": "Insufficient evidence",
+    "requirement": "R02",
+    "status": "Insufficient evidence"
+   },
+   {
+    "confirmed": false,
+    "proposal": "Insufficient evidence",
+    "requirement": "R03",
+    "status": "Insufficient evidence"
+   },
+   {
+    "confirmed": true,
+    "proposal": "Insufficient evidence",
+    "requirement": "R04",
+    "status": "Insufficient evidence"
+   },
+   {
+    "confirmed": false,
+    "proposal": "Insufficient evidence",
+    "requirement": "R05",
+    "status": "Insufficient evidence"
+   },
+   {
+    "confirmed": false,
+    "proposal": "Insufficient evidence",
+    "requirement": "R06",
+    "status": "Insufficient evidence"
+   },
+   {
+    "confirmed": true,
+    "proposal": "Not addressed",
+    "requirement": "R07",
+    "status": "Not addressed"
+   },
+   {
+    "confirmed": false,
+    "proposal": "Insufficient evidence",
+    "requirement": "R08",
+    "status": "Insufficient evidence"
+   },
+   {
+    "confirmed": false,
+    "proposal": "Not addressed",
+    "requirement": "R09",
+    "status": "Not addressed"
+   },
+   {
+    "confirmed": false,
+    "proposal": "Insufficient evidence",
+    "requirement": "R10",
+    "status": "Insufficient evidence"
+   },
+   {
+    "confirmed": false,
+    "proposal": "Insufficient evidence",
+    "requirement": "R11",
+    "status": "Insufficient evidence"
+   },
+   {
+    "confirmed": true,
+    "proposal": "Not addressed",
+    "requirement": "R12",
+    "status": "Not addressed"
+   }
+  ],
+  "roadmap": [
+   {
+    "action": "A-FIN-01",
+    "depends_on": [],
+    "gaps": [
+     "G1.3",
+     "G1.5"
+    ],
+    "kpis": [
+     {
+      "baseline": null,
+      "id": "K-FIN-01",
+      "target": null
+     }
+    ],
+    "order_or_notification_may_be_required": true,
+    "owner": "Finance Department, with the nodal agency",
+    "phase": 1,
+    "relevant_authority_type": "Finance Department (budget sanction)"
+   },
+   {
+    "action": "A-INST-01",
+    "depends_on": [],
+    "gaps": [
+     "G1.1"
+    ],
+    "kpis": [
+     {
+      "baseline": "“An existing department informally performs nodal functions” (according to Testland RSAC about page (fictional), dated 2 April 2026)",
+      "id": "K-INST-01",
+      "target": null
+     }
+    ],
+    "order_or_notification_may_be_required": true,
+    "owner": "Department responsible for IT / e-governance or science and technology",
+    "phase": 1,
+    "relevant_authority_type": "State Government (department administering the nodal function)"
+   },
+   {
+    "action": "A-INST-02",
+    "depends_on": [
+     "A-INST-01"
+    ],
+    "gaps": [
+     "G1.2"
+    ],
+    "kpis": [
+     {
+      "baseline": null,
+      "id": "K-INST-02",
+      "target": null
+     }
+    ],
+    "order_or_notification_may_be_required": false,
+    "owner": "Testland Remote Sensing Application Centre (fictional)",
+    "phase": 1,
+    "relevant_authority_type": null
+   },
+   {
+    "action": "A-INST-03",
+    "depends_on": [],
+    "gaps": [
+     "G1.6"
+    ],
+    "kpis": [
+     {
+      "baseline": null,
+      "id": "K-INST-03",
+      "target": null
+     }
+    ],
+    "order_or_notification_may_be_required": true,
+    "owner": "General Administration Department or Chief Secretary's office",
+    "phase": 1,
+    "relevant_authority_type": "State Government (General Administration Department or Chief Secretary's office)"
+   },
+   {
+    "action": "A-DGOV-01",
+    "depends_on": [
+     "A-INST-01"
+    ],
+    "gaps": [
+     "G1.8/quality_assurance"
+    ],
+    "kpis": [
+     {
+      "baseline": null,
+      "id": "K-DGOV-01",
+      "target": null
+     }
+    ],
+    "order_or_notification_may_be_required": false,
+    "owner": "Testland Remote Sensing Application Centre (fictional)",
+    "phase": 2,
+    "relevant_authority_type": null
+   },
+   {
+    "action": "A-DGOV-02",
+    "depends_on": [
+     "A-INST-03"
+    ],
+    "gaps": [
+     "G2.6"
+    ],
+    "kpis": [
+     {
+      "baseline": null,
+      "id": "K-DGOV-02",
+      "target": null
+     }
+    ],
+    "order_or_notification_may_be_required": true,
+    "owner": "Testland Remote Sensing Application Centre (fictional)",
+    "phase": 2,
+    "relevant_authority_type": "State Government (department administering the nodal function)"
+   },
+   {
+    "action": "A-TECH-06",
+    "depends_on": [],
+    "gaps": [
+     "G3.7"
+    ],
+    "kpis": [
+     {
+      "baseline": null,
+      "id": "K-TECH-06",
+      "target": null
+     }
+    ],
+    "order_or_notification_may_be_required": false,
+    "owner": "Revenue / survey department",
+    "phase": 2,
+    "relevant_authority_type": null
+   },
+   {
+    "action": "A-APP-02",
+    "depends_on": [],
+    "gaps": [
+     "G6.2/urban_and_rural_development",
+     "G6.2/health_and_public_facilities"
+    ],
+    "kpis": [
+     {
+      "baseline": null,
+      "id": "K-APP-02",
+      "target": null
+     }
+    ],
+    "order_or_notification_may_be_required": false,
+    "owner": "Sector departments, with the planning department",
+    "phase": 3,
+    "relevant_authority_type": null
+   },
+   {
+    "action": "A-CAP-04",
+    "depends_on": [],
+    "gaps": [
+     "G4.5"
+    ],
+    "kpis": [
+     {
+      "baseline": null,
+      "id": "K-CAP-04",
+      "target": null
+     }
+    ],
+    "order_or_notification_may_be_required": false,
+    "owner": "State administrative training institute",
+    "phase": 3,
+    "relevant_authority_type": null
+   },
+   {
+    "action": "A-SDI-03",
+    "depends_on": [],
+    "gaps": [
+     "G2.4"
+    ],
+    "kpis": [
+     {
+      "baseline": null,
+      "id": "K-SDI-03",
+      "target": null
+     }
+    ],
+    "order_or_notification_may_be_required": false,
+    "owner": "Testland Remote Sensing Application Centre (fictional)",
+    "phase": 3,
+    "relevant_authority_type": null
+   },
+   {
+    "action": "A-SDI-04",
+    "depends_on": [
+     "A-DGOV-02"
+    ],
+    "gaps": [
+     "G2.5/administrative_boundaries",
+     "G2.5/addresses_and_location_identifiers",
+     "G2.5/hydrography_water_bodies"
+    ],
+    "kpis": [
+     {
+      "baseline": null,
+      "id": "K-SDI-04",
+      "target": null
+     }
+    ],
+    "order_or_notification_may_be_required": false,
+    "owner": "Custodian departments of the foundational datasets, with the nodal agency",
+    "phase": 3,
+    "relevant_authority_type": null
+   },
+   {
+    "action": "A-SDI-05",
+    "depends_on": [],
+    "gaps": [
+     "G5.7"
+    ],
+    "kpis": [
+     {
+      "baseline": null,
+      "id": "K-SDI-05",
+      "target": null
+     }
+    ],
+    "order_or_notification_may_be_required": false,
+    "owner": "Testland Remote Sensing Application Centre (fictional)",
+    "phase": 3,
+    "relevant_authority_type": null
+   },
+   {
+    "action": "A-SHARE-02",
+    "depends_on": [],
+    "gaps": [
+     "G5.2"
+    ],
+    "kpis": [
+     {
+      "baseline": null,
+      "id": "K-SHARE-02",
+      "target": null
+     }
+    ],
+    "order_or_notification_may_be_required": false,
+    "owner": "Department responsible for IT / e-governance, with the nodal agency",
+    "phase": 3,
+    "relevant_authority_type": null
+   },
+   {
+    "action": "A-SHARE-03",
+    "depends_on": [],
+    "gaps": [
+     "G5.3"
+    ],
+    "kpis": [
+     {
+      "baseline": null,
+      "id": "K-SHARE-03",
+      "target": null
+     }
+    ],
+    "order_or_notification_may_be_required": false,
+    "owner": "Testland Remote Sensing Application Centre (fictional)",
+    "phase": 3,
+    "relevant_authority_type": null
+   },
+   {
+    "action": "A-SHARE-07",
+    "depends_on": [],
+    "gaps": [
+     "G5.8"
+    ],
+    "kpis": [
+     {
+      "baseline": null,
+      "id": "K-SHARE-07",
+      "target": null
+     }
+    ],
+    "order_or_notification_may_be_required": false,
+    "owner": "Law Department, with the nodal agency",
+    "phase": 3,
+    "relevant_authority_type": null
+   },
+   {
+    "action": "A-TECH-05",
+    "depends_on": [],
+    "gaps": [
+     "G3.6/local_authorities",
+     "G3.6/citizens"
+    ],
+    "kpis": [
+     {
+      "baseline": null,
+      "id": "K-TECH-05",
+      "target": null
+     }
+    ],
+    "order_or_notification_may_be_required": false,
+    "owner": "IT department or State geospatial nodal agency",
+    "phase": 3,
+    "relevant_authority_type": null
+   }
+  ],
+  "scores": {
+   "claimed_score_label": "Claimed score — based on reported answers, not yet evidenced",
+   "composite": {
+    "claimed": 33.801256613756614,
+    "evidenced": null,
+    "evidenced_status": "insufficient evidence",
+    "tier": null,
+    "tier_status": "provisional"
+   },
+   "dimensions": {
+    "1": {
+     "claimed": 30.625000000000004,
+     "coverage": 1.0,
+     "evidence_quality": 0.44375000000000003,
+     "evidenced": null,
+     "evidenced_status": "insufficient evidence",
+     "status": "provisional",
+     "title": "Institutional framework and governance"
+    },
+    "2": {
+     "claimed": 41.66666666666667,
+     "coverage": 1.0,
+     "evidence_quality": 0.5,
+     "evidenced": null,
+     "evidenced_status": "insufficient evidence",
+     "status": "provisional",
+     "title": "Geospatial data infrastructure and standards"
+    },
+    "3": {
+     "claimed": 36.666666666666664,
+     "coverage": 0.8333333333333334,
+     "evidence_quality": 0.4,
+     "evidenced": null,
+     "evidenced_status": "insufficient evidence",
+     "status": "provisional",
+     "title": "Technology and digital platforms"
+    },
+    "4": {
+     "claimed": 34.523809523809526,
+     "coverage": 1.0,
+     "evidence_quality": 0.4,
+     "evidenced": null,
+     "evidenced_status": "insufficient evidence",
+     "status": "provisional",
+     "title": "Human resources and capacity development"
+    },
+    "5": {
+     "claimed": 24.603174603174605,
+     "coverage": 0.875,
+     "evidence_quality": 0.4,
+     "evidenced": null,
+     "evidenced_status": "insufficient evidence",
+     "status": "provisional",
+     "title": "Legal and regulatory"
+    },
+    "6": {
+     "claimed": 34.72222222222223,
+     "coverage": 1.0,
+     "evidence_quality": 0.4000000000000001,
+     "evidenced": null,
+     "evidenced_status": "insufficient evidence",
+     "status": "provisional",
+     "title": "Applications, public service delivery and impact"
+    }
+   }
+  }
+ },
+ "schema": "state-geospatial-policy-package/1",
+ "state_code": "TL",
+ "state_name": "Testland (fictional)",
+ "version_no": null,
+ "versions": {
+  "actions": "actions_v1",
+  "clauses": "draft wording, pending Geospatial Programme review",
+  "gap_rules": "gap_rules_v1",
+  "questionnaire": "v4-2026-12",
+  "rubric": "rubric_v1"
+ },
+ "warnings": [
+  "DRAFT – contains unverified items",
+  "Not confirmed: this is a preview for review."
+ ]
+}
+===== TL_1_State_Geospatial_Assessment_Report.docx
+DRAFT FOR REVIEW
+State Geospatial Assessment Report — Testland (fictional)
+DRAFT FOR REVIEW
+About this report
+This report sets out the geospatial readiness of Testland (fictional) as recorded in the toolkit, the evidence behind each answer, and the gaps identified. It is a working document for the State; it is not an approved assessment by any authority.
+Claimed score — based on reported answers, not yet evidenced: it counts every answer as reported and is not the State's readiness score. Evidenced scores count only answers backed by Verified or Documented evidence. An evidenced score is shown for a dimension only when it has coverage of at least 70% and evidence quality of at least 0.60; other dimensions are marked "insufficient evidence". The evidenced composite and the tier are shown only when every dimension passes. "Do not know", disputed and justified "Not applicable" answers are excluded from the calculation, never counted as zero.
+Scoring rubric rubric_v1 (pending Geospatial Programme review); questionnaire v4-2026-12.
+Readiness summary
+
+By dimension
+
+Gaps identified
+A gap is recorded where an applicable answer shows that a capability or arrangement is absent. Whether to address it in this policy is the State's decision; that decision does not change any score.
+
+Disputed answers
+Question 3.5: How extensively is remote sensing used?
+As reported by Testland Department of Science and Technology (fictional) on 2026-12-15: Pilot projects only
+As reported by Testland Revenue Department (fictional) on 2026-12-15: Not used
+Barriers and priorities, as ranked by the State
+1.9  What are the main barriers to a state geospatial policy or institutional arrangement? (1) Lack of technical expertise; (2) Financial constraints; (3) Absence of a designated authority
+2.8  Which data infrastructure improvements are the priority? (1) Statewide SDI or portal; (2) Metadata catalogue; (3) Missing foundational datasets
+3.8  What are the main technology gaps? (1) Technical staff; (2) Departmental integration
+4.8  What are the priority capacity needs? (1) Upskilling of existing staff; (2) Recruitment
+5.9  Which legal or regulatory gaps need attention? (1) Missing or unclear legal authority; (2) Personal-data safeguards
+6.8  Which applications or improvements are the priority, and what limits them? (1) Citizen-facing services; (2) Disaster risk management
+For legal review
+Choosing not to address this gap does not remove the obligation or establish compliance.
+G5.2 Access and classification arrangements not prescribed (requirements R06, R07) — Selected
+G5.4 No safeguards for geospatial data relating to identifiable individuals (requirements R09) — Not selected
+G5.8 No accountability and liability arrangements for geospatial data and services (requirements R09) — Selected
+R05 No prior approval demanded of Indian entities for acquiring or publishing non-negative-list data — Insufficient evidence (not yet confirmed by a reviewer)
+R06 Sensitive attributes handled per DST's negative list — Insufficient evidence (not yet confirmed by a reviewer)
+R09 Lawful basis, notice, rights handling and breach response for personal data in geodata — Not addressed (not yet confirmed by a reviewer)
+R10 Cyber incidents reported to CERT-In within 6 hours — Insufficient evidence (not yet confirmed by a reviewer)
+This matrix is an analytical aid, not a legal opinion; confirm with the State Law Department.
+Data still required
+6 item(s) of information are still required. Each is listed, with the department and the official source to consult, in the Evidence and Consultation Annex.
+Measure | Value
+Claimed score — based on reported answers, not yet evidenced (composite, 0–100) | 33.8
+Evidenced composite (0–100) | insufficient evidence
+Tier (on the evidenced composite) | Not published (provisional)
+Dimension | Claimed score — based on reported answers, not yet evidenced | Evidenced score | Coverage | Evidence quality | Status | Missing answers | To verify
+1. Institutional framework and governance | 30.6 | insufficient evidence | 100% | 0.44 | Provisional (evidence quality below threshold) | — | 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8
+2. Geospatial data infrastructure and standards | 41.7 | insufficient evidence | 100% | 0.50 | Provisional (evidence quality below threshold) | — | 2.1, 2.4, 2.5, 2.6, 2.7
+3. Technology and digital platforms | 36.7 | insufficient evidence | 83% | 0.40 | Provisional (evidence quality below threshold) | 3.5 | 3.1, 3.3, 3.4, 3.6, 3.7
+4. Human resources and capacity development | 34.5 | insufficient evidence | 100% | 0.40 | Provisional (evidence quality below threshold) | — | 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7
+5. Legal and regulatory | 24.6 | insufficient evidence | 88% | 0.40 | Provisional (evidence quality below threshold) | 5.6 | 5.1, 5.2, 5.3, 5.4, 5.5, 5.7, 5.8
+6. Applications, public service delivery and impact | 34.7 | insufficient evidence | 100% | 0.40 | Provisional (evidence quality below threshold) | — | 6.1, 6.2, 6.4, 6.5, 6.6, 6.7
+Gap | Question | Description | Status | Evidence | Severity | Binding | Decision | Note
+G1.1 | 1.1 | No formally designated geospatial nodal agency or cell | identified | documented unverified | low | No | Selected | 
+G1.2 | 1.2 | Core coordination, data or standards functions not assigned to the nodal body | reported absence | self declared | low | No | Selected | 
+G1.3 | 1.3 | No dedicated budget for the nodal body | reported absence | self declared | medium | No | Selected | 
+G1.5 | 1.5 | No approved funding for implementing the geospatial policy or strategy | reported absence | self declared | low | No | Selected | 
+G1.6 | 1.6 | No formal interdepartmental coordination mechanism | reported absence | self declared | low | No | Selected | 
+G1.7 | 1.7 | No mechanism to resolve disagreements between departments | reported absence | self declared | medium | No | Not selected | Not in this policy cycle (fictional note)
+G1.8/quality_assurance | 1.8 | Data governance function not assigned — Quality assurance | reported absence | self declared | medium | No | Selected | 
+G1.8/security | 1.8 | Data governance function not assigned — Security | data required |  | — | No | Data required | 
+G2.4 | 2.4 | No metadata catalogue maintained | reported absence | self declared | medium | No | Selected | 
+G2.5/administrative_boundaries | 2.5 | Foundational dataset unavailable, in development or overdue — Administrative boundaries | reported absence | self declared | low | No | Selected | 
+G2.5/addresses_and_location_identifiers | 2.5 | Foundational dataset unavailable, in development or overdue — Addresses and location identifiers | reported absence | self declared | medium | No | Selected | 
+G2.5/hydrography_water_bodies | 2.5 | Foundational dataset unavailable, in development or overdue — Hydrography / water bodies | reported absence | self declared | low | No | Selected | 
+G2.5/elevation_and_terrain | 2.5 | Foundational dataset unavailable, in development or overdue — Elevation and terrain | data required |  | — | No | Data required | 
+G2.6 | 2.6 | Authoritative sources not formally designated | reported absence | self declared | low | No | Selected | 
+G3.6/local_authorities | 3.6 | Geospatial services unavailable to a user group — Local authorities | reported absence | self declared | medium | No | Selected | 
+G3.6/citizens | 3.6 | Geospatial services unavailable to a user group — Citizens | reported absence | self declared | low | No | Selected | 
+G3.6/researchers | 3.6 | Geospatial services unavailable to a user group — Researchers | data required |  | — | No | Data required | 
+G3.7 | 3.7 | No precision positioning or surveying technology in use | reported absence | self declared | low | No | Selected | 
+G4.5 | 4.5 | Training outcomes not evaluated | reported absence | self declared | low | No | Selected | 
+G5.2 | 5.2 | Access and classification arrangements not prescribed | reported absence | self declared | high | Yes | Selected | 
+G5.3 | 5.3 | Sharing framework documented but not implemented | reported absence | self declared | medium | No | Selected | 
+G5.4 | 5.4 | No safeguards for geospatial data relating to identifiable individuals | reported absence | self declared | high | Yes | Not selected | Not in this policy cycle (fictional note)
+G5.6 | 5.6 | No licensing and reuse conditions for geospatial datasets | data required |  | — | No | Data required | 
+G5.7 | 5.7 | No data quality and assurance requirements | reported absence | self declared | low | No | Selected | 
+G5.8 | 5.8 | No accountability and liability arrangements for geospatial data and services | reported absence | self declared | high | Yes | Selected | 
+G6.2/urban_and_rural_development | 6.2 | No geospatial application in a priority sector — Urban and rural development | reported absence | self declared | low | No | Selected | 
+G6.2/health_and_public_facilities | 6.2 | No geospatial application in a priority sector — Health and public facilities | reported absence | self declared | medium | No | Selected | 
+G6.7 | 6.7 | Outcomes of geospatial applications not measured | reported absence | self declared | medium | No | Not selected | Not in this policy cycle (fictional note)
+===== TL_1_State_Geospatial_Assessment_Report.pdf
+(pdf, 4 pages)
+===== TL_2_Draft_State_Geospatial_Policy.docx
+DRAFT FOR REVIEW  ·  DRAFT – contains unverified items
+Draft Testland (fictional) Geospatial Policy
+DRAFT FOR REVIEW
+1. Title, preamble and legal basis
+1.1  This document is a draft geospatial policy for Testland (fictional). It sets out how the State will govern, produce, share and use geospatial information.
+1.2  This policy is framed within the national policy and regulatory context for geospatial information, including National Geospatial Policy, 2022, Guidelines for acquiring and producing Geospatial Data and Geospatial Data Services including Maps and National Data Sharing and Accessibility Policy. Other instruments that apply to particular provisions are cited where they arise and listed in the Legal and Regulatory Alignment Register.
+1.3  This policy is a statement of intent. It does not itself designate any body, constitute any committee or create legal obligations; where an order or notification may be required, the Implementation Roadmap identifies that requirement and the relevant authority for further consideration.
+2. Definitions
+2.1  In this policy, unless the context requires otherwise, the following terms have the meanings given below.
+2.2  “BIS (Bureau of Indian Standards)”: India's national standards body responsible for developing and promoting standards.
+2.3  “CORS (Continuously Operating Reference Stations)”: Permanently installed satellite-navigation reference stations that provide data supporting high-accuracy positioning and surveying.
+2.4  “Data governance”: The institutional arrangements, responsibilities and rules governing the management, access, use and protection of data.
+2.5  “Foundational datasets”: Essential geospatial datasets that provide a common geographical reference for other datasets and applications.
+2.6  “Geospatial data”: Information associated with a geographical location on or near the Earth's surface.
+2.7  “Hydrography”: Geographical information concerning water features, including rivers, lakes and other water bodies.
+2.8  “Location identifiers”: Codes or references used to uniquely identify geographical locations.
+2.9  “Metadata catalogue”: A structured inventory containing descriptive information about datasets, including their source, coverage, accuracy, currency and access conditions.
+2.10  “Remote sensing”: Acquisition of information about geographical features without direct physical contact, typically through satellite or airborne sensors.
+3. Vision and objectives
+3.1  The vision of this policy is that geospatial information in Testland (fictional) is managed as shared public infrastructure: authoritative, current, interoperable and available to those who need it, with appropriate safeguards.
+3.2  The main barriers to a State geospatial policy or institutional arrangement, in the order given by the State, are: (1) Lack of technical expertise; (2) Financial constraints; (3) Absence of a designated authority (as reported by Testland Department of Science and Technology (fictional) on 15 December 2026; not yet documented). This policy is designed with these barriers in view.
+3.3  The objectives of this policy are to:
+3.4  (a) formally designate a State geospatial nodal agency or cell;
+3.5  (b) assign core coordination, data-management and standards functions to the nodal body;
+3.6  (c) establish a formal interdepartmental coordination mechanism for geospatial information;
+3.7  (d) assign responsibility for each unassigned data governance function;
+3.8  (e) designate authoritative sources for key datasets;
+3.9  (f) set data quality and assurance requirements;
+3.10  (g) maintain a metadata catalogue of State geospatial datasets;
+3.11  (h) make foundational datasets available and current;
+3.12  (i) extend geospatial services to user groups without access;
+3.13  (j) adopt precision positioning and surveying technology;
+3.14  (k) prescribe access classes, classification criteria and request procedures;
+3.15  (l) define accountability and remedies for geospatial data and services;
+3.16  (m) provide geospatial training and evaluate its outcomes;
+3.17  (n) develop geospatial applications in sectors that have none;
+3.18  (o) secure approved funding for implementing the policy;
+3.19  (p) provide a dedicated budget for the nodal body;
+3.20  (q) implement the documented data-sharing framework.
+4. Guiding principles
+4.1  Public good: geospatial data produced with public funds will be treated as a common good and made available as widely as law and safeguards allow, consistent with National Geospatial Policy, 2022.
+4.2  Open standards: State systems and datasets will follow open, published standards so that data can be combined and reused.
+4.3  Authoritative sources: each key dataset will have one designated authoritative source and custodian.
+4.4  Safeguards by design: personal data and sensitive attributes in geospatial data will be protected in line with applicable law, including Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025 (phased).
+4.5  Evidence and review: this policy and its implementation will be reviewed against published indicators.
+5. Institutional framework
+5.1  Finding (question 1.1): according to Testland RSAC about page (fictional), dated 2 April 2026, the State's answer is “An existing department informally performs nodal functions”.
+5.2  The State Government will formalise the nodal functions currently performed informally by Testland Remote Sensing Application Centre (fictional) (according to Testland RSAC about page (fictional), dated 2 April 2026), by designating a State geospatial nodal agency or cell.
+5.3  The designating instrument would need to set out the agency's functions, reporting line, staffing and budget arrangements. Whether an order or notification is required, and which authority would issue it, is identified in the Implementation Roadmap.
+5.4  Finding (question 1.2): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the State's answer is “Policy formulation”; “Interdepartmental coordination” (not in place: Data management and sharing; Technical standards).
+5.5  The functions of the State geospatial nodal agency will include the following, which the assessment records as not yet assigned: Data management and sharing; Technical standards.
+5.6  Finding (question 1.6): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the State's answer is “Informal or ad hoc”.
+5.7  The State Government will formalise the existing informal or ad hoc coordination between departments into a standing interdepartmental mechanism, consistent with the data-governance arrangements in National Framework for Data Sharing within and outside Government.
+5.8  The instrument constituting the mechanism would need to set out its chair, membership, functions, quorum and meeting frequency.
+6. Data governance
+6.1  Finding (question 1.8): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the assessment records the arrangement as absent for: Quality assurance.
+6.2  Responsibility will be assigned for the following data governance functions, which the assessment records as unassigned: Quality assurance.
+6.3  Finding (question 2.6): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the State's answer is “Informal sources are used”.
+6.4  Each key dataset will have a designated authoritative source and custodian, recorded in the Geospatial Data and Institutional Register.
+6.5  Finding (question 5.7): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the State's answer is “Informal practices”.
+6.6  Data quality requirements covering accuracy, completeness, currency and lineage will be set for State geospatial datasets, with assurance by the custodian before publication.
+7. Spatial data infrastructure, standards and metadata
+7.1  The standards already adopted (Metadata standard for land records (fictional record)) will continue to apply and will be extended to all State geospatial datasets.
+7.2  Finding (question 2.4): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the State's answer is “No”.
+7.3  Every State geospatial dataset will be described in a metadata catalogue, documented to the Indian metadata standard (BIS LITD 22 geospatial standards (IS 16439, IS 16554, IS 13393)).
+7.4  Finding (question 2.5): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the assessment records the arrangement as absent for: Administrative boundaries; Addresses and location identifiers; Hydrography / water bodies.
+7.5  The State will make the following foundational datasets available and keep them current against a published update schedule: Administrative boundaries; Addresses and location identifiers; Hydrography / water bodies.
+8. Technology, platforms, positioning and hosting
+8.1  [RESOLUTION REQUIRED: question 3.5 – respondents gave conflicting answers; a reviewer must resolve the dispute]
+8.2  Finding (question 3.6): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the assessment records the arrangement as absent for: Local authorities; Citizens.
+8.3  Geospatial services will be extended to the following user groups, which the assessment records as without services: Local authorities; Citizens.
+8.4  Finding (question 3.7): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the State's answer is “Planned adoption”.
+8.5  The State will adopt precision positioning for survey and asset-mapping work, using national positioning infrastructure such as Survey of India CORS network where available.
+9. Data sharing, classification, licensing, privacy and security
+9.1  Geospatial data sharing will continue to be governed by [DATA REQUIRED: 5.1 framework – Nodal geospatial agency or IT department – Title, year and legal basis of the framework], which will be reviewed against this policy.
+9.2  Finding (question 5.2): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the State's answer is “Open access”; “Restricted access” (not in place: Registered access; Confidential or classified data; Classification criteria; Approval authority; Published request procedure; Grounds for refusal; Review or appeal).
+9.3  The sharing framework will prescribe the following elements, which the assessment records as not yet in place: Registered access; Confidential or classified data; Classification criteria; Approval authority; Published request procedure; Grounds for refusal; Review or appeal.
+9.4  Sensitive attributes will be handled according to Guidelines for acquiring and producing Geospatial Data and Geospatial Data Services including Maps; data outside that scope will not be made subject to prior approval.
+9.5  [DATA REQUIRED: 5.6 – Nodal geospatial agency or IT department – Licence text and its administrator] This section will be completed once question 5.6 is answered.
+9.6  Finding (question 5.8): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the State's answer is “Under development”.
+9.7  Accountability for errors, breaches and service failures in State geospatial data and services will be defined, with the remedies available to affected users.
+10. Capacity building
+10.1  Finding (question 4.4): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the State's answer is “Occasional programmes”.
+10.2  The State will provide geospatial training for officials who produce or use geospatial information, and will evaluate whether training improves work practice.
+11. Applications, citizen services, inclusion and disaster risk
+11.1  Finding (question 6.2): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the assessment records the arrangement as absent for: Urban and rural development; Health and public facilities.
+11.2  Geospatial applications will be developed for the following sectors, which the assessment records as having none: Urban and rural development; Health and public facilities.
+12. Enterprise and partnerships
+12.1  The State will work with academic institutions, industry and start-ups to build geospatial skills and services, consistent with the liberalised regime for Indian entities under Guidelines for acquiring and producing Geospatial Data and Geospatial Data Services including Maps.
+13. Financing
+13.1  This policy does not state amounts. Any amount must be taken from sanctioned budget documents.
+13.2  Finding (question 1.5): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the State's answer is “Proposed but not approved”.
+13.3  The State will identify a budget head and seek approved funding for implementing this policy and the Implementation Roadmap.
+13.4  Finding (question 1.3): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the State's answer is “Dedicated personnel” (not in place: Dedicated budget).
+13.5  The State geospatial nodal agency or cell will have a dedicated budget for its functions.
+14. Implementation, monitoring, review and sunset
+14.1  The actions that give effect to this policy, their owners, dependencies, indicative timelines and indicators are set out in the Implementation Roadmap. Targets for each indicator are for the State to set.
+14.2  This policy will be reviewed periodically by the body responsible for its implementation. The review interval, and whether the policy lapses or is renewed at review, are for the State to decide.
+14.3  Finding (question 5.3): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the State's answer is “Documented only”.
+14.4  The documented data-sharing framework will be put into practice, and its implementation reviewed and reported.
+15. Annexures
+15.1  Annex A, Data Request list: every item of information still required to complete this policy, with the department and official source to consult.
+15.2  Annex B, Legal and Regulatory Alignment Register: issued as a separate deliverable.
+15.3  Annex C, Evidence ledger: issued with the Evidence and Consultation Annex.
+Annex A. Data Request list
+
+Question | Reason | Department | Official source to consult
+1.8 Security | Answered 'Do not know' | Nodal geospatial agency or cell | Instrument assigning the function
+2.5 Elevation and terrain | Answered 'Do not know' | Custodian department of the dataset (for example Revenue for cadastral data) | Dataset register or custodian's records
+3.6 Researchers | Answered 'Do not know' | Nodal geospatial agency or IT department | Service URL for each user group
+4.2 Revenue and land administration | Headcount not recorded (never estimated) | Each listed department | Sanctioned-post statement
+5.6 | Answered 'Do not know' | Nodal geospatial agency or IT department | Licence text and its administrator
+5.1 | Detail required for the policy: framework | Nodal geospatial agency or IT department | Title, year and legal basis of the framework
+ National Geospatial Policy, 2022, DST, S.O. 6095(E), 28 Dec 2022. https://surveyofindia.gov.in/UserFiles/files/National%20Geospatial%20Policy.pdf (checked 8 December 2026).
+ Guidelines for acquiring and producing Geospatial Data and Geospatial Data Services including Maps, DST, 15 Feb 2021. https://onlinemaps.surveyofindia.gov.in/GeospatialGuidelines.aspx (checked 8 December 2026).
+ National Data Sharing and Accessibility Policy, DST, Gazette, 17 Mar 2012. https://dst.gov.in/national-data-sharing-and-accessibility-policy-0 (checked 8 December 2026).
+ National Geospatial Policy, 2022, DST, S.O. 6095(E), 28 Dec 2022. https://surveyofindia.gov.in/UserFiles/files/National%20Geospatial%20Policy.pdf (checked 8 December 2026).
+ Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025 (phased), MeitY, Rules notified Nov 2025. https://pib.gov.in/PressReleasePage.aspx?PRID=2190655 (checked 8 December 2026).
+ National Framework for Data Sharing within and outside Government, Committee of Secretaries, 15 May 2026. https://negd.gov.in/ndg/ (checked 8 December 2026).
+ Testland Standards Circular (fictional), Testland IT Department (fictional), 1 March 2026, para 2. File SHA-256 194a2a7fb16c40a39cd2ebea628ba85b0c707faa16a93c3ae16ef9ea7e787e3e.
+ BIS LITD 22 geospatial standards (IS 16439, IS 16554, IS 13393), BIS. https://services.bis.gov.in/php/BIS_2.0/bisconnect/pow_new/Pow/download_pow_pdf_dept_commtt/66/330 (checked 8 December 2026).
+ Survey of India CORS network, SoI / DST. https://dst.gov.in/node/7365 (checked 8 December 2026).
+ Guidelines for acquiring and producing Geospatial Data and Geospatial Data Services including Maps, DST, 15 Feb 2021. https://onlinemaps.surveyofindia.gov.in/GeospatialGuidelines.aspx (checked 8 December 2026).
+ Guidelines for acquiring and producing Geospatial Data and Geospatial Data Services including Maps, DST, 15 Feb 2021. https://onlinemaps.surveyofindia.gov.in/GeospatialGuidelines.aspx (checked 8 December 2026).
+===== TL_2_Draft_State_Geospatial_Policy.md
+# Draft Testland (fictional) Geospatial Policy
+
+**DRAFT FOR REVIEW**
+
+*DRAFT – contains unverified items*
+
+## 1. Title, preamble and legal basis
+
+**1.1** This document is a draft geospatial policy for Testland (fictional). It sets out how the State will govern, produce, share and use geospatial information.
+
+**1.2** This policy is framed within the national policy and regulatory context for geospatial information, including National Geospatial Policy, 2022, Guidelines for acquiring and producing Geospatial Data and Geospatial Data Services including Maps and National Data Sharing and Accessibility Policy. Other instruments that apply to particular provisions are cited where they arise and listed in the Legal and Regulatory Alignment Register.[^1][^2][^3]
+
+**1.3** This policy is a statement of intent. It does not itself designate any body, constitute any committee or create legal obligations; where an order or notification may be required, the Implementation Roadmap identifies that requirement and the relevant authority for further consideration.
+
+## 2. Definitions
+
+**2.1** In this policy, unless the context requires otherwise, the following terms have the meanings given below.
+
+**2.2** “BIS (Bureau of Indian Standards)”: India's national standards body responsible for developing and promoting standards.
+
+**2.3** “CORS (Continuously Operating Reference Stations)”: Permanently installed satellite-navigation reference stations that provide data supporting high-accuracy positioning and surveying.
+
+**2.4** “Data governance”: The institutional arrangements, responsibilities and rules governing the management, access, use and protection of data.
+
+**2.5** “Foundational datasets”: Essential geospatial datasets that provide a common geographical reference for other datasets and applications.
+
+**2.6** “Geospatial data”: Information associated with a geographical location on or near the Earth's surface.
+
+**2.7** “Hydrography”: Geographical information concerning water features, including rivers, lakes and other water bodies.
+
+**2.8** “Location identifiers”: Codes or references used to uniquely identify geographical locations.
+
+**2.9** “Metadata catalogue”: A structured inventory containing descriptive information about datasets, including their source, coverage, accuracy, currency and access conditions.
+
+**2.10** “Remote sensing”: Acquisition of information about geographical features without direct physical contact, typically through satellite or airborne sensors.
+
+## 3. Vision and objectives
+
+**3.1** The vision of this policy is that geospatial information in Testland (fictional) is managed as shared public infrastructure: authoritative, current, interoperable and available to those who need it, with appropriate safeguards.
+
+**3.2** The main barriers to a State geospatial policy or institutional arrangement, in the order given by the State, are: (1) Lack of technical expertise; (2) Financial constraints; (3) Absence of a designated authority (as reported by Testland Department of Science and Technology (fictional) on 15 December 2026; not yet documented). This policy is designed with these barriers in view.
+
+**3.3** The objectives of this policy are to:
+
+**3.4** (a) formally designate a State geospatial nodal agency or cell;
+
+**3.5** (b) assign core coordination, data-management and standards functions to the nodal body;
+
+**3.6** (c) establish a formal interdepartmental coordination mechanism for geospatial information;
+
+**3.7** (d) assign responsibility for each unassigned data governance function;
+
+**3.8** (e) designate authoritative sources for key datasets;
+
+**3.9** (f) set data quality and assurance requirements;
+
+**3.10** (g) maintain a metadata catalogue of State geospatial datasets;
+
+**3.11** (h) make foundational datasets available and current;
+
+**3.12** (i) extend geospatial services to user groups without access;
+
+**3.13** (j) adopt precision positioning and surveying technology;
+
+**3.14** (k) prescribe access classes, classification criteria and request procedures;
+
+**3.15** (l) define accountability and remedies for geospatial data and services;
+
+**3.16** (m) provide geospatial training and evaluate its outcomes;
+
+**3.17** (n) develop geospatial applications in sectors that have none;
+
+**3.18** (o) secure approved funding for implementing the policy;
+
+**3.19** (p) provide a dedicated budget for the nodal body;
+
+**3.20** (q) implement the documented data-sharing framework.
+
+## 4. Guiding principles
+
+**4.1** Public good: geospatial data produced with public funds will be treated as a common good and made available as widely as law and safeguards allow, consistent with National Geospatial Policy, 2022.[^4]
+
+**4.2** Open standards: State systems and datasets will follow open, published standards so that data can be combined and reused.
+
+**4.3** Authoritative sources: each key dataset will have one designated authoritative source and custodian.
+
+**4.4** Safeguards by design: personal data and sensitive attributes in geospatial data will be protected in line with applicable law, including Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025 (phased).[^5]
+
+**4.5** Evidence and review: this policy and its implementation will be reviewed against published indicators.
+
+## 5. Institutional framework
+
+**5.1** Finding (question 1.1): according to Testland RSAC about page (fictional), dated 2 April 2026, the State's answer is “An existing department informally performs nodal functions”.
+
+**5.2** The State Government will formalise the nodal functions currently performed informally by Testland Remote Sensing Application Centre (fictional) (according to Testland RSAC about page (fictional), dated 2 April 2026), by designating a State geospatial nodal agency or cell.
+
+**5.3** The designating instrument would need to set out the agency's functions, reporting line, staffing and budget arrangements. Whether an order or notification is required, and which authority would issue it, is identified in the Implementation Roadmap.
+
+**5.4** Finding (question 1.2): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the State's answer is “Policy formulation”; “Interdepartmental coordination” (not in place: Data management and sharing; Technical standards).
+
+**5.5** The functions of the State geospatial nodal agency will include the following, which the assessment records as not yet assigned: Data management and sharing; Technical standards.
+
+**5.6** Finding (question 1.6): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the State's answer is “Informal or ad hoc”.
+
+**5.7** The State Government will formalise the existing informal or ad hoc coordination between departments into a standing interdepartmental mechanism, consistent with the data-governance arrangements in National Framework for Data Sharing within and outside Government.[^6]
+
+**5.8** The instrument constituting the mechanism would need to set out its chair, membership, functions, quorum and meeting frequency.
+
+## 6. Data governance
+
+**6.1** Finding (question 1.8): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the assessment records the arrangement as absent for: Quality assurance.
+
+**6.2** Responsibility will be assigned for the following data governance functions, which the assessment records as unassigned: Quality assurance.
+
+**6.3** Finding (question 2.6): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the State's answer is “Informal sources are used”.
+
+**6.4** Each key dataset will have a designated authoritative source and custodian, recorded in the Geospatial Data and Institutional Register.
+
+**6.5** Finding (question 5.7): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the State's answer is “Informal practices”.
+
+**6.6** Data quality requirements covering accuracy, completeness, currency and lineage will be set for State geospatial datasets, with assurance by the custodian before publication.
+
+## 7. Spatial data infrastructure, standards and metadata
+
+**7.1** The standards already adopted (Metadata standard for land records (fictional record)) will continue to apply and will be extended to all State geospatial datasets.[^7]
+
+**7.2** Finding (question 2.4): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the State's answer is “No”.
+
+**7.3** Every State geospatial dataset will be described in a metadata catalogue, documented to the Indian metadata standard (BIS LITD 22 geospatial standards (IS 16439, IS 16554, IS 13393)).[^8]
+
+**7.4** Finding (question 2.5): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the assessment records the arrangement as absent for: Administrative boundaries; Addresses and location identifiers; Hydrography / water bodies.
+
+**7.5** The State will make the following foundational datasets available and keep them current against a published update schedule: Administrative boundaries; Addresses and location identifiers; Hydrography / water bodies.
+
+## 8. Technology, platforms, positioning and hosting
+
+**8.1** [RESOLUTION REQUIRED: question 3.5 – respondents gave conflicting answers; a reviewer must resolve the dispute]
+
+**8.2** Finding (question 3.6): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the assessment records the arrangement as absent for: Local authorities; Citizens.
+
+**8.3** Geospatial services will be extended to the following user groups, which the assessment records as without services: Local authorities; Citizens.
+
+**8.4** Finding (question 3.7): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the State's answer is “Planned adoption”.
+
+**8.5** The State will adopt precision positioning for survey and asset-mapping work, using national positioning infrastructure such as Survey of India CORS network where available.[^9]
+
+## 9. Data sharing, classification, licensing, privacy and security
+
+**9.1** Geospatial data sharing will continue to be governed by [DATA REQUIRED: 5.1 framework – Nodal geospatial agency or IT department – Title, year and legal basis of the framework], which will be reviewed against this policy.
+
+**9.2** Finding (question 5.2): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the State's answer is “Open access”; “Restricted access” (not in place: Registered access; Confidential or classified data; Classification criteria; Approval authority; Published request procedure; Grounds for refusal; Review or appeal).
+
+**9.3** The sharing framework will prescribe the following elements, which the assessment records as not yet in place: Registered access; Confidential or classified data; Classification criteria; Approval authority; Published request procedure; Grounds for refusal; Review or appeal.
+
+**9.4** Sensitive attributes will be handled according to Guidelines for acquiring and producing Geospatial Data and Geospatial Data Services including Maps; data outside that scope will not be made subject to prior approval.[^10]
+
+**9.5** [DATA REQUIRED: 5.6 – Nodal geospatial agency or IT department – Licence text and its administrator] This section will be completed once question 5.6 is answered.
+
+**9.6** Finding (question 5.8): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the State's answer is “Under development”.
+
+**9.7** Accountability for errors, breaches and service failures in State geospatial data and services will be defined, with the remedies available to affected users.
+
+## 10. Capacity building
+
+**10.1** Finding (question 4.4): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the State's answer is “Occasional programmes”.
+
+**10.2** The State will provide geospatial training for officials who produce or use geospatial information, and will evaluate whether training improves work practice.
+
+## 11. Applications, citizen services, inclusion and disaster risk
+
+**11.1** Finding (question 6.2): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the assessment records the arrangement as absent for: Urban and rural development; Health and public facilities.
+
+**11.2** Geospatial applications will be developed for the following sectors, which the assessment records as having none: Urban and rural development; Health and public facilities.
+
+## 12. Enterprise and partnerships
+
+**12.1** The State will work with academic institutions, industry and start-ups to build geospatial skills and services, consistent with the liberalised regime for Indian entities under Guidelines for acquiring and producing Geospatial Data and Geospatial Data Services including Maps.[^11]
+
+## 13. Financing
+
+**13.1** This policy does not state amounts. Any amount must be taken from sanctioned budget documents.
+
+**13.2** Finding (question 1.5): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the State's answer is “Proposed but not approved”.
+
+**13.3** The State will identify a budget head and seek approved funding for implementing this policy and the Implementation Roadmap.
+
+**13.4** Finding (question 1.3): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the State's answer is “Dedicated personnel” (not in place: Dedicated budget).
+
+**13.5** The State geospatial nodal agency or cell will have a dedicated budget for its functions.
+
+## 14. Implementation, monitoring, review and sunset
+
+**14.1** The actions that give effect to this policy, their owners, dependencies, indicative timelines and indicators are set out in the Implementation Roadmap. Targets for each indicator are for the State to set.
+
+**14.2** This policy will be reviewed periodically by the body responsible for its implementation. The review interval, and whether the policy lapses or is renewed at review, are for the State to decide.
+
+**14.3** Finding (question 5.3): as reported by Testland Department of Science and Technology (fictional) on 15 December 2026 (not yet documented), the State's answer is “Documented only”.
+
+**14.4** The documented data-sharing framework will be put into practice, and its implementation reviewed and reported.
+
+## 15. Annexures
+
+**15.1** Annex A, Data Request list: every item of information still required to complete this policy, with the department and official source to consult.
+
+**15.2** Annex B, Legal and Regulatory Alignment Register: issued as a separate deliverable.
+
+**15.3** Annex C, Evidence ledger: issued with the Evidence and Consultation Annex.
+
+## Annex A. Data Request list
+
+| Question | Reason | Department | Official source to consult |
+|---|---|---|---|
+| 1.8 Security | Answered 'Do not know' | Nodal geospatial agency or cell | Instrument assigning the function |
+| 2.5 Elevation and terrain | Answered 'Do not know' | Custodian department of the dataset (for example Revenue for cadastral data) | Dataset register or custodian's records |
+| 3.6 Researchers | Answered 'Do not know' | Nodal geospatial agency or IT department | Service URL for each user group |
+| 4.2 Revenue and land administration | Headcount not recorded (never estimated) | Each listed department | Sanctioned-post statement |
+| 5.6 | Answered 'Do not know' | Nodal geospatial agency or IT department | Licence text and its administrator |
+| 5.1 | Detail required for the policy: framework | Nodal geospatial agency or IT department | Title, year and legal basis of the framework |
+
+[^1]: National Geospatial Policy, 2022, DST, S.O. 6095(E), 28 Dec 2022. https://surveyofindia.gov.in/UserFiles/files/National%20Geospatial%20Policy.pdf (checked 8 December 2026).
+[^2]: Guidelines for acquiring and producing Geospatial Data and Geospatial Data Services including Maps, DST, 15 Feb 2021. https://onlinemaps.surveyofindia.gov.in/GeospatialGuidelines.aspx (checked 8 December 2026).
+[^3]: National Data Sharing and Accessibility Policy, DST, Gazette, 17 Mar 2012. https://dst.gov.in/national-data-sharing-and-accessibility-policy-0 (checked 8 December 2026).
+[^4]: National Geospatial Policy, 2022, DST, S.O. 6095(E), 28 Dec 2022. https://surveyofindia.gov.in/UserFiles/files/National%20Geospatial%20Policy.pdf (checked 8 December 2026).
+[^5]: Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025 (phased), MeitY, Rules notified Nov 2025. https://pib.gov.in/PressReleasePage.aspx?PRID=2190655 (checked 8 December 2026).
+[^6]: National Framework for Data Sharing within and outside Government, Committee of Secretaries, 15 May 2026. https://negd.gov.in/ndg/ (checked 8 December 2026).
+[^7]: Testland Standards Circular (fictional), Testland IT Department (fictional), 1 March 2026, para 2. File SHA-256 194a2a7fb16c40a39cd2ebea628ba85b0c707faa16a93c3ae16ef9ea7e787e3e.
+[^8]: BIS LITD 22 geospatial standards (IS 16439, IS 16554, IS 13393), BIS. https://services.bis.gov.in/php/BIS_2.0/bisconnect/pow_new/Pow/download_pow_pdf_dept_commtt/66/330 (checked 8 December 2026).
+[^9]: Survey of India CORS network, SoI / DST. https://dst.gov.in/node/7365 (checked 8 December 2026).
+[^10]: Guidelines for acquiring and producing Geospatial Data and Geospatial Data Services including Maps, DST, 15 Feb 2021. https://onlinemaps.surveyofindia.gov.in/GeospatialGuidelines.aspx (checked 8 December 2026).
+[^11]: Guidelines for acquiring and producing Geospatial Data and Geospatial Data Services including Maps, DST, 15 Feb 2021. https://onlinemaps.surveyofindia.gov.in/GeospatialGuidelines.aspx (checked 8 December 2026).
+
+===== TL_2_Draft_State_Geospatial_Policy.pdf
+(pdf, 5 pages)
+===== TL_3_Legal_and_Regulatory_Alignment_Register.pdf
+(pdf, 5 pages)
+===== TL_3_Legal_and_Regulatory_Alignment_Register.xlsx
+## sheet Requirements
+Legal and Regulatory Alignment Register — Testland (fictional) — DRAFT FOR REVIEW |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+This matrix is an analytical aid, not a legal opinion; confirm with the State Law Department. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+requirement_id | requirement | instrument | issuer | date | url | checked_on | clause_ref | binding | tested_by | engine_proposal | proposal_reason | status | confirmed_by_reviewer | reviewer_reason | quoted_state_text | quoted_national_text | confidence | source_id
+R01 | State arrangements for geospatial information management exist at sub-national level | National Geospatial Policy, 2022 | DST, S.O. 6095(E) | 28 Dec 2022 | https://surveyofindia.gov.in/UserFiles/files/National%20Geospatial%20Policy.pdf | 2026-12-08 | Not yet read from the primary text | No | 1.1, 1.2, 1.6 | Not addressed | No State instrument reported for 1.1, 1.2, 1.6 | Not addressed | No |  | 1.1: “The Centre supports departments with mapping services.” |  | M | NGP2022
+R02 | State data can be offered as a partnering data node to the NGDR / Unified Geospatial Interface | National Geospatial Policy, 2022 | DST, S.O. 6095(E) | 28 Dec 2022 | https://surveyofindia.gov.in/UserFiles/files/National%20Geospatial%20Policy.pdf | 2026-12-08 | Not yet read from the primary text | No | 2.1, 2.2, 3.6 | Insufficient evidence | Unknown or undocumented: 2.1, 2.2, 3.6 | Insufficient evidence | No |  |  |  |  | NGP2022
+R03 | Public-funded geospatial data treated as a common good and made easily available | National Geospatial Policy, 2022 | DST, S.O. 6095(E) | 28 Dec 2022 | https://surveyofindia.gov.in/UserFiles/files/National%20Geospatial%20Policy.pdf | 2026-12-08 | Not yet read from the primary text | No | 5.1, 5.6, 3.6 | Insufficient evidence | Unknown or undocumented: 5.1, 5.6, 3.6 | Insufficient evidence | No |  |  |  |  | NGP2022
+R04 | Open standards, open data and open platforms encouraged | National Geospatial Policy, 2022 | DST, S.O. 6095(E) | 28 Dec 2022 | https://surveyofindia.gov.in/UserFiles/files/National%20Geospatial%20Policy.pdf | 2026-12-08 | Not yet read from the primary text | No | 2.3, 2.4, 3.4 | Insufficient evidence | Unknown or undocumented: 3.4 | Insufficient evidence | Yes |  | 2.3: “Land records metadata shall follow the stated standard.” |  | M | NGP2022
+R05 | No prior approval demanded of Indian entities for acquiring or publishing non-negative-list data | Guidelines for acquiring and producing Geospatial Data and Geospatial Data Services including Maps | DST | 15 Feb 2021 | https://onlinemaps.surveyofindia.gov.in/GeospatialGuidelines.aspx | 2026-12-08 | Not yet read from the primary text | Yes | 5.1, 5.2 | Insufficient evidence | Unknown or undocumented: 5.1 | Insufficient evidence | No |  |  |  |  | GUIDE2021
+R06 | Sensitive attributes handled per DST's negative list | Guidelines for acquiring and producing Geospatial Data and Geospatial Data Services including Maps | DST | 15 Feb 2021 | https://onlinemaps.surveyofindia.gov.in/GeospatialGuidelines.aspx | 2026-12-08 | Not yet read from the primary text | Yes | 5.2, 5.5 | Insufficient evidence | Unknown or undocumented: 5.5 | Insufficient evidence | No |  |  |  |  | GUIDE2021
+R07 | Access classes (open, registered, restricted) and a negative list defined | National Data Sharing and Accessibility Policy | DST, Gazette | 17 Mar 2012 | https://dst.gov.in/national-data-sharing-and-accessibility-policy-0 | 2026-12-08 | Not yet read from the primary text | No | 5.2 | Not addressed | No State instrument reported for 5.2 | Not addressed | Yes |  |  |  |  | NDSAP2012
+R08 | A reuse licence stated for published datasets (GODL-India 2017 or a State licence) | Government Open Data License – India | MeitY | 10 Feb 2017 | https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf | 2026-12-08 | Not yet read from the primary text | No | 5.6 | Insufficient evidence | Unknown or undocumented: 5.6 | Insufficient evidence | No |  |  |  |  | GODL2017
+R09 | Lawful basis, notice, rights handling and breach response for personal data in geodata | Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025 (phased) | MeitY | Rules notified Nov 2025 | https://pib.gov.in/PressReleasePage.aspx?PRID=2190655 | 2026-12-08 | Not yet read from the primary text | Yes | 5.4, 5.8 | Not addressed | No State instrument reported for 5.4, 5.8 | Not addressed | No |  |  |  |  | DPDP2023
+R10 | Cyber incidents reported to CERT-In within 6 hours | CERT-In Directions under s.70B(6) IT Act | CERT-In | 28 Apr 2022 | https://pib.gov.in/PressReleasePage.aspx?PRID=1820904 | 2026-12-08 | Not yet read from the primary text | Yes | 5.5, 3.3 | Insufficient evidence | Unknown or undocumented: 5.5, 3.3 | Insufficient evidence | No |  |  |  |  | CERTIN2022
+R11 | A State Data Governance Committee chaired by the Chief Secretary | National Framework for Data Sharing within and outside Government | Committee of Secretaries | 15 May 2026 | https://negd.gov.in/ndg/ | 2026-12-08 | Not yet read from the primary text | No | 1.6, 5.1 | Insufficient evidence | Unknown or undocumented: 5.1 | Insufficient evidence | No |  |  |  |  | NFDS2026
+R12 | Metadata documented to the Indian standard | BIS LITD 22 geospatial standards (IS 16439, IS 16554, IS 13393) | BIS |  | https://services.bis.gov.in/php/BIS_2.0/bisconnect/pow_new/Pow/download_pow_pdf_dept_commtt/66/330 | 2026-12-08 | Not yet read from the primary text | No | 2.4 | Not addressed | No State instrument reported for 2.4 | Not addressed | Yes |  |  |  |  | BIS-LITD22
+## sheet Counts by status
+Legal and Regulatory Alignment Register — Testland (fictional) — DRAFT FOR REVIEW |  |  | 
+This matrix is an analytical aid, not a legal opinion; confirm with the State Law Department. Statuses are not added into a score. |  |  | 
+status | requirements | confidence | source_id
+Aligned | 0 |  | register
+Partially aligned | 0 |  | register
+Conflicting | 0 |  | register
+Not addressed | 4 |  | register
+Insufficient evidence | 8 |  | register
+Not applicable | 0 |  | register
+## sheet Unresolved
+Legal and Regulatory Alignment Register — Testland (fictional) — DRAFT FOR REVIEW |  |  |  |  | 
+This matrix is an analytical aid, not a legal opinion; confirm with the State Law Department. |  |  |  |  | 
+requirement_id | requirement | status | issue | confidence | source_id
+R01 | State arrangements for geospatial information management exist at sub-national level | Not addressed | Not yet confirmed by a reviewer | M | NGP2022
+R02 | State data can be offered as a partnering data node to the NGDR / Unified Geospatial Interface | Insufficient evidence | Not yet confirmed by a reviewer |  | NGP2022
+R03 | Public-funded geospatial data treated as a common good and made easily available | Insufficient evidence | Not yet confirmed by a reviewer |  | NGP2022
+R04 | Open standards, open data and open platforms encouraged | Insufficient evidence | Unknown or undocumented: 3.4 | M | NGP2022
+R05 | No prior approval demanded of Indian entities for acquiring or publishing non-negative-list data | Insufficient evidence | Not yet confirmed by a reviewer |  | GUIDE2021
+R06 | Sensitive attributes handled per DST's negative list | Insufficient evidence | Not yet confirmed by a reviewer |  | GUIDE2021
+R08 | A reuse licence stated for published datasets (GODL-India 2017 or a State licence) | Insufficient evidence | Not yet confirmed by a reviewer |  | GODL2017
+R09 | Lawful basis, notice, rights handling and breach response for personal data in geodata | Not addressed | Not yet confirmed by a reviewer |  | DPDP2023
+R10 | Cyber incidents reported to CERT-In within 6 hours | Insufficient evidence | Not yet confirmed by a reviewer |  | CERTIN2022
+R11 | A State Data Governance Committee chaired by the Chief Secretary | Insufficient evidence | Not yet confirmed by a reviewer |  | NFDS2026
+## sheet For legal review
+Legal and Regulatory Alignment Register — Testland (fictional) — DRAFT FOR REVIEW |  |  |  |  | 
+This matrix is an analytical aid, not a legal opinion; confirm with the State Law Department. Choosing not to address this gap does not remove the obligation or establish compliance. |  |  |  |  | 
+requirement_id | requirement | binding | status | confidence | source_id
+R05 | No prior approval demanded of Indian entities for acquiring or publishing non-negative-list data | Yes | Insufficient evidence |  | GUIDE2021
+R06 | Sensitive attributes handled per DST's negative list | Yes | Insufficient evidence |  | GUIDE2021
+R09 | Lawful basis, notice, rights handling and breach response for personal data in geodata | Yes | Not addressed |  | DPDP2023
+R10 | Cyber incidents reported to CERT-In within 6 hours | Yes | Insufficient evidence |  | CERTIN2022
+===== TL_4_Geospatial_Data_and_Institutional_Register.pdf
+(pdf, 3 pages)
+===== TL_4_Geospatial_Data_and_Institutional_Register.xlsx
+## sheet Custodianship (1.8)
+Geospatial Data and Institutional Register — Testland (fictional) — DRAFT FOR REVIEW |  |  |  |  | 
+Status shows the evidence behind each entry: verified, documented_unverified, self_declared, disputed, expired or null (not known). Blank values are unknown, not zero. Question 1.8: Who is responsible for each data governance function? |  |  |  |  | 
+entry | responsible_authority | basis | status | confidence | source_id
+Data ownership | Testland Revenue Department (fictional) | Informally assigned | self_declared | L | 
+Custodianship and maintenance |  |  | null |  | 
+Periodic updating |  |  | null |  | 
+Quality assurance |  | Unassigned | self_declared | L | 
+Access, sharing and licensing |  |  | null |  | 
+Security |  |  | null |  | 
+## sheet Foundational data (2.5)
+Geospatial Data and Institutional Register — Testland (fictional) — DRAFT FOR REVIEW |  |  |  |  |  |  | 
+Status shows the evidence behind each entry: verified, documented_unverified, self_declared, disputed, expired or null (not known). Blank values are unknown, not zero. Question 2.5: What is the position on each foundational dataset? |  |  |  |  |  |  | 
+entry | availability | coverage | digitisation | currency | status | confidence | source_id
+Base maps | Available | Statewide | Fully digital | Current against schedule | self_declared | L | 
+Administrative boundaries | Available | Statewide | Partly digital | Overdue | self_declared | L | 
+Land parcels / cadastral data | Available | Selected areas | Partly digital | No schedule | self_declared | L | 
+Addresses and location identifiers | Unavailable |  |  |  | self_declared | L | 
+Road and transport networks |  |  |  |  | null |  | 
+Elevation and terrain |  |  |  |  | null |  | 
+Hydrography / water bodies | In development |  |  |  | self_declared | L | 
+## sheet Authoritative sources (2.6)
+Geospatial Data and Institutional Register — Testland (fictional) — DRAFT FOR REVIEW |  |  |  |  |  | 
+Status shows the evidence behind each entry: verified, documented_unverified, self_declared, disputed, expired or null (not known). Blank values are unknown, not zero. |  |  |  |  |  | 
+question | text | answer | detail | status | confidence | source_id
+2.6 | Have authoritative sources been formally designated for key datasets? | Informal sources are used |  | self_declared | L | 
+2.7 | Is there a mechanism to resolve conflicts between datasets from different sources? | Partial or informal mechanism |  | self_declared | L | 
+## sheet Systems register (2.2)
+Geospatial Data and Institutional Register — Testland (fictional) — DRAFT FOR REVIEW |  |  |  |  |  |  | 
+Status shows the evidence behind each entry: verified, documented_unverified, self_declared, disputed, expired or null (not known). Blank values are unknown, not zero. Question 2.2: List each existing or planned system. |  |  |  |  |  |  | 
+row | system_name | responsible_authority | url_or_reference | answer_status | status | confidence | source_id
+r-00000001 | Testland Land Records GIS (fictional) | Testland Revenue Department (fictional) | https://example.org/tl/landgis | Operational for selected departments | self_declared | L | 
+r-00000002 | Testland Flood Atlas (fictional) | Testland Water Resources Department (fictional) | https://example.org/tl/flood | Pilot | self_declared | L | 
+## sheet Platforms (3.1-3.7)
+Geospatial Data and Institutional Register — Testland (fictional) — DRAFT FOR REVIEW |  |  |  |  |  | 
+Status shows the evidence behind each entry: verified, documented_unverified, self_declared, disputed, expired or null (not known). Blank values are unknown, not zero. |  |  |  |  |  | 
+question | text | answer | detail | status | confidence | source_id
+3.1 | What is the status of shared GIS platforms? | Department-specific platforms only |  | self_declared | L | 
+3.2 | How are the platforms hosted? | Government cloud |  | self_declared | L | 
+3.3 | Which operational support arrangements are in place? | Backup; Security updates |  | self_declared | L | 
+3.4 | How are departmental platforms integrated? | Manual exchange |  | self_declared | L | 
+3.5 | How extensively is remote sensing used? | disputed |  | disputed |  | 
+3.7 | Which positioning and precision surveying technologies are used? | Planned adoption |  | self_declared | L | 
+## sheet Services by user (3.6)
+Geospatial Data and Institutional Register — Testland (fictional) — DRAFT FOR REVIEW |  |  |  |  | 
+Status shows the evidence behind each entry: verified, documented_unverified, self_declared, disputed, expired or null (not known). Blank values are unknown, not zero. Question 3.6: Are geospatial APIs or digital services available to each user group? |  |  |  |  | 
+entry | answer_status | adequate_for_needs | status | confidence | source_id
+State departments | Operational | Mostly | self_declared | L | 
+Local authorities | Unavailable |  | self_declared | L | 
+Citizens | Planned |  | self_declared | L | 
+Researchers |  |  | null |  | 
+Private entities |  |  | null |  | 
+## sheet Standards (2.3, 2.4)
+Geospatial Data and Institutional Register — Testland (fictional) — DRAFT FOR REVIEW |  |  |  |  |  | 
+Status shows the evidence behind each entry: verified, documented_unverified, self_declared, disputed, expired or null (not known). Blank values are unknown, not zero. |  |  |  |  |  | 
+question | text | answer | detail | status | confidence | source_id
+2.3 | Have common geospatial data standards been adopted? | Yes, for selected departments or datasets | Metadata standard for land records (fictional record) | verified | M | EV-2
+2.4 | Is a metadata catalogue maintained? | No |  | self_declared | L | 
+===== TL_5_Implementation_Roadmap.pdf
+(pdf, 5 pages)
+===== TL_5_Implementation_Roadmap.xlsx
+## sheet Actions
+Implementation Roadmap — Testland (fictional) — DRAFT FOR REVIEW |  |  |  |  |  |  |  |  |  |  |  | 
+Phases are indicative and never precede a dependency. Where an order or notification may be required, only the relevant authority type is given; the toolkit does not draft order text. |  |  |  |  |  |  |  |  |  |  |  | 
+phase | action_id | action | addresses_gaps | owner | owner_basis | depends_on | depends_on_outside_roadmap | order_or_notification_may_be_required | relevant_authority_type | status | confidence | source_id
+Year 1 | A-FIN-01 | Identify a budget head and seek approved funding | G1.3, G1.5 | Finance Department, with the nodal agency | Institution type |  |  | Yes | Finance Department (budget sanction) | reported absence | L | G1.3, G1.5
+Year 1 | A-INST-01 | Designate a State geospatial nodal agency or cell | G1.1 | Department responsible for IT / e-governance or science and technology | Institution type |  |  | Yes | State Government (department administering the nodal function) | identified | M | G1.1
+Year 1 | A-INST-02 | Assign coordination, data-management and standards functions to the nodal body | G1.2 | Testland Remote Sensing Application Centre (fictional) | Named in evidence | A-INST-01 |  | No |  | reported absence | L | G1.2
+Year 1 | A-INST-03 | Constitute a formal interdepartmental coordination mechanism | G1.6 | General Administration Department or Chief Secretary's office | Institution type |  |  | Yes | State Government (General Administration Department or Chief Secretary's office) | reported absence | L | G1.6
+Year 2 | A-DGOV-01 | Assign responsibility for each unassigned data governance function | G1.8/quality_assurance | Testland Remote Sensing Application Centre (fictional) | Named in evidence | A-INST-01 |  | No |  | reported absence | L | G1.8/quality_assurance
+Year 2 | A-DGOV-02 | Designate authoritative sources and custodians for key datasets | G2.6 | Testland Remote Sensing Application Centre (fictional) | Named in evidence | A-INST-03 |  | Yes | State Government (department administering the nodal function) | reported absence | L | G2.6
+Year 2 | A-TECH-06 | Adopt precision positioning for survey and asset mapping | G3.7 | Revenue / survey department | Institution type |  |  | No |  | reported absence | L | G3.7
+Year 3 | A-APP-02 | Develop geospatial applications for sectors that have none | G6.2/urban_and_rural_development, G6.2/health_and_public_facilities | Sector departments, with the planning department | Institution type |  | A-TECH-01 | No |  | reported absence | L | G6.2/urban_and_rural_development, G6.2/health_and_public_facilities
+Year 3 | A-CAP-04 | Evaluate training outcomes | G4.5 | State administrative training institute | Institution type |  | A-CAP-03 | No |  | reported absence | L | G4.5
+Year 3 | A-SDI-03 | Build and maintain a metadata catalogue to the Indian metadata standard | G2.4 | Testland Remote Sensing Application Centre (fictional) | Named in evidence |  | A-SDI-02 | No |  | reported absence | L | G2.4
+Year 3 | A-SDI-04 | Make foundational datasets available and current | G2.5/administrative_boundaries, G2.5/addresses_and_location_identifiers, G2.5/hydrography_water_bodies | Custodian departments of the foundational datasets, with the nodal agency | Institution type | A-DGOV-02 |  | No |  | reported absence | L | G2.5/administrative_boundaries, G2.5/addresses_and_location_identifiers, G2.5/hydrography_water_bodies
+Year 3 | A-SDI-05 | Set data quality and assurance requirements | G5.7 | Testland Remote Sensing Application Centre (fictional) | Named in evidence |  | A-SDI-02 | No |  | reported absence | L | G5.7
+Year 3 | A-SHARE-02 | Prescribe access classes, classification criteria and request procedures | G5.2 | Department responsible for IT / e-governance, with the nodal agency | Institution type |  | A-SHARE-01 | No |  | reported absence | L | G5.2
+Year 3 | A-SHARE-03 | Put the documented sharing framework into practice and report on it | G5.3 | Testland Remote Sensing Application Centre (fictional) | Named in evidence |  | A-SHARE-01 | No |  | reported absence | L | G5.3
+Year 3 | A-SHARE-07 | Define accountability and remedies for geospatial data and services | G5.8 | Law Department, with the nodal agency | Institution type |  | A-SHARE-01 | No |  | reported absence | L | G5.8
+Year 3 | A-TECH-05 | Extend geospatial services to user groups without access | G3.6/local_authorities, G3.6/citizens | IT department or State geospatial nodal agency | Institution type |  | A-SDI-01 | No |  | reported absence | L | G3.6/local_authorities, G3.6/citizens
+## sheet KPIs
+Implementation Roadmap — Testland (fictional) — DRAFT FOR REVIEW |  |  |  |  |  |  |  | 
+Targets are left blank for the State to set. Baselines come only from Documented or Verified evidence. |  |  |  |  |  |  |  | 
+kpi_id | action_id | definition | baseline | baseline_note | target (for the State to set) | status | confidence | source_id
+K-FIN-01 | A-FIN-01 | Approved funding for implementing the policy in place under a named budget head (yes/no) |  | No baseline: the answer to question 1.5 is self-declared (not yet documented) |  | no baseline |  | 
+K-INST-01 | A-INST-01 | Instrument designating the State geospatial nodal agency or cell issued (yes/no) | “An existing department informally performs nodal functions” (according to Testland RSAC about page (fictional), dated 2 April 2026) |  |  | baseline from evidence | M | EV-1
+K-INST-02 | A-INST-02 | Core functions (coordination, data management, standards) assigned to the nodal body in its instrument (number of the three assigned) |  | No baseline: the answer to question 1.2 is self-declared (not yet documented) |  | no baseline |  | 
+K-INST-03 | A-INST-03 | Formal interdepartmental coordination mechanism constituted (yes/no); meetings held in the year (number) |  | No baseline: the answer to question 1.6 is self-declared (not yet documented) |  | no baseline |  | 
+K-DGOV-01 | A-DGOV-01 | Data governance functions with an assigned responsible authority (number of the six listed in question 1.8) |  | No baseline: the answer to question 1.8 is self-declared (not yet documented) |  | no baseline |  | 
+K-DGOV-02 | A-DGOV-02 | Key datasets with a designated authoritative source (number) |  | No baseline: the answer to question 2.6 is self-declared (not yet documented) |  | no baseline |  | 
+K-TECH-06 | A-TECH-06 | Precision positioning in use for State survey work (yes/no) |  | No baseline: the answer to question 3.7 is self-declared (not yet documented) |  | no baseline |  | 
+K-APP-02 | A-APP-02 | Priority sectors in question 6.2 with an operational geospatial application (number of the six) |  | No baseline: the answer to question 6.2 is self-declared (not yet documented) |  | no baseline |  | 
+K-CAP-04 | A-CAP-04 | Training programmes with an outcome evaluation (number) |  | No baseline: the answer to question 4.5 is self-declared (not yet documented) |  | no baseline |  | 
+K-SDI-03 | A-SDI-03 | State geospatial datasets described in the metadata catalogue (number) |  | No baseline: the answer to question 2.4 is self-declared (not yet documented) |  | no baseline |  | 
+K-SDI-04 | A-SDI-04 | Foundational datasets available and current against their update schedule (number of the seven in question 2.5) |  | No baseline: the answer to question 2.5 is self-declared (not yet documented) |  | no baseline |  | 
+K-SDI-05 | A-SDI-05 | Published data quality requirements in force (yes/no) |  | No baseline: the answer to question 5.7 is self-declared (not yet documented) |  | no baseline |  | 
+K-SHARE-02 | A-SHARE-02 | Elements in question 5.2 prescribed in the framework (number of the nine) |  | No baseline: the answer to question 5.2 is self-declared (not yet documented) |  | no baseline |  | 
+K-SHARE-03 | A-SHARE-03 | Implementation report on the sharing framework published in the year (yes/no) |  | No baseline: the answer to question 5.3 is self-declared (not yet documented) |  | no baseline |  | 
+K-SHARE-07 | A-SHARE-07 | Accountability and remedies for geospatial data and services defined (yes/no) |  | No baseline: the answer to question 5.8 is self-declared (not yet documented) |  | no baseline |  | 
+K-TECH-05 | A-TECH-05 | User groups in question 3.6 with an available geospatial service (number of the five) |  | No baseline: the answer to question 3.6 is self-declared (not yet documented) |  | no baseline |  | 
+## sheet Gaps not selected
+Implementation Roadmap — Testland (fictional) — DRAFT FOR REVIEW |  |  |  |  | 
+These gaps remain in the Assessment Report; no action is proposed. |  |  |  |  | 
+gap | question | description | status | confidence | source_id
+G1.7 | 1.7 | No mechanism to resolve disagreements between departments | not selected |  | G1.7
+G5.4 | 5.4 | No safeguards for geospatial data relating to identifiable individuals | not selected |  | G5.4
+G6.7 | 6.7 | Outcomes of geospatial applications not measured | not selected |  | G6.7
+===== TL_6_Evidence_and_Consultation_Annex.pdf
+(pdf, 7 pages)
+===== TL_6_Evidence_and_Consultation_Annex.xlsx
+## sheet Evidence ledger
+Evidence and Consultation Annex — Testland (fictional) — DRAFT FOR REVIEW |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+Files are not included; the SHA-256 identifies each uploaded file. |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+evidence_id | question | row | type | title | issuer | date | page_or_clause | url | file_sha256 | excerpt | review_by | status | confidence | source_id
+EV-1 | 1.1 |  | Official web page | Testland RSAC about page (fictional) | Testland RSAC (fictional) | 2026-04-02 |  | https://example.org/tl/rsac |  | The Centre supports departments with mapping services. | 2027-12-16 | documented_unverified | M | EV-1
+EV-2 | 2.3 |  | Uploaded document | Testland Standards Circular (fictional) | Testland IT Department (fictional) | 2026-03-01 | para 2 |  | 194a2a7fb16c40a39cd2ebea628ba85b0c707faa16a93c3ae16ef9ea7e787e3e | Land records metadata shall follow the stated standard. | 2027-12-16 | verified | M | EV-2
+## sheet Data requests
+Evidence and Consultation Annex — Testland (fictional) — DRAFT FOR REVIEW |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+question | row | reason | department | official_source | status | confidence | source_id
+1.8 | Security | Answered 'Do not know' | Nodal geospatial agency or cell | Instrument assigning the function | open |  | 1.8
+2.5 | Elevation and terrain | Answered 'Do not know' | Custodian department of the dataset (for example Revenue for cadastral data) | Dataset register or custodian's records | open |  | 2.5
+3.6 | Researchers | Answered 'Do not know' | Nodal geospatial agency or IT department | Service URL for each user group | open |  | 3.6
+4.2 | Revenue and land administration | Headcount not recorded (never estimated) | Each listed department | Sanctioned-post statement | open |  | 4.2
+5.6 |  | Answered 'Do not know' | Nodal geospatial agency or IT department | Licence text and its administrator | open |  | 5.6
+5.1 |  | Detail required for the policy: framework | Nodal geospatial agency or IT department | Title, year and legal basis of the framework | open |  | 5.1
+## sheet Consultation comments
+Evidence and Consultation Annex — Testland (fictional) — DRAFT FOR REVIEW |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  | 
+comment_id | target | from | date | comment | response | status | confidence | source_id
+## sheet Revision history
+Evidence and Consultation Annex — Testland (fictional) — DRAFT FOR REVIEW |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  | 
+version | confirmation | confirmed_at_utc | validity | reason | content_hash | status | confidence | source_id
+## sheet Paragraph sources
+Evidence and Consultation Annex — Testland (fictional) — DRAFT FOR REVIEW |  |  |  |  |  |  |  | 
+Every paragraph of the draft policy and the questions and clause it comes from. |  |  |  |  |  |  |  | 
+paragraph | questions | clause | variant | kind | wording | status | confidence | source_id
+1.1 |  | PRE-01 | new | provision | template | generated |  | PRE-01
+1.2 |  | PRE-02 | default | provision | template | generated |  | PRE-02
+1.3 |  | PRE-02 | default | provision | template | generated |  | PRE-02
+2.1 |  | DEF-01 | default | provision | template | generated |  | DEF-01
+2.2 |  |  |  | definition | template | generated |  | 
+2.3 |  |  |  | definition | template | generated |  | 
+2.4 |  |  |  | definition | template | generated |  | 
+2.5 |  |  |  | definition | template | generated |  | 
+2.6 |  |  |  | definition | template | generated |  | 
+2.7 |  |  |  | definition | template | generated |  | 
+2.8 |  |  |  | definition | template | generated |  | 
+2.9 |  |  |  | definition | template | generated |  | 
+2.10 |  |  |  | definition | template | generated |  | 
+3.1 |  | VIS-01 | default | provision | template | generated |  | VIS-01
+3.2 | 1.9 | VIS-02 | default | provision | template | generated |  | 1.9
+3.3 |  |  |  | objective | template | generated |  | 
+3.4 | 1.1 | INST-01 |  | objective | template | generated |  | 1.1
+3.5 | 1.2 | INST-02 |  | objective | template | generated |  | 1.2
+3.6 | 1.6 | INST-03 |  | objective | template | generated |  | 1.6
+3.7 | 1.8 | DGOV-01 |  | objective | template | generated |  | 1.8
+3.8 | 2.6 | DGOV-02 |  | objective | template | generated |  | 2.6
+3.9 | 5.7 | SDI-05 |  | objective | template | generated |  | 5.7
+3.10 | 2.4 | SDI-03 |  | objective | template | generated |  | 2.4
+3.11 | 2.5 | SDI-04 |  | objective | template | generated |  | 2.5
+3.12 | 3.6 | TECH-05 |  | objective | template | generated |  | 3.6
+3.13 | 3.7 | TECH-06 |  | objective | template | generated |  | 3.7
+3.14 | 5.2 | SHARE-02 |  | objective | template | generated |  | 5.2
+3.15 | 5.8 | SHARE-06 |  | objective | template | generated |  | 5.8
+3.16 | 4.4 | CAP-03 |  | objective | template | generated |  | 4.4
+3.17 | 6.2 | APP-01R |  | objective | template | generated |  | 6.2
+3.18 | 1.5 | FIN-01 |  | objective | template | generated |  | 1.5
+3.19 | 1.3 | FIN-02 |  | objective | template | generated |  | 1.3
+3.20 | 5.3 | MON-01 |  | objective | template | generated |  | 5.3
+4.1 |  | PRIN-01 | default | provision | template | generated |  | PRIN-01
+4.2 |  | PRIN-01 | default | provision | template | generated |  | PRIN-01
+4.3 |  | PRIN-01 | default | provision | template | generated |  | PRIN-01
+4.4 |  | PRIN-01 | default | provision | template | generated |  | PRIN-01
+4.5 |  | PRIN-01 | default | provision | template | generated |  | PRIN-01
+5.1 | 1.1 | INST-01 | formalise | finding | template | generated |  | 1.1
+5.2 | 1.1 | INST-01 | formalise | provision | template | generated |  | 1.1
+5.3 | 1.1 | INST-01 | formalise | provision | template | generated |  | 1.1
+5.4 | 1.2 | INST-02 | strengthen | finding | template | generated |  | 1.2
+5.5 | 1.2 | INST-02 | strengthen | provision | template | generated |  | 1.2
+5.6 | 1.6 | INST-03 | formalise | finding | template | generated |  | 1.6
+5.7 | 1.6 | INST-03 | formalise | provision | template | generated |  | 1.6
+5.8 | 1.6 | INST-03 | formalise | provision | template | generated |  | 1.6
+6.1 | 1.8 | DGOV-01 | establish | finding | template | generated |  | 1.8
+6.2 | 1.8 | DGOV-01 | establish | provision | template | generated |  | 1.8
+6.3 | 2.6 | DGOV-02 | establish | finding | template | generated |  | 2.6
+6.4 | 2.6 | DGOV-02 | establish | provision | template | generated |  | 2.6
+6.5 | 5.7 | SDI-05 | establish | finding | template | generated |  | 5.7
+6.6 | 5.7 | SDI-05 | establish | provision | template | generated |  | 5.7
+7.1 | 2.3 | SDI-02S | strengthen | provision | template | generated |  | 2.3
+7.2 | 2.4 | SDI-03 | establish | finding | template | generated |  | 2.4
+7.3 | 2.4 | SDI-03 | establish | provision | template | generated |  | 2.4
+7.4 | 2.5 | SDI-04 | establish | finding | template | generated |  | 2.5
+7.5 | 2.5 | SDI-04 | establish | provision | template | generated |  | 2.5
+8.1 | 3.5 | TECH-04 |  | placeholder | template | placeholder |  | 3.5
+8.2 | 3.6 | TECH-05 | establish | finding | template | generated |  | 3.6
+8.3 | 3.6 | TECH-05 | establish | provision | template | generated |  | 3.6
+8.4 | 3.7 | TECH-06 | establish | finding | template | generated |  | 3.7
+8.5 | 3.7 | TECH-06 | establish | provision | template | generated |  | 3.7
+9.1 | 5.1 | SHARE-01S | strengthen | provision | template | placeholder |  | 5.1
+9.2 | 5.2 | SHARE-02 | establish | finding | template | generated |  | 5.2
+9.3 | 5.2 | SHARE-02 | establish | provision | template | generated |  | 5.2
+9.4 | 5.2 | SHARE-02 | establish | provision | template | generated |  | 5.2
+9.5 | 5.6 | SHARE-05 |  | placeholder | template | placeholder |  | 5.6
+9.6 | 5.8 | SHARE-06 | establish | finding | template | generated |  | 5.8
+9.7 | 5.8 | SHARE-06 | establish | provision | template | generated |  | 5.8
+10.1 | 4.4 | CAP-03 | establish | finding | template | generated |  | 4.4
+10.2 | 4.4 | CAP-03 | establish | provision | template | generated |  | 4.4
+11.1 | 6.2 | APP-01R | establish | finding | template | generated |  | 6.2
+11.2 | 6.2 | APP-01R | establish | provision | template | generated |  | 6.2
+12.1 |  | ENT-00 | default | provision | template | generated |  | ENT-00
+13.1 |  | FIN-00 | default | provision | template | generated |  | FIN-00
+13.2 | 1.5 | FIN-01 | establish | finding | template | generated |  | 1.5
+13.3 | 1.5 | FIN-01 | establish | provision | template | generated |  | 1.5
+13.4 | 1.3 | FIN-02 | establish | finding | template | generated |  | 1.3
+13.5 | 1.3 | FIN-02 | establish | provision | template | generated |  | 1.3
+14.1 |  | IMP-00 | default | provision | template | generated |  | IMP-00
+14.2 |  | IMP-00 | default | provision | template | generated |  | IMP-00
+14.3 | 5.3 | MON-01 | establish | finding | template | generated |  | 5.3
+14.4 | 5.3 | MON-01 | establish | provision | template | generated |  | 5.3
+15.1 |  | ANX-01 | default | provision | template | generated |  | ANX-01
+15.2 |  | ANX-01 | default | provision | template | generated |  | ANX-01
+15.3 |  | ANX-01 | default | provision | template | generated |  | ANX-01
+## sheet Glossary
+Evidence and Consultation Annex — Testland (fictional) — DRAFT FOR REVIEW |  |  |  | 
+ |  |  |  | 
+term | definition | status | confidence | source_id
+API (Application Programming Interface) | An interface that enables software systems to communicate, exchange data and access services. | reference |  | questionnaire v4-2026-12
+Authoritative data source | A source officially designated as the recognised reference for a particular dataset. | reference |  | questionnaire v4-2026-12
+Base map | A reference map upon which additional layers of geographical information can be displayed. | reference |  | questionnaire v4-2026-12
+BIS (Bureau of Indian Standards) | India's national standards body responsible for developing and promoting standards. | reference |  | questionnaire v4-2026-12
+Cadastral data | Geospatial information concerning land parcels, their boundaries, identifiers and associated land records. | reference |  | questionnaire v4-2026-12
+CORS (Continuously Operating Reference Stations) | Permanently installed satellite-navigation reference stations that provide data supporting high-accuracy positioning and surveying. | reference |  | questionnaire v4-2026-12
+Data classification | Categorisation of data according to its sensitivity, accessibility and applicable handling requirements. | reference |  | questionnaire v4-2026-12
+Data currency | The extent to which a dataset is up to date in relation to its prescribed update schedule. | reference |  | questionnaire v4-2026-12
+Data custodianship | Responsibility for maintaining, managing and safeguarding a dataset, distinct from its ownership. | reference |  | questionnaire v4-2026-12
+Data governance | The institutional arrangements, responsibilities and rules governing the management, access, use and protection of data. | reference |  | questionnaire v4-2026-12
+Data licensing | Granting permission to access, use, reproduce, modify or redistribute data under specified conditions. | reference |  | questionnaire v4-2026-12
+Data ownership | Recognised rights or authority over a dataset, subject to applicable legal and administrative arrangements. | reference |  | questionnaire v4-2026-12
+Establishing instrument | An Act, government order, notification or other official instrument through which an institution is established or designated. | reference |  | questionnaire v4-2026-12
+Executive geospatial literacy | The ability of senior government officials to interpret and utilise geospatial information in administrative and policy decisions. | reference |  | questionnaire v4-2026-12
+Foundational datasets | Essential geospatial datasets that provide a common geographical reference for other datasets and applications. | reference |  | questionnaire v4-2026-12
+Geospatial data | Information associated with a geographical location on or near the Earth's surface. | reference |  | questionnaire v4-2026-12
+Geospatial infrastructure | Physical, technological and digital resources supporting the collection, processing, storage, management and dissemination of geospatial data. | reference |  | questionnaire v4-2026-12
+GIS (Geographic Information System) | A computer-based system for capturing, storing, managing, analysing and visualising geographically referenced information. | reference |  | questionnaire v4-2026-12
+GNSS (Global Navigation Satellite System) | Satellite-based systems providing positioning, navigation and timing services. | reference |  | questionnaire v4-2026-12
+GODL-India (Government Open Data Licence – India) | A licence permitting the use, reuse and redistribution of eligible government data, subject to its prescribed terms and exclusions. | reference |  | questionnaire v4-2026-12
+Hybrid hosting | A hosting arrangement combining different computing environments, such as on-premises and cloud infrastructure. | reference |  | questionnaire v4-2026-12
+Hydrography | Geographical information concerning water features, including rivers, lakes and other water bodies. | reference |  | questionnaire v4-2026-12
+IP (Intellectual Property) clearance | Verification that the necessary intellectual property rights or permissions have been obtained for the intended use of data, software or other protected material. | reference |  | questionnaire v4-2026-12
+ISO (International Organization for Standardization) | An international organisation responsible for developing and publishing international standards. | reference |  | questionnaire v4-2026-12
+LiDAR (Light Detection and Ranging) | A remote-sensing technology that uses laser pulses to measure distances and generate detailed spatial information. | reference |  | questionnaire v4-2026-12
+Location identifiers | Codes or references used to uniquely identify geographical locations. | reference |  | questionnaire v4-2026-12
+Metadata catalogue | A structured inventory containing descriptive information about datasets, including their source, coverage, accuracy, currency and access conditions. | reference |  | questionnaire v4-2026-12
+NavIC (Navigation with Indian Constellation) | India's regional satellite-based navigation and positioning system. | reference |  | questionnaire v4-2026-12
+OGC (Open Geospatial Consortium) | An international organisation developing standards for geospatial information, services and interoperability. | reference |  | questionnaire v4-2026-12
+PPK (Post-Processed Kinematic) | A high-accuracy surveying technique in which satellite-positioning observations are corrected after data collection. | reference |  | questionnaire v4-2026-12
+Remote sensing | Acquisition of information about geographical features without direct physical contact, typically through satellite or airborne sensors. | reference |  | questionnaire v4-2026-12
+RTK (Real-Time Kinematic) | A high-accuracy surveying technique that applies satellite-positioning corrections in real time. | reference |  | questionnaire v4-2026-12
+SAR (Synthetic Aperture Radar) | A radar-based imaging technology capable of collecting surface information during day or night and through most cloud cover. | reference |  | questionnaire v4-2026-12
+SDI (Spatial Data Infrastructure) | An integrated framework of technologies, standards, policies and institutional arrangements facilitating the discovery, management, access and sharing of geospatial data. | reference |  | questionnaire v4-2026-12
+Total station | An electronic surveying instrument that measures angles and distances to determine geographical positions. | reference |  | questionnaire v4-2026-12

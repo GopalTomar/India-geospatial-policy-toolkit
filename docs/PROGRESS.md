@@ -31,7 +31,7 @@ workstream at a time; `pytest -q` after each; commit and push the branch when gr
 | WS-O | Seed data and authenticity | Done | WS-O commit | 358 passed, 1 skipped |
 | WS-P | UI/UX | Done | WS-P commit | 365 passed, 1 skipped |
 | WS-Q | Security | Done | WS-Q commit | 380 passed, 1 skipped; ruff, bandit (-ll), pip-audit clean |
-| WS-R | Tests and CI | Not started | | |
+| WS-R | Tests and CI | Done | WS-R commit | 385 passed, 1 skipped (Postgres RLS); coverage core+services 88% |
 | WS-S | Documentation and deployment | Not started | | |
 | Part 5 | Acceptance scenario | Not started | | |
 | Part 6 | Checks, push, PR | Not started | | |
@@ -152,6 +152,11 @@ workstream at a time; `pytest -q` after each; commit and push the branch when gr
 - WS-Q: secrets — `core/logsafe.py` redacts configured secret values and secret-shaped strings (JWTs, Groq/Supabase/Brevo keys, passwords in connection URLs) from every log record and traceback; in production an unexpected page error shows only a short reference, details go to the redacted log; `.streamlit/config.toml` sets `showErrorDetails = "none"` and `maxUploadSize = 10`. Pages show `str(exc)` only for the app's own exception types (tested). The service-role key is never referenced in UI code (tested). No string-built SQL (tested).
 - WS-Q: pinned `requirements.txt` (runtime) and `requirements-dev.txt` (pytest, pytest-cov, ruff, bandit, pip-audit); `streamlit-folium` removed (no longer used). `ruff.toml` added; style-only rules are not adopted and are listed in the file. Every broad `except Exception` is either narrowed or documented with a reason and logged. Bandit fixes: MD5 for the corpus signature marked `usedforsecurity=False`; the GeoJSON fallback download is restricted to its fixed https URL.
 - WS-Q: test fixture `people` moved to tests/conftest.py (ruff removed the "unused" import that tests relied on).
+- WS-R: golden Testland package — tests/golden/testland_{final,preview}.txt hold the canonical text of every file of the reproducible sample (DOCX paragraphs, tables and footnotes; XLSX cells; Markdown; package.json; manifest file list; PDF page counts). Text rather than bytes is compared so the test does not depend on the platform's zlib; byte-for-byte reproducibility is tested separately. To accept an intended change: UPDATE_GOLDEN=1, review the diff, commit. The sample now runs on an injected ticking clock (`core.models.set_clock`, used only by the sample) and fixed register row keys; two runs give byte-identical ZIPs.
+- WS-R: fixed a latent non-determinism: responses were ordered by `updated_at` only, so two answers saved within the same clock tick (≈15 ms on Windows) could swap order; now ordered by `updated_at, id`.
+- WS-R: scripts/smoke_app.py (AppTest) renders all 16 pages for all five roles with the development bypass on a throw-away database, and follows the stepper to the Downloads stage; tests/test_smoke_app.py runs it.
+- WS-R: the India map's CartoDB Light/Dark base layers were removed — CartoDB tiles now require an API key (zero-cost rule). Street (OpenStreetMap), Satellite and Terrain (Esri, attribution shown) remain.
+- WS-R: .github/workflows/ci.yml (ruff, bandit -ll, pip-audit, pytest with coverage ≥ 80% on core/ and services/; no secrets; read-only token) and keepalive.yml (SELECT 1 every second day via the SUPABASE_DB_URL repository secret; prints only "ok"; warns and skips when the secret is absent). Actions pinned to commit SHAs (checkout v7, setup-python v7). Note: GitHub disables scheduled workflows after 60 days without repository activity; the admin guide will say how to re-enable it.
 
 ## Owner decisions at the WS-M checkpoint (15 Dec 2026)
 1. A confirmed version shows both "FINAL DRAFT — not an approved policy" and "DRAFT – contains unverified items" while any statement rests on unverified answers or a [DATA REQUIRED] box remains.

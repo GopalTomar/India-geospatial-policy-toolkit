@@ -48,6 +48,10 @@ def build(out: Path, workdir: Path) -> None:
     from services import workflow as W
 
     config.get_settings.cache_clear() if hasattr(config.get_settings, "cache_clear") else None
+    from core import models
+    tick = iter(range(10**9))
+    start = FIXED_TIME - timedelta(hours=3)
+    models.set_clock(lambda: start + timedelta(seconds=next(tick)))   # reproducible times
     database.init_engine()
     database.migrate()
     storage.set_store(storage.LocalStorage(workdir / "store"))
@@ -99,7 +103,7 @@ def build(out: Path, workdir: Path) -> None:
                 "Absence of a designated authority"])
     # Dimension 2
     ans("2.1", ["Department-specific GIS portals", "Infrastructure under development"])
-    r1, r2 = A.new_register_row_key(), A.new_register_row_key()
+    r1, r2 = "r-00000001", "r-00000002"   # fixed keys so the sample is reproducible
     ans("2.2", {"system_name": "Testland Land Records GIS (fictional)",
                 "responsible_authority": "Testland Revenue Department (fictional)",
                 "url_or_reference": "https://example.org/tl/landgis",
@@ -209,6 +213,7 @@ def build(out: Path, workdir: Path) -> None:
     print(f"\nconfirmed version {n}; content hash {pf.content_hash}")
     print(pf.files["MANIFEST.txt"].decode("utf-8"))
     storage.set_store(None)
+    models.set_clock(None)
 
 
 if __name__ == "__main__":

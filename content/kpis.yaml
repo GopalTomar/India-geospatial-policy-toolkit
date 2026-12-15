@@ -1,0 +1,43 @@
+# KPI definitions. STATUS: draft, pending Geospatial Programme review.
+# baseline_item: the question whose answer forms the baseline, used only when backed by
+# Documented or Verified evidence (self-declared answers never set a baseline).
+# There is no target field: targets are always for the State to set.
+kpis:
+  - {id: K-INST-01, baseline_item: "1.1", definition: "Instrument designating the State geospatial nodal agency or cell issued (yes/no)"}
+  - {id: K-INST-02, baseline_item: "1.2", definition: "Core functions (coordination, data management, standards) assigned to the nodal body in its instrument (number of the three assigned)"}
+  - {id: K-INST-03, baseline_item: "1.6", definition: "Formal interdepartmental coordination mechanism constituted (yes/no); meetings held in the year (number)"}
+  - {id: K-INST-04, baseline_item: "1.7", definition: "Authority for resolving interdepartmental disagreements identified in writing (yes/no)"}
+  - {id: K-FIN-01, baseline_item: "1.5", definition: "Approved funding for implementing the policy in place under a named budget head (yes/no)"}
+  - {id: K-DGOV-01, baseline_item: "1.8", definition: "Data governance functions with an assigned responsible authority (number of the six listed in question 1.8)"}
+  - {id: K-DGOV-02, baseline_item: "2.6", definition: "Key datasets with a designated authoritative source (number)"}
+  - {id: K-DGOV-03, baseline_item: "2.7", definition: "Documented procedure for reconciling conflicting datasets in force (yes/no)"}
+  - {id: K-SDI-01, baseline_item: "2.1", definition: "Shared geospatial infrastructure operational (yes/no); departments contributing data (number)"}
+  - {id: K-SDI-02, baseline_item: "2.3", definition: "Common geospatial data standards adopted statewide (yes/no)"}
+  - {id: K-SDI-03, baseline_item: "2.4", definition: "State geospatial datasets described in the metadata catalogue (number)"}
+  - {id: K-SDI-04, baseline_item: "2.5", definition: "Foundational datasets available and current against their update schedule (number of the seven in question 2.5)"}
+  - {id: K-SDI-05, baseline_item: "5.7", definition: "Published data quality requirements in force (yes/no)"}
+  - {id: K-TECH-01, baseline_item: "3.1", definition: "Departments using the shared GIS platform (number)"}
+  - {id: K-TECH-02, baseline_item: "3.3", definition: "Geospatial platforms with tested recovery in the year (number)"}
+  - {id: K-TECH-03, baseline_item: "3.4", definition: "Departmental platforms exchanging data through documented interfaces (number)"}
+  - {id: K-TECH-04, baseline_item: "3.5", definition: "Departmental applications using remote sensing data (number)"}
+  - {id: K-TECH-05, baseline_item: "3.6", definition: "User groups in question 3.6 with an available geospatial service (number of the five)"}
+  - {id: K-TECH-06, baseline_item: "3.7", definition: "Precision positioning in use for State survey work (yes/no)"}
+  - {id: K-CAP-01, baseline_item: "4.1", definition: "Departments with access to trained geospatial personnel (number)"}
+  - {id: K-CAP-02, baseline_item: "4.3", definition: "Staffing plan approved (yes/no); dedicated geospatial posts sanctioned (number, from sanctioned-post statements)"}
+  - {id: K-CAP-03, baseline_item: "4.4", definition: "Officials trained in geospatial skills in the year (number, from programme records)"}
+  - {id: K-CAP-04, baseline_item: "4.5", definition: "Training programmes with an outcome evaluation (number)"}
+  - {id: K-CAP-05, baseline_item: "4.6", definition: "Active formal academic or industry partnerships for geospatial skills (number)"}
+  - {id: K-CAP-06, baseline_item: "4.7", definition: "Recorded decisions that used geospatial information in the year (number)"}
+  - {id: K-SHARE-01, baseline_item: "5.1", definition: "Geospatial data sharing and access framework in force (yes/no)"}
+  - {id: K-SHARE-02, baseline_item: "5.2", definition: "Elements in question 5.2 prescribed in the framework (number of the nine)"}
+  - {id: K-SHARE-03, baseline_item: "5.3", definition: "Implementation report on the sharing framework published in the year (yes/no)"}
+  - {id: K-SHARE-04, baseline_item: "5.4", definition: "Safeguards for geospatial data relating to identifiable individuals in force (yes/no)"}
+  - {id: K-SHARE-05, baseline_item: "5.5", definition: "Security responsibilities and incident escalation assigned for sensitive geospatial data (yes/no)"}
+  - {id: K-SHARE-06, baseline_item: "5.6", definition: "Published State geospatial datasets carrying a stated licence (number)"}
+  - {id: K-SHARE-07, baseline_item: "5.8", definition: "Accountability and remedies for geospatial data and services defined (yes/no)"}
+  - {id: K-APP-01, baseline_item: "6.1", definition: "Departments using geospatial applications in planning or monitoring (number)"}
+  - {id: K-APP-02, baseline_item: "6.2", definition: "Priority sectors in question 6.2 with an operational geospatial application (number of the six)"}
+  - {id: K-APP-03, baseline_item: "6.4", definition: "Citizen-facing geospatial services operational (number)"}
+  - {id: K-APP-04, baseline_item: "6.5", definition: "Citizen-facing geospatial services meeting the accessibility measures in question 6.5 (number)"}
+  - {id: K-APP-05, baseline_item: "6.6", definition: "Disaster management stages in question 6.6 supported by geospatial tools (number)"}
+  - {id: K-MON-01, baseline_item: "6.7", definition: "Geospatial applications with published outcome indicators (number)"}

@@ -16,6 +16,7 @@ from pages_modules import gaps as gaps_page
 from pages_modules import glossary as glossary_page
 from pages_modules import legal_register as legal_page
 from pages_modules import review as review_page
+from pages_modules import roadmap as roadmap_page
 from services import authz
 from ui import auth_gate, privacy
 
@@ -33,6 +34,7 @@ PAGES = {
     "glossary": glossary_page.render,
     "gaps": gaps_page.render,
     "legal": legal_page.render,
+    "roadmap": roadmap_page.render,
     "review": review_page.render,
     "privacy": privacy.render_page,
 }

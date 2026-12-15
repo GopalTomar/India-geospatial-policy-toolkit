@@ -237,6 +237,7 @@ NAV_SECTIONS = [
         ("Questionnaire and evidence", "assessment"),
         ("Gaps and selection", "gaps"),
         ("Legal register", "legal"),
+        ("Implementation roadmap", "roadmap"),
         ("Glossary", "glossary")]),
     ("Context and reference", [
         ("India map / State selector", "india_map"),

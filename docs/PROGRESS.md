@@ -23,7 +23,7 @@ workstream at a time; `pytest -q` after each; commit and push the branch when gr
 | WS-H | Gaps and selection | Done | WS-H commit | 268 passed, 1 skipped |
 | WS-I | Legal and Regulatory Alignment Register | Done | d3886f7 | 282 passed, 1 skipped |
 | WS-J | Clause library, policy builder | Done | WS-J commit | 291 passed, 1 skipped |
-| WS-K | Implementation Roadmap | Not started | | |
+| WS-K | Implementation Roadmap | Done | WS-K commit | 297 passed, 1 skipped |
 | WS-L | Review workflow | Not started | | |
 | WS-M | Six deliverables | Not started | | |
 | ⏸ | **Checkpoint: owner reviews sample Testland deliverables** | | | |
@@ -118,6 +118,9 @@ workstream at a time; `pytest -q` after each; commit and push the branch when gr
 - WS-J: rendering by status — findings (one per included gap) carry a lead-in ("As reported by <department> on <date> (not yet documented), …" / "According to <document>, dated <date>, …"); a fact inside a provision carries the same attribution in brackets right after it; verified facts get a footnote (title, issuer, date, page/clause, URL or file SHA-256). National sources cited in clauses get footnotes from sources.yaml with their checked-on date. The department is the one recorded on the response, else the respondent's organisation from onboarding, else "the State respondent".
 - WS-J: a blank "give …" detail renders as [DATA REQUIRED: <item> <slot> – <department> – <source>] and adds a Data Request row "Detail required for the policy: <slot>"; a disputed item renders [RESOLUTION REQUIRED: …]; an item answered "Do not know" puts a placeholder paragraph in its section. Financing never states amounts (no amount is collected).
 - WS-J: answers now carry provenance (respondent, department, reported_at) without affecting equality, so scores and answer comparisons are unchanged. Definitions list the questionnaire glossary terms that appear in the draft. The draft text is checked by services/textguards.py (operative-order phrases and forbidden labels) before it is returned. The preview page is built in WS-L.
+
+- WS-K: content/actions.yaml (38 actions) and content/kpis.yaml (one KPI definition per action, no target field — the loader rejects one). Actions enter the roadmap only from selected gaps; an action shared by several gaps (A-FIN-01) appears once. Default phases are a design proposal (foundations in Year 1, infrastructure and frameworks in Years 2–3, outcomes in Year 5); a dependency in the roadmap pushes an action to the dependency's year or later; dependencies whose gap is not selected are listed as "not in this roadmap", not assumed. The evidenced tier does not shift phases (tiers are often unpublished for lack of evidence); to confirm with the Geospatial Programme.
+- WS-K: owners are institution types; for actions marked owner_from_item (1.1) the body is named only when the 1.1 detail is backed by Documented or Verified evidence. KPI baselines come only from Documented/Verified answers to the KPI's question (with attribution or the citation); self-declared, expired, disputed or unanswered → no baseline, with the reason. Seven actions carry "order or notification may be required" with the relevant authority type only (designation, coordination mechanism, authoritative sources, sharing framework, licence, posts, budget sanction).
 
 ## Open questions
 - Privacy notice: contact address for deletion requests, retention period confirmation, and data-location requirements (Takshashila to provide).

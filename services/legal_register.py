@@ -15,7 +15,7 @@ from sqlalchemy import select
 from core import content
 from core import questionnaire as Q
 from core.database import session_scope
-from core.models import Alignment, Assessment, utcnow
+from core.models import Alignment, Assessment, utcnow, utctoday
 from core.models import Requirement as RequirementRow
 from core.models import Source as SourceRow
 from services import audit, authz, telemetry
@@ -51,7 +51,7 @@ def seed_reference(s) -> None:
 
 def stale_sources(today: date | None = None, ids: list[str] | None = None) -> list[content.Source]:
     """Cited sources whose checked_on date is older than 180 days (warn at export)."""
-    today = today or date.today()
+    today = today or utctoday()
     srcs = content.sources()
     pick = [srcs[i] for i in ids] if ids is not None else list(srcs.values())
     return [x for x in pick if today - x.checked_on > timedelta(days=STALE_AFTER_DAYS)]

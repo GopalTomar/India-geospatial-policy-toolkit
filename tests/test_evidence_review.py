@@ -4,7 +4,7 @@ from datetime import date, timedelta
 import pytest
 
 from core.database import session_scope
-from core.models import Dispute, Evidence, User
+from core.models import Dispute, Evidence, User, utctoday
 from services import assessments as A
 from services import evidence as E
 from services.authz import PermissionDenied
@@ -35,7 +35,7 @@ def test_queue_and_verify_confidence(setup):
     assert E.verify(people["rev"], ev["web"])["confidence"] == "M"
     v = _status(people, aid, ev["go"])
     assert v["status"] == "verified" and v["verified_by"] == "rev"
-    assert v["review_by"] == date.today() + timedelta(days=365)
+    assert v["review_by"] == utctoday() + timedelta(days=365)
     assert {e["id"] for e in E.review_queue(people["rev"])} == {ev["sd"]}
     with pytest.raises(E.EvidenceError, match="Only unverified"):
         E.verify(people["rev"], ev["go"])
@@ -90,7 +90,7 @@ def test_quality_weights_and_expiry():
 def test_expired_listed_for_refresh(setup):
     people, aid, ev = setup
     E.verify(people["rev"], ev["go"])
-    later = date.today() + timedelta(days=400)
+    later = utctoday() + timedelta(days=400)
     assert [e["id"] for e in E.due_for_refresh(people["rev"], aid, today=later)] == \
         sorted(ev.values())  # every accepted record carries a 12-month review date
 

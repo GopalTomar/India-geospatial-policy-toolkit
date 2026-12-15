@@ -32,7 +32,7 @@ workstream at a time; `pytest -q` after each; commit and push the branch when gr
 | WS-P | UI/UX | Done | WS-P commit | 365 passed, 1 skipped |
 | WS-Q | Security | Done | WS-Q commit | 380 passed, 1 skipped; ruff, bandit (-ll), pip-audit clean |
 | WS-R | Tests and CI | Done | WS-R commit | 385 passed, 1 skipped (Postgres RLS); coverage core+services 88% |
-| WS-S | Documentation and deployment | Not started | | |
+| WS-S | Docs and deploy | Done | WS-S commit | 386 passed, 1 skipped; CI green incl. Docker image health check |
 | Part 5 | Acceptance scenario | Not started | | |
 | Part 6 | Checks, push, PR | Not started | | |
 
@@ -157,6 +157,11 @@ workstream at a time; `pytest -q` after each; commit and push the branch when gr
 - WS-R: scripts/smoke_app.py (AppTest) renders all 16 pages for all five roles with the development bypass on a throw-away database, and follows the stepper to the Downloads stage; tests/test_smoke_app.py runs it.
 - WS-R: the India map's CartoDB Light/Dark base layers were removed — CartoDB tiles now require an API key (zero-cost rule). Street (OpenStreetMap), Satellite and Terrain (Esri, attribution shown) remain.
 - WS-R: .github/workflows/ci.yml (ruff, bandit -ll, pip-audit, pytest with coverage ≥ 80% on core/ and services/; no secrets; read-only token) and keepalive.yml (SELECT 1 every second day via the SUPABASE_DB_URL repository secret; prints only "ok"; warns and skips when the secret is absent). Actions pinned to commit SHAs (checkout v7, setup-python v7). Note: GitHub disables scheduled workflows after 60 days without repository activity; the admin guide will say how to re-enable it.
+- WS-S: README rewritten for v2; docs/USER_GUIDE.md, docs/ADMIN_GUIDE.md, docs/DEPLOYMENT.md (click-by-click Supabase, Brevo, Groq, Streamlit Community Cloud, GitHub secret, first admin, weekly backup; secrets checklist; free-tier limits and their effects), docs/METHODOLOGY.md (marked "pending Geospatial Programme review"), CHANGELOG. Dashboard labels in DEPLOYMENT.md were written from knowledge as of December 2026 and could not be checked against live dashboards (no accounts used); the guide says so.
+- WS-S: Supabase must send a **6-digit** code (the app accepts exactly 6 digits): DEPLOYMENT.md says to set Email OTP Length = 6 and to put `{{ .Token }}` in the Magic Link and Confirm signup templates.
+- WS-S: the Postgres engine disables server-side prepared statements (`prepare_threshold=None`), so either Supabase pooler mode works.
+- WS-S: dates in services now come from `core.models.utctoday()` (UTC, follows the injected clock) instead of the server's local date; the golden package no longer depends on the day it runs (CI in UTC had failed against references generated in IST). Instrument dates up to one day ahead are accepted, because "today" in India can be tomorrow in UTC until 05:30 IST. The sample uses one fixed instant for every timestamp, so the golden text does not depend on how often the code reads the clock.
+- WS-S: Docker image not built locally (Docker Desktop not running); the CI `docker` job builds it and waits for the health check — passed on GitHub Actions.
 
 ## Owner decisions at the WS-M checkpoint (15 Dec 2026)
 1. A confirmed version shows both "FINAL DRAFT — not an approved policy" and "DRAFT – contains unverified items" while any statement rests on unverified answers or a [DATA REQUIRED] box remains.

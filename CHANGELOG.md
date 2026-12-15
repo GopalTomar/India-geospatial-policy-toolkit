@@ -26,6 +26,16 @@
   in words, My assessments and Registers pages, evidence meters and accessible status chips.
 - Security hardening: authorisation checks on every service function (tested), redaction of
   secrets in logs, scrubbed error screens, pinned dependencies, ruff/bandit/pip-audit clean.
+- Golden Testland package, AppTest smoke run of every page for every role, CI workflow
+  (lint, security checks, tests with coverage gate, Docker image check) and a Supabase
+  keep-alive workflow.
+- Documentation: user guide, administrator guide, deployment guide (free tiers only) and
+  methodology (pending Geospatial Programme review).
+
+### Changed
+- Dockerfile: Python 3.12, pinned requirements, non-root user, migrations at start and a
+  Python-based health check.
+- India map: CartoDB Light/Dark base layers removed (CartoDB tiles now need an API key).
 
 ### Removed
 - The v1 24-question self-rated readiness assessment (`READINESS_QUESTIONS`) and its
@@ -35,8 +45,8 @@
 - v1 pages built on that flow: Readiness Assessment, Legal Compliance Checker, Gap
   Analysis, Roadmap Generator, Policy Drafting Tool, Policy Package Exporter, Guided
   Workflow, State Benchmarking, Citizen Impact Planner, Entrepreneurship Explorer.
-  Their v2 replacements (gaps, legal register, policy builder, roadmap, six deliverables)
-  follow in later workstreams. State Benchmarking is recorded as a future feature using
+  Their v2 replacements are the gaps page, legal register, policy builder, roadmap and the
+  six deliverables. State Benchmarking is recorded as a future feature using
   evidenced scores only.
 - The user-pasted AI key; AI polishing uses a server-side key only.
 - v1 self-assessments stored locally are not migrated (they were self-rated).

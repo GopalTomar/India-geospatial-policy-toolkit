@@ -30,6 +30,11 @@ def utcnow() -> datetime:
     return _clock() if _clock is not None else datetime.now(UTC)
 
 
+def utctoday() -> date:
+    """Today's date in UTC (follows set_clock)."""
+    return utcnow().date()
+
+
 def set_clock(fn) -> None:
     """Use `fn()` instead of the wall clock for every timestamp (None restores it)."""
     global _clock

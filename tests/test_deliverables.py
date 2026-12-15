@@ -11,7 +11,7 @@ from openpyxl import load_workbook
 from pypdf import PdfReader
 
 from core.database import session_scope
-from core.models import Export, UsageEvent
+from core.models import Export, UsageEvent, utctoday
 from exporters import docx_writer, md_writer, pdf_writer, xlsx_writer
 from exporters.model import Document, Para, Sheet, Workbook
 from services import assessments as A
@@ -37,7 +37,7 @@ def ready(people):
                         "(fictional)", issuer="Testland IT Department (fictional)",
                         instrument_date=date(2026, 5, 1), url="https://example.org/tl/std",
                         excerpt="All departments shall follow the listed standards.")
-    E.verify(rev, ev, review_by=date.today() + timedelta(days=365))
+    E.verify(rev, ev, review_by=utctoday() + timedelta(days=365))
     A.save_answer(rep, aid, "5.6", "do_not_know")
     G.select_gap(rep, aid, "G1.1", "", True)
     return aid, people

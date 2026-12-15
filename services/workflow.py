@@ -17,7 +17,7 @@ from sqlalchemy import func, select
 from core import clauses as C
 from core import questionnaire as Q
 from core.database import session_scope
-from core.models import Assessment, AssessmentVersion, User, utcnow
+from core.models import Assessment, AssessmentVersion, User, utcnow, utctoday
 from services import audit, authz, telemetry, textguards
 from services import scoring as S
 
@@ -204,7 +204,7 @@ def live_package(assessment_id: int, label: str = textguards.DRAFT_LABEL,
     inp = P.load_inputs(assessment_id)
     props = L.proposals(inp.answers, inp.evidence, inp.gaps)
     saved = L.saved_decisions(assessment_id, props)
-    return build_package(inp, saved, today or date.today(), label)
+    return build_package(inp, saved, today or utctoday(), label)
 
 
 def digest(pkg: Package) -> dict:

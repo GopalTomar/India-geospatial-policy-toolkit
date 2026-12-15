@@ -1,142 +1,129 @@
 # State Geospatial Policy Toolkit
 
-A practical, workflow-driven toolkit that helps officials and analysts **produce a
-State/UT geospatial policy**, not just look at charts. It is aligned to India's
-National Geospatial Policy, 2022 and a State Geospatial Policy Framework, and it
-guides you end-to-end: context → readiness → gaps → plan → draft → compliance →
-benchmarking → a complete, exportable policy package.
+**Version 2.0.0** · Takshashila Institution, Geospatial Programme
 
-## The problem it solves
-Most states lack a structured, evidence-based way to move from "we should have a
-geospatial policy" to an actual draft with a roadmap and a compliance check. This
-toolkit turns that journey into discrete, guided tasks, each producing a usable
-output — while refusing to fabricate data.
+A web toolkit in which State/UT representatives answer a 50-item geospatial readiness
+questionnaire **with evidence**, and receive a draft policy package in which every
+statement can be traced to that evidence, or is visibly marked as missing.
 
-## Who it is for
-State IT / e-governance and planning departments, geospatial nodal cells, policy
-researchers, and consultants supporting Indian States and UTs.
+> The toolkit produces **drafts** for a State's own process. It writes no Government Order
+> text, and a confirmed package is labelled *FINAL DRAFT — not an approved policy*.
 
-## Toolkit workflow
-The homepage asks **"What do you want to do today?"** and the sidebar is organised
-as a workflow. The **Guided Workflow** walks you through 8 steps with a visible
-progress indicator ("Step 3 of 8") and a status panel:
+## What it produces — six deliverables
 
-1. **Select State/UT** — India Map / State Selector
-2. **Build State Context** — State Context Builder
-3. **Readiness Assessment** — 24-question scoring → capacity tier
-4. **Review Gaps** — Gap Analysis Summary
-5. **Generate Roadmap** — Year 1/2/3/5 + KPIs
-6. **Draft Policy** — Policy Drafting Tool
-7. **Check Compliance** — Legal Compliance Checker
-8. **Export Toolkit Package** — Policy Package Exporter
+1. **State Geospatial Assessment Report** — claimed and evidenced readiness per dimension,
+   coverage, evidence quality, tier only when the evidence supports it, all gaps with the
+   State's selection, barriers, items for legal review (DOCX, PDF).
+2. **Draft State Geospatial Policy** — 15 sections from a clause library, footnoted to
+   evidence, with `[DATA REQUIRED: …]` placeholders where facts are missing (DOCX, PDF, MD).
+3. **Legal and Regulatory Alignment Register** — requirement by requirement, no percentage
+   score (XLSX, PDF).
+4. **Geospatial Data and Institutional Register** (XLSX, PDF).
+5. **Implementation Roadmap** — actions from the gaps the State chose to address, years
+   1/2/3/5, owners by institution type, KPI targets left blank (XLSX, PDF).
+6. **Evidence and Consultation Annex** — evidence ledger, data requests, revision history
+   (XLSX, PDF).
 
-Your selected State/UT and all inputs persist across tools via session state.
+Plus `package.json` and a ZIP whose `MANIFEST.txt` lists a SHA-256 checksum per file.
 
-## The tools
-Every tool follows the same shape: **title → what it helps you do → required input
-→ action → output → recommended next step → export (where applicable).**
+## How it works
 
-| Section | Tool | Input → Output |
+Sign in with an emailed one-time code → administrator approves the account → the State
+representative answers the questionnaire with evidence → reviewers verify evidence →
+the State decides which gaps to address → preview → confirm → download.
+
+Key rules (details in [docs/METHODOLOGY.md](docs/METHODOLOGY.md)):
+- Unknown stays unknown: "Do not know" is never scored as zero.
+- Evidence changes the wording: Verified → stated with a footnote; documented →
+  "According to …"; self-declared → "As reported by the State …".
+- An evidenced composite and tier appear only when every dimension has enough evidence.
+- Choosing which gaps to address never changes a score.
+- Any change after confirmation withdraws the confirmation automatically.
+- Optional AI (Groq) only rewords a section, under an automatic fact check and with the
+  State's acceptance. The toolkit is complete with AI off.
+
+## Who can do what
+
+| Role | Scope | Main tasks |
 |---|---|---|
-| Context | **State Context Builder** | State/UT → geography, economy, hazards, demographics, focus areas |
-| Context | **India Map / State Selector** | metric → interactive map (Street/Satellite/Terrain/Light/Dark) + sets working State/UT |
-| Context | **Framework Q&A Assistant / Copilot** | question → grounded answer with cited sources |
-| Diagnose | **Readiness Assessment Tool** | 24 responses → composite score, tier, strengths, gaps |
-| Diagnose | **Legal Compliance Checker** | components in place → score, checklist, priority gaps |
-| Diagnose | **Gap Analysis Summary** | assessment (+compliance) → institutional/data/tech/capacity/legal/implementation gaps |
-| Plan | **Roadmap Generator** | tier → Year 1/2/3/5, KPIs, responsible institution types, dependencies, risks |
-| Plan | **Best Practices Reference** | — → international cases + lessons |
-| Plan | **Citizen Impact Planner** | State/UT → prioritised citizen use cases |
-| Plan | **Entrepreneurship Explorer** | State/UT → tailored enterprise opportunities |
-| Draft | **Policy Drafting Tool** | State/UT, tier, priorities → 11-section draft policy |
-| Compare/Export | **State Benchmarking Tool** | assessed states → like-for-like comparison |
-| Compare/Export | **Policy Package Exporter** | everything completed → MD / DOCX / PDF package |
+| State representative | one State/UT | answer, add evidence, select gaps, confirm, download |
+| Reviewer | assigned States/UTs | verify or return evidence, resolve disputes, legal statuses |
+| Analyst | assigned States/UTs | create assessments, preview, AI polishing, download |
+| Viewer | assigned States/UTs | read and download |
+| Administrator | — | approvals, usage tracking, capacity, backups, privacy requests |
 
-The exported **Policy Toolkit Package** contains: state context summary, readiness
-assessment, gap analysis, policy draft, compliance review, implementation roadmap,
-best-practice references, and a next-step checklist.
+Permissions are enforced in the service layer on every read and write.
 
-## Authenticity & anti-hallucination guarantees
-- **No invented readiness scores.** A score exists only after you complete an
-  assessment; it is stamped with who submitted it and when.
-- **Comparisons include assessed States/UTs only** — never fabricated scores.
-- **Policy drafting never invents** budgets, dates, departments or state-specific
-  claims; unknown specifics are written as general enabling language.
-- **Copilot answers stay grounded** in the framework documents and cite their
-  sources; if the framework lacks an answer it returns
-  *"Data not available in the framework."*
-- **Missing official statistics show "Data not available"** (e.g. volatile GSDP /
-  per-capita / internet figures), with the source portal noted in
-  `data/methodology.md`.
+## Run it locally (Windows PowerShell)
 
-## Setup
-```bash
+```powershell
 python -m venv .venv
-# Windows: .venv\Scripts\activate    |    macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
-python build_dataset.py        # (re)builds the seed dataset if needed
-streamlit run app.py
-```
-Boots on just `streamlit + pandas + scikit-learn`. Everything else is an optional
-upgrade with graceful fallbacks (charts, map, AI synthesis, DOCX/PDF export).
-
-## Run with Docker
-```bash
-docker build -t geo-policy-toolkit .
-docker run -p 8501:8501 --env-file .env geo-policy-toolkit
-# open http://localhost:8501
+.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+Copy-Item .env.example .env        # then set APP_ENV=local and, for local sign-in, DEV_AUTH_BYPASS=1
+.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-## Add your framework PDF (for the Copilot)
-Drop your framework / National Geospatial Policy PDFs into **`data/framework/`**
-(`.pdf`, `.txt`, `.md`), or upload them in-app at **Framework Q&A → Knowledge base**.
-They are chunked and indexed automatically; the index rebuilds when files change.
-The structured framework content always works even with no PDF.
+Local mode uses SQLite (`data/app.db`) and a local `storage/` folder, applies migrations
+automatically, and offers a red-bannered development sign-in with fictional
+`@example.org` users. *Testland (fictional)* is available only in local mode.
 
-## Add boundary GeoJSON (for the map)
-Place `india_states.geojson` (and optionally `india_districts.geojson`) in
-**`data/geojson/`**. State names are matched automatically, including common
-alternate spellings (Orissa→Odisha, Uttaranchal→Uttarakhand, Pondicherry→Puducherry,
-etc.). Without a GeoJSON the map degrades to a chart/table view.
+Try the whole pipeline without the UI:
 
-## Configure Groq safely
-AI synthesis (Policy Drafting Tool, Copilot) is **optional**.
-1. `cp .env.example .env`
-2. Put your key in `.env`: `GROQ_API_KEY=...` (get one at https://console.groq.com)
-3. `.env` is **gitignored** — never commit it. No key is hardcoded anywhere.
+```powershell
+.venv\Scripts\python.exe scripts\sample_testland.py local_samples
+```
 
-Without a key, the app still runs and clearly labels output as framework-grounded
-(non-AI).
+## Tests and checks
+
+```powershell
+.venv\Scripts\python.exe -m pytest -q
+.venv\Scripts\ruff.exe check .
+.venv\Scripts\bandit.exe -q -r core services pages_modules exporters ui -ll
+.venv\Scripts\pip-audit.exe -r requirements.txt
+```
+
+CI (`.github/workflows/ci.yml`) runs the same checks with a coverage gate of 80% on
+`core/` and `services/`, and builds the Docker image. The golden Testland package
+(`tests/golden/`) guards the six deliverables against unnoticed change.
+
+## Deploy (free tiers only)
+
+Supabase (database, sign-in, private storage) + Brevo (sign-in emails) + Groq (optional AI)
++ Streamlit Community Cloud (hosting) + GitHub Actions (CI, keep-alive). No payment method
+is needed. Step by step: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). A Dockerfile is provided
+for self-hosting.
+
+## Documentation
+
+- [docs/USER_GUIDE.md](docs/USER_GUIDE.md) — for State representatives
+- [docs/ADMIN_GUIDE.md](docs/ADMIN_GUIDE.md) — approvals, usage, backups, budgets, retention
+- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) — go-live, secrets, free-tier limits
+- [docs/METHODOLOGY.md](docs/METHODOLOGY.md) — scoring, evidence rules and limits
+  (pending Geospatial Programme review)
+- [docs/PRIVACY_NOTICE.md](docs/PRIVACY_NOTICE.md) — draft, to be reviewed by Takshashila
+- [docs/specs/policy_toolkit_questions.md](docs/specs/policy_toolkit_questions.md) — the questionnaire
+- [CHANGELOG.md](CHANGELOG.md)
 
 ## Project layout
-```
-app.py  bootstrap.py  config.py  build_dataset.py  requirements.txt  Dockerfile
-.streamlit/config.toml        institutional theme
-core/        toolkit (workflow + UI), db, data_loader, rag, llm, pdf_ingest,
-             framework_content, geojson_loader
-services/    scoring, classifier, recommendations, roadmap, compliance,
-             policy_builder, gap_analysis, package
-pages_modules/   the 15 toolkit pages
-exporters/   markdown / docx / pdf (policy + full package)
-data/seed/   state_reference.csv + 3 auxiliary CSVs
-data/framework/  drop framework PDFs here
-data/geojson/    drop boundary GeoJSON here
-data/methodology.md
-tests/       pytest suite
-```
 
-## Tests
-```bash
-python -m pytest -q
+```
+app.py, bootstrap.py, config.py     application shell, start-up checks, settings
+ui/                                 sign-in gate, navigation, chips and meters
+pages_modules/                      pages (thin: call services, render)
+services/                           business logic; every function checks permissions
+core/                               database, models, auth, storage, questionnaire, logging safety
+content/                            questionnaire, rubric, gap rules, sources, requirements,
+                                    clauses, actions, KPIs (YAML)
+exporters/                          DOCX (real footnotes), PDF, Markdown, XLSX
+migrations/                         Alembic migrations (RLS on Postgres)
+scripts/                            migrate, sample Testland package, app smoke test
+data/                               seed CSVs (sourced; unknown = NULL), framework texts, GeoJSON
+tests/                              pytest suite, golden package
 ```
 
-## Screenshots
-_(Add screenshots of the Toolkit Home, Guided Workflow, Readiness Assessment, and
-the exported package here.)_
+## Data authenticity
 
-## Before publishing
-1. Replace the text in `core/framework_content.py` with the exact wording of your
-   framework PDF (keep the section keys — the tools rely on them).
-2. Fill the `NULL` volatile fields and remaining forest/SDG rows from the official
-   portals named in `data/methodology.md`.
-3. Add an authoritative `data/geojson/india_states.geojson`.
+Seed data carry a source for every value; unknown values are NULL (see
+`data/methodology.md`). Test fixtures use only *Testland (fictional)* and `@example.org`
+addresses. The repository contains no secrets: keys live in Streamlit secrets, `.env`
+(git-ignored) or GitHub Actions secrets.

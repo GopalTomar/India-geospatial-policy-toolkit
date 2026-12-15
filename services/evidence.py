@@ -10,7 +10,7 @@ import config
 from core import questionnaire as Q
 from core import storage
 from core.database import session_scope
-from core.models import Assessment, Evidence, Response, utcnow
+from core.models import Assessment, Evidence, Response, utcnow, utctoday
 from services import audit, authz, telemetry
 
 EVIDENCE_TYPES = (
@@ -63,7 +63,8 @@ def add_evidence(actor, assessment_id: int, item_id: str, evidence_type: str,
     page_clause = _clean(page_clause, "Page/clause", 200)
     excerpt = _clean(excerpt, "Excerpt", EXCERPT_MAX)
     url = _check_url(_clean(url, "URL", 1000))
-    if instrument_date and instrument_date > date.today():
+    # one day of leeway: "today" in India can be tomorrow in UTC until 05:30 IST
+    if instrument_date and instrument_date > utctoday() + timedelta(days=1):
         raise EvidenceError("The instrument date cannot be in the future.")
     checked = None
     if upload is not None:
@@ -97,7 +98,7 @@ def add_evidence(actor, assessment_id: int, item_id: str, evidence_type: str,
             mime=checked.mime if checked else None, size_bytes=checked.size if checked else None,
             page_clause=page_clause, excerpt=excerpt, status=status, confidence=confidence,
             submitted_by=actor.user_id,
-            review_by=date.today() + timedelta(days=REVIEW_PERIOD_DAYS))
+            review_by=utctoday() + timedelta(days=REVIEW_PERIOD_DAYS))
         s.add(ev)
         s.flush()
         audit.record(s, actor.user_id, "add", "evidence", ev.id,
@@ -186,7 +187,7 @@ def confidence_for(evidence_type: str) -> str:
 
 def effective_status(e: dict, today: date | None = None, disputed: bool = False) -> str:
     """Status used everywhere else: returned and expired are computed, not stored."""
-    today = today or date.today()
+    today = today or utctoday()
     if e.get("returned_at"):
         return "returned"
     if disputed:
@@ -223,12 +224,12 @@ def verify(actor, evidence_id: int, review_by: date | None = None) -> dict:
         if not (e.url or e.file_key):
             raise EvidenceError("Self-declared evidence has no document or link to check. "
                                 "Return it to ask for one, or leave it as self-declared.")
-        if review_by is not None and review_by <= date.today():
+        if review_by is not None and review_by <= utctoday():
             raise EvidenceError("The review date must be in the future.")
         old = {"status": e.status, "confidence": e.confidence}
         e.status, e.confidence = "verified", confidence_for(e.evidence_type)
         e.verified_by, e.verified_at = actor.user_id, utcnow()
-        e.review_by = review_by or date.today() + timedelta(days=REVIEW_PERIOD_DAYS)
+        e.review_by = review_by or utctoday() + timedelta(days=REVIEW_PERIOD_DAYS)
         audit.record(s, actor.user_id, "verify", "evidence", e.id, field="status", old=old,
                      new={"status": e.status, "confidence": e.confidence})
         result, state_code, item_id, aid = _as_dict(e), a.state_code, e.item_id, a.id

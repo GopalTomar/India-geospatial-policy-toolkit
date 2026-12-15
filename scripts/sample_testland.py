@@ -49,9 +49,10 @@ def build(out: Path, workdir: Path) -> None:
 
     config.get_settings.cache_clear() if hasattr(config.get_settings, "cache_clear") else None
     from core import models
-    tick = iter(range(10**9))
-    start = FIXED_TIME - timedelta(hours=3)
-    models.set_clock(lambda: start + timedelta(seconds=next(tick)))   # reproducible times
+    # A fixed instant for every timestamp, so the sample (and the golden test built on it)
+    # does not depend on the wall clock or on how often the code reads it.
+    stamp = FIXED_TIME - timedelta(hours=3)
+    models.set_clock(lambda: stamp)
     database.init_engine()
     database.migrate()
     storage.set_store(storage.LocalStorage(workdir / "store"))
@@ -182,7 +183,7 @@ def build(out: Path, workdir: Path) -> None:
     ans("6.7", "No")
     ans("6.8", ["Citizen-facing services", "Disaster risk management"])
 
-    E.verify(rev, ev23, review_by=date.today() + timedelta(days=365))
+    E.verify(rev, ev23, review_by=FIXED_TIME.date() + timedelta(days=365))
     for g in G.current_gaps(rep, aid):
         if g.needs_decision:
             keep = g.code not in ("G5.4", "G6.7", "G1.7")

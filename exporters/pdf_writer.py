@@ -83,7 +83,9 @@ def render(doc: Document, generated_at: datetime | None = None) -> bytes:
             t = RLTable(data, colWidths=col, repeatRows=1)
             t.setStyle(TableStyle([("GRID", (0, 0), (-1, -1), 0.25, colors.grey),
                                    ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#EEEEEE")),
-                                   ("VALIGN", (0, 0), (-1, -1), "TOP")]))
+                                   ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                                   ("LEFTPADDING", (0, 0), (-1, -1), 3),
+                                   ("RIGHTPADDING", (0, 0), (-1, -1), 3)]))
             story += [t, Spacer(1, 4 * mm)]
     if notes:
         story.append(Paragraph("Notes", hstyles[1]))

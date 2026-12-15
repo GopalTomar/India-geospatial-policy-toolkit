@@ -24,7 +24,9 @@ FIXED_TIME = datetime(2026, 12, 15, 12, 0, tzinfo=UTC)
 
 
 def _tiny_pdf(text: str) -> bytes:
+    from reportlab import rl_config
     from reportlab.pdfgen import canvas
+    rl_config.invariant = 1          # same bytes every run, so the content hash is stable
     buf = io.BytesIO()
     c = canvas.Canvas(buf)
     c.drawString(72, 720, text)

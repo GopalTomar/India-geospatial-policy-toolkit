@@ -163,7 +163,7 @@ def assessment_report(pkg) -> Document:
                      ", ".join(d.to_verify) or "—"])
     doc.add(Table(["Dimension", "Claimed", "Evidenced", "Coverage", "Evidence quality",
                    "Status", "Missing answers", "To verify"], rows,
-                  widths=[3, 1, 1, 1, 1, 2, 2, 2]))
+                  widths=[2.4, 1.25, 1.35, 1.25, 1.25, 1.8, 1.5, 1.6]))
     doc.add(Heading(1, "Gaps identified"))
     doc.add(Para("A gap is recorded where an applicable answer shows that a capability or "
                  "arrangement is absent. Whether to address it in this policy is the State's "

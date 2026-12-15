@@ -33,8 +33,8 @@ workstream at a time; `pytest -q` after each; commit and push the branch when gr
 | WS-Q | Security | Done | WS-Q commit | 380 passed, 1 skipped; ruff, bandit (-ll), pip-audit clean |
 | WS-R | Tests and CI | Done | WS-R commit | 385 passed, 1 skipped (Postgres RLS); coverage core+services 88% |
 | WS-S | Docs and deploy | Done | WS-S commit | 386 passed, 1 skipped; CI green incl. Docker image health check |
-| Part 5 | Acceptance scenario | Not started | | |
-| Part 6 | Checks, push, PR | Not started | | |
+| Part 5 | Acceptance scenario | Done (local, 11 of 11 pass; Supabase re-run not done: no credentials) | Part 5 commit | 387 passed, 1 skipped |
+| Part 6 | Checks, push, PR | Done — PR opened, not merged, not deployed | Part 5 commit | ruff, bandit, pip-audit clean; coverage 87.8% |
 
 ## Decisions
 - Commits: author "Gopal Tomar" with the GitHub no-reply address (local git config); no AI attribution lines in commits or the PR.
@@ -180,4 +180,41 @@ workstream at a time; `pytest -q` after each; commit and push the branch when gr
 - **State Benchmarking (evidenced scores only)** — compare States/UTs on evidenced, published-tier scores only.
 
 ## Acceptance results (Part 5)
-_Not run yet._
+
+Run on 16 Dec 2026 with `scripts/acceptance_local.py` (APP_ENV=local, throw-away SQLite,
+local storage, fictional Testland users; AI steps with a fake Groq client, no network). Also
+run in CI by `tests/test_acceptance.py`. UI rendering of every page for every role is
+covered by `scripts/smoke_app.py`.
+
+| Step | Scenario | Result | Evidence |
+|---|---|---|---|
+| 1 | Admin signs in, approves a State representative and a reviewer for TL | PASS | ADMIN_EMAILS user is an approved administrator; session and login recorded; representative and reviewer approved with TL scope |
+| 2 | Representative onboarding (Drafting State policy) | PASS | onboarding_submitted, access_approved, login events; purpose recorded; IP stored as 203.0.113.0 (last octet zeroed); NULL IP and user-agent outside a browser request |
+| 3 | Answer every item with a mix | PASS | all 49 visible items answered (1 hidden by its condition); answered, Do not know and justified Not applicable present; uploaded fictional PDF, documented URL and self-declared answers |
+| 4 | Reviewer verifies two records; one dispute | PASS | 2 verified; representative refused as verifier; one open dispute on 3.5 |
+| 5 | Select gaps; deselect one optional and one binding gap | PASS | 23 decisions; claimed/evidenced scores, coverage, quality and tier identical before and after; deselected binding gap stays "For legal review" |
+| 6 | Preview: citations, placeholders, For legal review, back-links | PASS | every paragraph stating State facts or placeholders links to its question ids; fixed framing paragraphs cite only curated national sources; footnotes and `[DATA REQUIRED …]` present; DRAFT FOR REVIEW label |
+| 7 | Change an answer, change summary, confirm | PASS | dispute resolved; change summary lists 1.6 and the affected clauses, gaps, actions, KPIs, requirements; confirmed as version 2; analyst refused |
+| 8 | Six deliverables, package.json, ZIP | PASS | every DOCX/XLSX/PDF/MD opens; label in each; real Word footnotes; placeholders kept; all KPI targets blank; status/confidence/source_id columns; ZIP checksums verified for 14 files; order-phrase and label scan clean |
+| 9 | Edit an answer: invalidation and banner | PASS | version 2 invalidated ("Answer changed (1.6)"); banner shown |
+| 10 | Admin dashboard | PASS | TL events listed; CSV export; database and storage usage reported; backup ZIP with tables and storage manifest; last backup recorded |
+| 11 | AI off / bad AI answer / budget 0 | PASS | full 15-section draft from templates with AI off; invented numbers rejected by the fact check and logged without text; budget 0 → "AI polishing unavailable today — template text used" |
+
+**Supabase re-run of steps 1–3 and 8: not run.** No credentials were used, as agreed
+(ask before any real Supabase, Brevo or Groq credentials). To do after the owner sets up
+the project (docs/DEPLOYMENT.md).
+
+Found while building the acceptance run: `config.get_settings()` is cached for the
+process, so changed secrets take effect after an app reboot (as DEPLOYMENT.md says).
+
+## Part 6 checks (16 Dec 2026)
+- `.gitignore` covers `.env`, `.streamlit/secrets.toml`, `*.db`, `uploads/`, `storage/`,
+  `backups/`, `.venv/`, `__pycache__/`, coverage files, `local_samples/`, the local spec
+  files (checked with `git check-ignore`); no secret or data file is tracked.
+- Tracked files scanned for email addresses and key-shaped strings: only deliberate fakes
+  on example.org / example.com in tests.
+- `ruff check .` clean; `bandit -ll` no medium/high issues; `pip-audit -r requirements.txt`
+  no known vulnerabilities; `pytest` 387 passed, 1 skipped (Postgres RLS, needs
+  TEST_DATABASE_URL); coverage of core + services 87.8%.
+- CI green on GitHub Actions (checks and Docker image health check).
+- All commits authored by Gopal Tomar (no-reply address); no AI attribution lines.

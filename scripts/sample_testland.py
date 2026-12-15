@@ -34,18 +34,15 @@ def _tiny_pdf(text: str) -> bytes:
     return buf.getvalue()
 
 
-def build(out: Path, workdir: Path) -> None:
+def scenario(workdir: Path):
+    """Set up the fictional users and answer the questionnaire; returns the context."""
     os.environ.update(APP_ENV="local", DEV_AUTH_BYPASS="0", ADMIN_EMAILS="admin@example.org",
                       DATABASE_URL=f"sqlite:///{(workdir / 'sample.db').as_posix()}")
     import config
     from core import database, storage
     from services import assessments as A
-    from services import deliverables as D
     from services import evidence as E
-    from services import gaps as G
-    from services import legal_register as L
     from services import users
-    from services import workflow as W
 
     config.get_settings.cache_clear() if hasattr(config.get_settings, "cache_clear") else None
     from core import models
@@ -182,6 +179,19 @@ def build(out: Path, workdir: Path) -> None:
     ans("6.6", "Pilot use")
     ans("6.7", "No")
     ans("6.8", ["Citizen-facing services", "Disaster risk management"])
+    from types import SimpleNamespace
+    return SimpleNamespace(**{k: v for k, v in locals().items() if k != "SimpleNamespace"})
+
+
+def build(out: Path, workdir: Path) -> None:
+    from services import deliverables as D
+    from services import gaps as G
+    from services import legal_register as L
+    from services import workflow as W
+    ns = scenario(workdir)
+    A, E = ns.A, ns.E
+    models, storage = ns.models, ns.storage
+    act, rep, rev, aid, ev23 = ns.act, ns.rep, ns.rev, ns.aid, ns.ev23
 
     E.verify(rev, ev23, review_by=FIXED_TIME.date() + timedelta(days=365))
     for g in G.current_gaps(rep, aid):

@@ -1,0 +1,20 @@
+section: {number: 12, key: enterprise, title: "Enterprise and partnerships"}
+clauses:
+  - clause_id: ENT-00
+    optional: false
+    aligns_with: [R05]
+    variants:
+      - name: default
+        text:
+          - "The State will work with academic institutions, industry and start-ups to build geospatial skills and services, consistent with the liberalised regime for Indian entities under {guide:source(GUIDE2021)}."
+  - clause_id: ENT-01
+    item: "4.6"
+    gap: G4.6
+    optional: true
+    objective: "Establish formal academic and industry collaboration for geospatial skills."
+    aligns_with: []
+    action_ids: [A-CAP-05]
+    variants:
+      - name: establish
+        text:
+          - "The State will enter into formal collaboration with academic institutions and industry for geospatial skills and research, with stated objectives and review dates."

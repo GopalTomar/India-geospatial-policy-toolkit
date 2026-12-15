@@ -1,0 +1,69 @@
+section: {number: 5, key: institutional, title: "Institutional framework"}
+# Enabling wording only. This chapter may describe what an instrument would need to contain;
+# it never contains operative order language.
+clauses:
+  - clause_id: INST-01
+    item: "1.1"
+    gap: G1.1
+    optional: true
+    objective: "Formally designate a State geospatial nodal agency or cell."
+    aligns_with: [R01]
+    action_ids: [A-INST-01]
+    variants:
+      - name: establish
+        when: '1.1 in ["No agency or cell exists", "Proposed or under establishment"]'
+        text:
+          - "The State Government will designate a State geospatial nodal agency or cell to coordinate geospatial information management across departments."
+          - "The designating instrument would need to set out the agency's functions, reporting line, staffing and budget arrangements. Whether an order or notification is required, and which authority would issue it, is identified in the Implementation Roadmap."
+      - name: formalise
+        text:
+          - "The State Government will formalise the nodal functions currently performed informally by {agency:evidence(1.1)}, by designating a State geospatial nodal agency or cell."
+          - "The designating instrument would need to set out the agency's functions, reporting line, staffing and budget arrangements. Whether an order or notification is required, and which authority would issue it, is identified in the Implementation Roadmap."
+  - clause_id: INST-01S
+    item: "1.1"
+    trigger: '1.1 == "Formally designated agency or cell exists"'
+    optional: false
+    aligns_with: [R01]
+    variants:
+      - name: strengthen
+        text:
+          - "{agency:evidence(1.1)} will continue to serve as the State geospatial nodal agency and will lead the implementation of this policy."
+  - clause_id: INST-02
+    item: "1.2"
+    gap: G1.2
+    optional: true
+    objective: "Assign core coordination, data-management and standards functions to the nodal body."
+    aligns_with: [R01]
+    action_ids: [A-INST-02]
+    variants:
+      - name: strengthen
+        text:
+          - "The functions of the State geospatial nodal agency will include the following, which the assessment records as not yet assigned: {functions:missing(1.2)}."
+  - clause_id: INST-03
+    item: "1.6"
+    gap: G1.6
+    optional: true
+    objective: "Establish a formal interdepartmental coordination mechanism for geospatial information."
+    aligns_with: [R01, R11]
+    action_ids: [A-INST-03]
+    variants:
+      - name: establish
+        when: '1.6 == "None"'
+        text:
+          - "The State Government will establish a formal interdepartmental mechanism to coordinate geospatial data, standards and investment, consistent with the data-governance arrangements in {nfds:source(NFDS2026)}."
+          - "The instrument constituting the mechanism would need to set out its chair, membership, functions, quorum and meeting frequency."
+      - name: formalise
+        text:
+          - "The State Government will formalise the existing informal or ad hoc coordination between departments into a standing interdepartmental mechanism, consistent with the data-governance arrangements in {nfds:source(NFDS2026)}."
+          - "The instrument constituting the mechanism would need to set out its chair, membership, functions, quorum and meeting frequency."
+  - clause_id: INST-04
+    item: "1.7"
+    gap: G1.7
+    optional: true
+    objective: "Provide a route for resolving disagreements between departments."
+    aligns_with: []
+    action_ids: [A-INST-04]
+    variants:
+      - name: establish
+        text:
+          - "Disagreements between departments on geospatial data, standards or priorities will be referred to the interdepartmental coordination mechanism, and an authority to decide unresolved matters will be identified."

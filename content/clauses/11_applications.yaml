@@ -1,0 +1,57 @@
+section: {number: 11, key: applications, title: "Applications, citizen services, inclusion and disaster risk"}
+clauses:
+  - clause_id: APP-01
+    item: "6.1"
+    gap: G6.1
+    optional: true
+    objective: "Use geospatial applications in planning and monitoring, including priority sectors."
+    aligns_with: []
+    action_ids: [A-APP-01, A-APP-02]
+    variants:
+      - name: establish
+        text:
+          - "Departments will use geospatial applications in planning and monitoring, beginning with the priority sectors identified by the State."
+  - clause_id: APP-01R
+    item: "6.2"
+    gap: G6.2
+    optional: true
+    objective: "Develop geospatial applications in sectors that have none."
+    aligns_with: []
+    action_ids: [A-APP-02]
+    variants:
+      - name: establish
+        text:
+          - "Geospatial applications will be developed for the following sectors, which the assessment records as having none: {sectors:rows(6.2)}."
+  - clause_id: APP-02
+    item: "6.4"
+    gap: G6.4
+    optional: true
+    objective: "Provide citizen-facing geospatial services."
+    aligns_with: []
+    action_ids: [A-APP-03]
+    variants:
+      - name: establish
+        text:
+          - "The State will provide citizen-facing geospatial services, giving priority to services that reduce the cost or time of reaching government."
+  - clause_id: APP-03
+    item: "6.5"
+    gap: G6.5
+    optional: true
+    objective: "Make citizen services accessible and inclusive."
+    aligns_with: []
+    action_ids: [A-APP-04]
+    variants:
+      - name: establish
+        text:
+          - "Citizen-facing geospatial services will meet accessibility standards, be available in the State's official languages and work on low-bandwidth connections."
+  - clause_id: APP-04
+    item: "6.6"
+    gap: G6.6
+    optional: true
+    objective: "Use geospatial technologies in disaster risk management."
+    aligns_with: []
+    action_ids: [A-APP-05]
+    variants:
+      - name: establish
+        text:
+          - "Geospatial technologies will be used across disaster risk management, from hazard mapping and early warning to response and recovery, in coordination with the State disaster management authority."

@@ -201,6 +201,10 @@ class Answer:
     value: Any = None
     text: str | None = None
     na_justification: str | None = None
+    # provenance (who reported it and when); not part of the answer's value
+    respondent_id: str | None = field(default=None, compare=False)
+    department: str | None = field(default=None, compare=False)
+    reported_at: Any = field(default=None, compare=False)
 
 
 @dataclass

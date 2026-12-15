@@ -1,0 +1,78 @@
+section: {number: 9, key: sharing_privacy_security, title: "Data sharing, classification, licensing, privacy and security"}
+clauses:
+  - clause_id: SHARE-01
+    item: "5.1"
+    gap: G5.1
+    optional: true
+    objective: "Adopt a framework governing geospatial data sharing and access."
+    aligns_with: [R03, R11]
+    action_ids: [A-SHARE-01]
+    variants:
+      - name: establish
+        text:
+          - "The State will adopt a framework for sharing and accessing geospatial data within and outside government, consistent with {ndsap:source(NDSAP2012)} and {nfds:source(NFDS2026)}."
+  - clause_id: SHARE-01S
+    item: "5.1"
+    trigger: '5.1 not in ["Informal arrangements only", "Under development", "None identified"]'
+    optional: false
+    aligns_with: [R03]
+    variants:
+      - name: strengthen
+        text:
+          - "Geospatial data sharing will continue to be governed by {framework:evidence(5.1)}, which will be reviewed against this policy."
+  - clause_id: SHARE-02
+    item: "5.2"
+    gap: G5.2
+    optional: true
+    objective: "Prescribe access classes, classification criteria and request procedures."
+    aligns_with: [R05, R06, R07]
+    action_ids: [A-SHARE-02]
+    variants:
+      - name: establish
+        text:
+          - "The sharing framework will prescribe the following elements, which the assessment records as not yet in place: {elements:missing(5.2)}."
+          - "Sensitive attributes will be handled according to {guide:source(GUIDE2021)}; data outside that scope will not be made subject to prior approval."
+  - clause_id: SHARE-03
+    item: "5.4"
+    gap: G5.4
+    optional: true
+    objective: "Safeguard geospatial data relating to identifiable individuals."
+    aligns_with: [R09]
+    action_ids: [A-SHARE-04]
+    variants:
+      - name: establish
+        text:
+          - "Where geospatial data relates to identifiable individuals, departments will establish a lawful basis for processing, give notice, handle the rights of individuals and respond to breaches, as required by {dpdp:source(DPDP2023)}."
+  - clause_id: SHARE-04
+    item: "5.5"
+    gap: G5.5
+    optional: true
+    objective: "Put security safeguards in place for sensitive geospatial data."
+    aligns_with: [R06, R10]
+    action_ids: [A-SHARE-05]
+    variants:
+      - name: establish
+        text:
+          - "Sensitive and restricted geospatial data will be protected by assigned security responsibilities and an incident escalation procedure, including reporting under {certin:source(CERTIN2022)}."
+  - clause_id: SHARE-05
+    item: "5.6"
+    gap: G5.6
+    optional: true
+    objective: "State licensing and reuse conditions for published datasets."
+    aligns_with: [R03, R08]
+    action_ids: [A-SHARE-06]
+    variants:
+      - name: establish
+        text:
+          - "Published State geospatial datasets will carry a stated reuse licence, such as {godl:source(GODL2017)} or a State licence with equivalent terms."
+  - clause_id: SHARE-06
+    item: "5.8"
+    gap: G5.8
+    optional: true
+    objective: "Define accountability and remedies for geospatial data and services."
+    aligns_with: [R09]
+    action_ids: [A-SHARE-07]
+    variants:
+      - name: establish
+        text:
+          - "Accountability for errors, breaches and service failures in State geospatial data and services will be defined, with the remedies available to affected users."

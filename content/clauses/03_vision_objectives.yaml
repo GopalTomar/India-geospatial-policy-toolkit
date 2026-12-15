@@ -1,0 +1,18 @@
+section: {number: 3, key: vision_objectives, title: "Vision and objectives"}
+# The builder lists, as objectives, the 'objective' line of every included intervention.
+clauses:
+  - clause_id: VIS-01
+    optional: false
+    aligns_with: [R03]
+    variants:
+      - name: default
+        text:
+          - "The vision of this policy is that geospatial information in {state} is managed as shared public infrastructure: authoritative, current, interoperable and available to those who need it, with appropriate safeguards."
+  - clause_id: VIS-02
+    item: "1.9"
+    optional: false
+    aligns_with: []
+    variants:
+      - name: default
+        text:
+          - "The State's institutional priorities for geospatial development, in the order given in the assessment, are: {priorities:ranked(1.9)}."

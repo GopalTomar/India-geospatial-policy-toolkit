@@ -1,0 +1,29 @@
+# Clause library. STATUS: draft wording, pending Geospatial Programme review.
+# Slots: {state}; {name:evidence(item)} free-text detail of an answer; {name:choice(item)}
+# chosen option(s); {name:missing(item)} options not in place (gap detail); {name:rows(item)}
+# table rows of the selected gap; {name:ranked(item)} ranked priorities; {name:source(ID)}
+# a national source with a footnote. An empty slot renders as [DATA REQUIRED: ...].
+# Inclusion: 'gap' (one code or a list) -> only when the State selects that gap;
+# 'trigger' -> when the condition holds; 'item' alone -> when the item is answered;
+# none -> always. Variants: first whose 'when' (or 'when_mode') holds, else the last.
+section: {number: 1, key: title_preamble, title: "Title, preamble and legal basis"}
+clauses:
+  - clause_id: PRE-01
+    optional: false
+    aligns_with: []
+    variants:
+      - name: revision
+        when_mode: revision
+        text:
+          - "This document is a draft revision of the geospatial policy of {state}. The existing policy is {existing_policy:evidence(1.4)}."
+      - name: new
+        text:
+          - "This document is a draft geospatial policy for {state}. It sets out how the State will govern, produce, share and use geospatial information."
+  - clause_id: PRE-02
+    optional: false
+    aligns_with: [R01, R02, R03, R04]
+    variants:
+      - name: default
+        text:
+          - "This policy is framed within the national policy and regulatory context for geospatial information, including {ngp:source(NGP2022)}, {guide:source(GUIDE2021)} and {ndsap:source(NDSAP2012)}. Other instruments that apply to particular provisions are cited where they arise and listed in the Legal and Regulatory Alignment Register."
+          - "This policy is a statement of intent. It does not itself designate any body, constitute any committee or create legal obligations; where an order or notification may be required, the Implementation Roadmap identifies that requirement and the relevant authority for further consideration."

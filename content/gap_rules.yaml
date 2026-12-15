@@ -63,7 +63,7 @@ items:
     implications: >-
       Without a dedicated budget, the nodal body's work depends on ad hoc allocations
       from other departments.
-    clauses: [FIN-01]
+    clauses: [FIN-02]
     actions: [A-FIN-01]
     requirements: []
     data_request: {department: Finance Department, source: State budget documents (budget head)}
@@ -442,7 +442,7 @@ items:
     rows: {column: status, absent_values: [None, Planned]}
     implications: >-
       Sectors without geospatial applications miss location-based planning and monitoring.
-    clauses: [APP-01]
+    clauses: [APP-01R]
     actions: [A-APP-02]
     requirements: []
     data_request: {department: Sector department, source: Application name, department and URL}

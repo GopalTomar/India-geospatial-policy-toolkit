@@ -21,8 +21,8 @@ workstream at a time; `pytest -q` after each; commit and push the branch when gr
 | WS-F | Evidence verification | Done | WS-F commit | 231 passed, 1 skipped |
 | WS-G | Scoring | Done | WS-G commit | 248 passed, 1 skipped |
 | WS-H | Gaps and selection | Done | WS-H commit | 268 passed, 1 skipped |
-| WS-I | Legal and Regulatory Alignment Register | Not started | | |
-| WS-J | Clause library, policy builder | Not started | | |
+| WS-I | Legal and Regulatory Alignment Register | Done | d3886f7 | 282 passed, 1 skipped |
+| WS-J | Clause library, policy builder | Done | WS-J commit | 291 passed, 1 skipped |
 | WS-K | Implementation Roadmap | Not started | | |
 | WS-L | Review workflow | Not started | | |
 | WS-M | Six deliverables | Not started | | |
@@ -112,6 +112,12 @@ workstream at a time; `pytest -q` after each; commit and push the branch when gr
 - WS-I: a reviewer confirms the proposal, or sets Aligned / Partially aligned with a reason (Aligned needs quoted State text), Conflicting (both texts quoted) or Not applicable (reason). Not addressed and Insufficient evidence are engine-only. When inputs later change the proposal, an earlier confirmation of an engine status is cleared and flagged for review again; reviewer-only statuses are kept. Each change is audited and invalidates confirmed versions.
 - WS-I: "For legal review" = binding requirements (R05, R06, R09, R10) not confirmed Aligned or Not applicable, plus any Conflicting row. "Unresolved" = unconfirmed rows plus Conflicting and Insufficient evidence. The disclaimer is the design document's sentence. Sources older than 180 days (checked_on) are listed as a warning on the page; the export warning is wired in WS-M.
 - WS-I: sources and requirements are upserted into their tables from the YAML on each register read (idempotent), so the alignment foreign key always resolves.
+
+- WS-J: clause library in content/clauses/01–15 (52 clauses; "draft wording, pending Geospatial Programme review"). Wording is enabling policy language ("The State Government will …"); the institutional chapter says what a designating or constituting instrument "would need to set out" and refers order requirements to the roadmap. The loader runs the text guards on every template and checks every slot, item, source and requirement id; every gap rule's clause links back to its gap.
+- WS-J: gap interventions are all optional: included only when the State selected the gap; not-selected and awaiting-decision gaps are excluded (awaiting ones listed as outstanding). Structural clauses (title, legal basis, principles, financing note, implementation, annexures) are always present; "strengthen" clauses appear when an arrangement already exists. Empty sections say why they are empty.
+- WS-J: rendering by status — findings (one per included gap) carry a lead-in ("As reported by <department> on <date> (not yet documented), …" / "According to <document>, dated <date>, …"); a fact inside a provision carries the same attribution in brackets right after it; verified facts get a footnote (title, issuer, date, page/clause, URL or file SHA-256). National sources cited in clauses get footnotes from sources.yaml with their checked-on date. The department is the one recorded on the response, else the respondent's organisation from onboarding, else "the State respondent".
+- WS-J: a blank "give …" detail renders as [DATA REQUIRED: <item> <slot> – <department> – <source>] and adds a Data Request row "Detail required for the policy: <slot>"; a disputed item renders [RESOLUTION REQUIRED: …]; an item answered "Do not know" puts a placeholder paragraph in its section. Financing never states amounts (no amount is collected).
+- WS-J: answers now carry provenance (respondent, department, reported_at) without affecting equality, so scores and answer comparisons are unchanged. Definitions list the questionnaire glossary terms that appear in the draft. The draft text is checked by services/textguards.py (operative-order phrases and forbidden labels) before it is returned. The preview page is built in WS-L.
 
 ## Open questions
 - Privacy notice: contact address for deletion requests, retention period confirmation, and data-location requirements (Takshashila to provide).

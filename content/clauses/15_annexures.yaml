@@ -1,0 +1,11 @@
+section: {number: 15, key: annexures, title: "Annexures"}
+clauses:
+  - clause_id: ANX-01
+    optional: false
+    aligns_with: []
+    variants:
+      - name: default
+        text:
+          - "Annex A, Data Request list: every item of information still required to complete this policy, with the department and official source to consult."
+          - "Annex B, Legal and Regulatory Alignment Register: issued as a separate deliverable."
+          - "Annex C, Evidence ledger: issued with the Evidence and Consultation Annex."

@@ -126,7 +126,9 @@ def build_answer_set(responses: list[Response],
         if len(_distinct(rs)) > 1:
             r = _valid_resolution(last_resolved.get((item_id, row_key)), rs)
         ans = Q.Answer("disputed") if r is None else \
-            Q.Answer(r.answer_state, r.value, r.text_note, r.na_justification)
+            Q.Answer(r.answer_state, r.value, r.text_note, r.na_justification,
+                     respondent_id=r.respondent_id, department=r.department,
+                     reported_at=r.updated_at)
         if item.is_table:
             aset.rows.setdefault(item_id, {})[row_key] = ans
         else:

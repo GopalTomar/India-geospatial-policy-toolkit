@@ -1,0 +1,32 @@
+section: {number: 14, key: implementation_monitoring, title: "Implementation, monitoring, review and sunset"}
+clauses:
+  - clause_id: IMP-00
+    optional: false
+    aligns_with: []
+    variants:
+      - name: default
+        text:
+          - "The actions that give effect to this policy, their owners, dependencies, indicative timelines and indicators are set out in the Implementation Roadmap. Targets for each indicator are for the State to set."
+          - "This policy will be reviewed periodically by the body responsible for its implementation. The review interval, and whether the policy lapses or is renewed at review, are for the State to decide."
+  - clause_id: MON-01
+    item: "5.3"
+    gap: G5.3
+    optional: true
+    objective: "Implement the documented data-sharing framework."
+    aligns_with: []
+    action_ids: [A-SHARE-03]
+    variants:
+      - name: establish
+        text:
+          - "The documented data-sharing framework will be put into practice, and its implementation reviewed and reported."
+  - clause_id: MON-02
+    item: "6.7"
+    gap: G6.7
+    optional: true
+    objective: "Measure and publish the outcomes of geospatial applications."
+    aligns_with: []
+    action_ids: [A-MON-01]
+    variants:
+      - name: establish
+        text:
+          - "The outcomes of geospatial applications will be measured against defined indicators and the findings published."

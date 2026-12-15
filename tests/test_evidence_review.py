@@ -147,3 +147,24 @@ def test_table_row_dispute(people):
     rows = A.answer_set(people["rev"], aid).rows["1.8"]
     assert rows["security"].state == "disputed" and rows["quality_assurance"].state == "answered"
     assert A.disputed_items(aid) == {("1.8", "security")}
+
+
+def test_dispute_resolution_does_not_depend_on_clock_resolution(people, monkeypatch):
+    """A change saved in the same clock tick as the resolution must still reopen it."""
+    from datetime import UTC, datetime
+
+    from services import assessments as svc
+    frozen = datetime(2026, 12, 15, 12, 0, tzinfo=UTC)
+    monkeypatch.setattr(svc, "utcnow", lambda: frozen)
+    aid = A.create_assessment(people["ana"], "TL")
+    r1 = A.save_answer(people["rep"], aid, "1.6", "answered", "Informal or ad hoc")
+    A.save_answer(people["rep2"], aid, "1.6", "answered", "Formal statewide mechanism")
+    d = A.list_disputes(people["rev"], aid)[0]
+    A.resolve_dispute(people["rev"], d["id"], r1, "Minutes seen (fictional).")
+    # an identical re-save keeps the resolution
+    A.save_answer(people["rep"], aid, "1.6", "answered", "Informal or ad hoc")
+    assert A.answer_set(people["rev"], aid).answers["1.6"].value == "Informal or ad hoc"
+    # a real change at the same instant reopens it
+    A.save_answer(people["rep2"], aid, "1.6", "answered", "Formal, between selected departments")
+    assert A.answer_set(people["rev"], aid).answers["1.6"].state == "disputed"
+    assert len(A.list_disputes(people["rev"], aid)) == 1

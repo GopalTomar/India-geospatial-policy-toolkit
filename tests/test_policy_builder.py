@@ -131,7 +131,8 @@ def test_selection_drives_inclusion():
     assert not para(d, "INST-01") and not para(d, "INST-01", "finding")
     assert para(d, "INST-03")
     objectives = [p.text for p in d.paragraphs() if p.kind == "objective"]
-    assert "Formally designate a State geospatial nodal agency or cell." not in objectives
+    assert not any("designate a State geospatial nodal agency" in o for o in objectives)
+    assert any(o.startswith("(a) establish a formal interdepartmental") for o in objectives)
     # awaiting decision: excluded and listed as outstanding
     inp, _ = scenario()
     for g in inp.gaps:

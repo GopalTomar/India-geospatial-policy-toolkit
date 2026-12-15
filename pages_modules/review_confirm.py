@@ -6,6 +6,7 @@ import streamlit as st
 from core import questionnaire as Q
 from core import toolkit
 from services import authz
+from services import deliverables as D
 from services import workflow as W
 from ui import context
 from ui.format import md
@@ -151,17 +152,66 @@ def _stage_confirm(actor, aid, st_):
                    "policy”.")
 
 
+MIME = {"docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "pdf": "application/pdf", "md": "text/markdown", "json": "application/json",
+        "txt": "text/plain", "zip": "application/zip"}
+
+
+def _record(actor, aid, pf, name):
+    D.record_download(actor, aid, pf, name)
+
+
 def _stage_download(actor, aid):
     vs = W.versions(actor, aid)
-    if not vs:
-        st.info("Deliverables are generated from a confirmed version. Confirm first.")
+    valid = [v for v in vs if v.valid]
+    if vs:
+        st.dataframe([{"Version": v.version_no, "Confirmed": f"{v.confirmed_at:%d %b %Y %H:%M}",
+                       "Status": "Valid" if v.valid else f"Invalidated: {v.invalidated_reason}",
+                       "Content hash": v.content_hash[:16] + "…"} for v in vs],
+                     hide_index=True, width="stretch")
+    options = []
+    if valid:
+        options.append(f"Confirmed version {valid[0].version_no} (FINAL DRAFT)")
+    options.append("Current preview (DRAFT FOR REVIEW)")
+    choice = st.radio("Generate from", options, key=f"dl_src_{aid}")
+    source = "confirmed" if choice.startswith("Confirmed") else "preview"
+    if source == "preview":
+        st.caption("A preview is not confirmed. Every file is labelled DRAFT FOR REVIEW.")
+    else:
+        st.caption("Confirmed versions are kept unchanged. Files are labelled “FINAL DRAFT — "
+                   "not an approved policy”.")
+    cache_key = f"pkg_{aid}_{source}"
+    if st.button("Prepare the six deliverables", key=f"dl_go_{aid}", type="primary"):
+        try:
+            with st.spinner("Generating the package…"):
+                st.session_state[cache_key] = D.generate(actor, aid, source)
+        except (W.WorkflowError, authz.PermissionDenied) as exc:
+            st.error(str(exc))
+            return
+    pf = st.session_state.get(cache_key)
+    if pf is None:
+        st.info("Files are generated on request and are not stored; only their checksums are "
+                "kept.")
         return
-    st.dataframe([{"Version": v.version_no, "Confirmed": f"{v.confirmed_at:%d %b %Y %H:%M}",
-                   "Status": "Valid" if v.valid else f"Invalidated: {v.invalidated_reason}",
-                   "Content hash": v.content_hash[:16] + "…"} for v in vs],
-                 hide_index=True, width="stretch")
-    st.caption("Confirmed versions are kept unchanged. The six deliverables, including the "
-               "editable Word document, are generated from the latest valid version.")
+    for w in pf.warnings:
+        st.warning(w)
+    st.download_button(f"Download everything ({pf.zip_name})", pf.zip_bytes, pf.zip_name,
+                       MIME["zip"], key=f"dl_zip_{aid}", type="primary",
+                       on_click=_record, args=(actor, aid, pf, pf.zip_name))
+    for n, (key, title, exts) in enumerate(D.DELIVERABLES, 1):
+        cols = st.columns([3] + [1] * len(exts))
+        cols[0].markdown(f"**{n}. {md(title)}**")
+        for c, ext in zip(cols[1:], exts, strict=True):
+            name = f"{pf.state_code}_{n}_{title.replace(' ', '_')}.{ext}"
+            c.download_button(ext.upper(), pf.files[name], name, MIME[ext],
+                              key=f"dl_{aid}_{name}", on_click=_record,
+                              args=(actor, aid, pf, name))
+    cols = st.columns(2)
+    for c, name in zip(cols, ("package.json", "MANIFEST.txt"), strict=True):
+        c.download_button(name, pf.files[name], name, MIME[name.rsplit(".", 1)[1]],
+                          key=f"dl_{aid}_{name}", on_click=_record, args=(actor, aid, pf, name))
+    st.caption(f"Content hash {pf.content_hash}. Generated {pf.generated_at:%d %b %Y %H:%M} UTC.")
 
 
 def render():

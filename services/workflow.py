@@ -124,6 +124,8 @@ def snapshot(inp, legal_saved: dict, as_of: date) -> dict:
         "evidence": [{k: _iso(e.get(k)) for k in _EV_KEYS} for e in inp.evidence],
         "gaps": [asdict(g) for g in inp.gaps],
         "organisations": dict(sorted(inp.organisations.items())),
+        "disputes": inp.disputes,
+        "comments": inp.comments,
         "legal": {rid: {k: _iso(v) for k, v in d.items()} for rid, d in legal_saved.items()},
         "versions": {"questionnaire": q.version, "rubric": S.rubric().version,
                      "gap_rules": G.rules().version, "clauses": C.LIBRARY_STATUS,
@@ -146,7 +148,8 @@ def inputs_from_snapshot(snap: dict):
         evs.append(e)
     gaps = [G.GapResult(**g) for g in snap["gaps"]]
     return P.Inputs(snap["state_code"], snap["state_name"], snap["mode"], answers, evs, gaps,
-                    dict(snap["organisations"]))
+                    dict(snap["organisations"]), list(snap.get("disputes", [])),
+                    list(snap.get("comments", [])))
 
 
 def _legal_from(snap: dict) -> dict:
@@ -219,6 +222,8 @@ def digest(pkg: Package) -> dict:
         "register": [(r.requirement.id, r.display_status, r.confirmed, r.reason,
                       r.quoted_state_text, r.quoted_national_text) for r in pkg.register.rows],
         "gaps": [(g.code, g.status, g.selected, g.selection_note) for g in pkg.inputs.gaps],
+        "disputes": pkg.inputs.disputes,
+        "comments": pkg.inputs.comments,
     }
 
 

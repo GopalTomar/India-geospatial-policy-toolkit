@@ -82,6 +82,12 @@ def load_rules(path: Path | str = RULES_FILE) -> GapRules:
         for k in ("title", "implications", "clauses", "actions", "data_request"):
             if not rule.get(k):
                 raise ValueError(f"{item_id}: {k} is required")
+    for item_id, rule in [*raw["items"].items(), *raw.get("no_gap_items", {}).items(),
+                          ("default", {"data_request": raw["default_data_request"]})]:
+        dr = rule.get("data_request") or {}
+        if set(dr) != {"department", "source"} or not all(dr.values()):
+            raise ValueError(f"{item_id}: data_request needs exactly a department and a "
+                             "source (quote values that contain commas)")
     return GapRules(raw["rules_version"], raw["status"], raw["items"],
                     raw["default_data_request"], raw.get("no_gap_items", {}))
 

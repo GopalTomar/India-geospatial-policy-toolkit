@@ -1,6 +1,7 @@
 """Assessments and questionnaire answers (service layer: every call is authorised)."""
 from __future__ import annotations
 
+import hashlib
 import secrets
 from dataclasses import dataclass
 from datetime import datetime
@@ -94,14 +95,23 @@ def _disputes(s, assessment_id: int) -> list[Dispute]:
                           .order_by(Dispute.id)).all())
 
 
+def _fingerprint(rs: list[Response]) -> str:
+    """The disputed answers as they stand: who answered, and what."""
+    parts = sorted(f"{r.id}|{r.answer_state}|{r.value!r}" for r in rs)
+    return hashlib.sha256("\n".join(parts).encode("utf-8")).hexdigest()
+
+
 def _valid_resolution(d: Dispute | None, rs: list[Response]) -> Response | None:
-    """A reviewer's resolution holds until any respondent changes their answer again."""
+    """A reviewer's resolution holds until any respondent changes their answer again
+    (or a new respondent answers)."""
     if d is None or d.status != "resolved" or d.resolution_response_id is None:
         return None
     chosen = next((r for r in rs if r.id == d.resolution_response_id), None)
     if chosen is None:
         return None
-    latest = max(_aware(r.updated_at) for r in rs)
+    if d.resolution_fingerprint:
+        return chosen if d.resolution_fingerprint == _fingerprint(rs) else None
+    latest = max(_aware(r.updated_at) for r in rs)       # resolutions made before 0005
     return chosen if latest <= _aware(d.resolved_at) else None
 
 
@@ -338,7 +348,11 @@ def resolve_dispute(actor, dispute_id: int, response_id: int, note: str) -> None
             raise ValueError("This dispute is already closed.")
         if response_id not in (d.response_ids or []):
             raise ValueError("Choose one of the disputed answers.")
+        rs = list(s.scalars(select(Response).where(
+            Response.assessment_id == d.assessment_id, Response.item_id == d.item_id,
+            Response.row_key == (d.row_key or ""))).all())
         d.status, d.resolution_response_id = "resolved", response_id
+        d.resolution_fingerprint = _fingerprint(rs)
         d.resolved_by, d.resolved_at, d.note = actor.user_id, utcnow(), note
         audit.record(s, actor.user_id, "resolve", "dispute", d.id,
                      field=f"{d.item_id}{'/' + d.row_key if d.row_key else ''}",

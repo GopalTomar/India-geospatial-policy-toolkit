@@ -42,7 +42,7 @@ items:
     actions: [A-INST-01]
     requirements: [R01]
     data_request: {department: Department responsible for IT / e-governance or science and technology,
-                   source: Establishing instrument (Act, Government Order or notification)}
+                   source: "Establishing instrument (Act, Government Order or notification)"}
   "1.2":
     code: G1.2
     title: Core coordination, data or standards functions not assigned to the nodal body
@@ -209,7 +209,7 @@ items:
     actions: [A-TECH-02]
     requirements: [R10]
     data_request: {department: IT department or platform operator,
-                   source: Maintenance contract, backup and recovery test records}
+                   source: "Maintenance contract, backup and recovery test records"}
   "3.4":
     code: G3.4
     title: No integration between departmental platforms
@@ -339,7 +339,7 @@ items:
     actions: [A-SHARE-01]
     requirements: [R03, R11]
     data_request: {department: Nodal geospatial agency or IT department,
-                   source: Title, year and legal basis of the framework}
+                   source: "Title, year and legal basis of the framework"}
   "5.2":
     code: G5.2
     title: Access and classification arrangements not prescribed
@@ -445,7 +445,7 @@ items:
     clauses: [APP-01R]
     actions: [A-APP-02]
     requirements: []
-    data_request: {department: Sector department, source: Application name, department and URL}
+    data_request: {department: Sector department, source: "Application name, department and URL"}
   "6.4":
     code: G6.4
     title: No citizen-facing geospatial services
@@ -498,5 +498,5 @@ default_data_request: {department: Nodal geospatial agency or cell,
                        source: Departmental records for this question}
 no_gap_items:
   "1.4": {data_request: {department: Department responsible for IT / e-governance or science and technology,
-                         source: The policy document (name, year, legal status)}}
+                         source: "The policy document (name, year, legal status)"}}
   "4.2": {data_request: {department: Each listed department, source: Sanctioned-post statement}}

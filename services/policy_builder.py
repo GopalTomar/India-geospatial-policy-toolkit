@@ -106,6 +106,8 @@ class Inputs:
     evidence: list[dict]
     gaps: list[G.GapResult]
     organisations: dict[str, str | None]       # respondent_id → organisation (onboarding)
+    disputes: list[dict] = field(default_factory=list)   # open disputes with both positions
+    comments: list[dict] = field(default_factory=list)   # consultation comments
 
 
 # ---------------------------------------------------------------------------
@@ -428,9 +430,13 @@ class _Builder:
         if objectives:
             sec.paragraphs.append(Paragraph("", "The objectives of this policy are to:",
                                             "objective"))
-            for cid, obj in objectives:
+            letters = "abcdefghijklmnopqrstuvwxyz"
+            for n, (cid, obj) in enumerate(objectives):
                 clause = C.library().clauses[cid]
-                sec.paragraphs.append(Paragraph("", obj, "objective", cid, None,
+                tag = letters[n] if n < 26 else str(n + 1)
+                end = "." if n == len(objectives) - 1 else ";"
+                text = f"({tag}) {obj[0].lower()}{obj[1:].rstrip('.')}{end}"
+                sec.paragraphs.append(Paragraph("", text, "objective", cid, None,
                                                 [clause.item] if clause.item else []))
         else:
             sec.paragraphs.append(Paragraph(
@@ -482,8 +488,40 @@ def load_inputs(assessment_id: int) -> Inputs:
     with session_scope() as s:
         orgs = {u.id: u.organisation for u in s.scalars(select(User).where(User.id.in_(ids)))} \
             if ids else {}
+        disputes, comments = _disputes_and_comments(s, assessment_id)
     return Inputs(state_code, states.state_name(state_code) or state_code, mode or "new",
-                  answers, evs, gaps, orgs)
+                  answers, evs, gaps, orgs, disputes, comments)
+
+
+def _disputes_and_comments(s, assessment_id: int) -> tuple[list[dict], list[dict]]:
+    """Open disputes with every position (department or organisation, never a name) and
+    consultation comments, for the Assessment Report and the annex."""
+    from core.models import ConsultationComment, Dispute, Response
+    users = {u.id: u for u in s.scalars(select(User))}
+    disputes = []
+    for d in s.scalars(select(Dispute).where(Dispute.assessment_id == assessment_id,
+                                             Dispute.status == "open").order_by(Dispute.id)):
+        positions = []
+        for rid in d.response_ids or []:
+            r = s.get(Response, rid)
+            if r is None:
+                continue
+            u = users.get(r.respondent_id)
+            positions.append({"reported_by": r.department or (u.organisation if u else None),
+                              "state": r.answer_state, "value": r.value, "text": r.text_note,
+                              "reported_on": r.updated_at.date().isoformat()
+                              if r.updated_at else None})
+        disputes.append({"item_id": d.item_id, "row_key": d.row_key or "",
+                         "positions": positions})
+    comments = []
+    for c in s.scalars(select(ConsultationComment).where(
+            ConsultationComment.assessment_id == assessment_id).order_by(ConsultationComment.id)):
+        u = users.get(c.author_id or "")
+        comments.append({"id": c.id, "target": c.target, "body": c.body,
+                         "response": c.response,
+                         "from": (u.organisation if u else None),
+                         "date": c.created_at.date().isoformat() if c.created_at else None})
+    return disputes, comments
 
 
 def build_policy(actor, assessment_id: int) -> PolicyDraft:

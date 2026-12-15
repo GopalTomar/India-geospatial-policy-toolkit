@@ -15,4 +15,4 @@ clauses:
     variants:
       - name: default
         text:
-          - "The State's institutional priorities for geospatial development, in the order given in the assessment, are: {priorities:ranked(1.9)}."
+          - "The main barriers to a State geospatial policy or institutional arrangement, in the order given by the State, are: {barriers:ranked(1.9)}. This policy is designed with these barriers in view."

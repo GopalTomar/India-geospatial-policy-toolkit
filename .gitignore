@@ -36,3 +36,6 @@ htmlcov/
 docs/specs/*.docx
 docs/specs/confirmed_decisions.md
 docs/specs/design_document.md
+
+# Locally generated sample packages (never committed)
+local_samples/

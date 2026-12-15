@@ -13,6 +13,12 @@
 - Rubric-driven scoring (`content/rubric_v1.yaml`, pending Geospatial Programme review):
   claimed and evidenced scores, coverage and evidence quality per dimension; a tier is
   published only on the evidenced composite when every dimension meets the thresholds.
+- Gap identification and selection, Data Request list, Legal and Regulatory Alignment
+  Register, clause library and deterministic policy builder, implementation roadmap, and the
+  review-and-confirm workflow with invalidation.
+- The six deliverables (Assessment Report, Draft Policy, Legal Register, Data and
+  Institutional Register, Roadmap, Evidence and Consultation Annex) in DOCX/PDF/MD/XLSX, with
+  package.json and a ZIP manifest of SHA-256 checksums.
 
 ### Removed
 - The v1 24-question self-rated readiness assessment (`READINESS_QUESTIONS`) and its
@@ -27,3 +33,5 @@
   evidenced scores only.
 - The user-pasted AI key; AI polishing uses a server-side key only.
 - v1 self-assessments stored locally are not migrated (they were self-rated).
+- The v1 Markdown/DOCX/PDF exporters (`exporters/*_exporter.py`), replaced by the
+  deliverable writers.

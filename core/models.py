@@ -444,6 +444,22 @@ class LlmCall(Base):
     __table_args__ = (Index("ix_llm_calls_at", "at"),)
 
 
+class PolishedSection(Base):
+    """AI-polished wording a State user accepted for one policy section. It applies only
+    while the section's template text is unchanged (source_hash)."""
+    __tablename__ = "polished_sections"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    assessment_id: Mapped[int] = mapped_column(
+        ForeignKey("assessments.id", ondelete="CASCADE"), index=True)
+    section_number: Mapped[int] = mapped_column(Integer)
+    source_hash: Mapped[str] = mapped_column(String(64))
+    paragraphs: Mapped[list[Any]] = mapped_column(JSON, default=list)
+    model: Mapped[str | None] = mapped_column(String(100))
+    accepted_by: Mapped[str | None] = mapped_column(String(64))
+    accepted_at: Mapped[datetime] = _ts()
+    __table_args__ = (UniqueConstraint("assessment_id", "section_number"),)
+
+
 class LlmCache(Base):
     __tablename__ = "llm_cache"
     input_hash: Mapped[str] = mapped_column(String(64), primary_key=True)

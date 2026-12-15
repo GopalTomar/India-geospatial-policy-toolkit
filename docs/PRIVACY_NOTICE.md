@@ -52,9 +52,12 @@ for it to be deleted.
   to their role. They cannot see other States' assessments.
 - Service providers that host the toolkit process data on Takshashila's behalf:
   Supabase (database, file storage and sign-in), Brevo (sending sign-in code
-  emails) and Streamlit Community Cloud (hosting the application). Optional AI
-  wording assistance sends only draft policy text to Groq, never your account
-  details. [Takshashila to confirm the list and any data-location requirements.]
+  emails) and Streamlit Community Cloud (hosting the application). When the
+  optional AI features are switched on, Groq receives only the draft policy section
+  being polished, or a Copilot question together with the framework passages
+  retrieved for it — never your account details. Do not type personal data into
+  Copilot questions. The toolkit logs that an AI request was made (who, when, model,
+  token counts), not its text. [Takshashila to confirm the list and any data-location requirements.]
 
 ## 5. Your choices and deletion requests
 - You may ask for your personal data to be deleted or anonymised. An administrator

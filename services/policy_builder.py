@@ -11,6 +11,8 @@ Nothing is generated that the clause library or the evidence does not already ho
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import re
 from dataclasses import dataclass, field
 from datetime import date, datetime
@@ -22,7 +24,7 @@ from core import conditions as cond
 from core import content
 from core import questionnaire as Q
 from core.database import session_scope
-from core.models import Assessment, User
+from core.models import Assessment, PolishedSection, User
 from services import authz, textguards
 from services import data_requests as DR
 from services import gaps as G
@@ -51,6 +53,7 @@ class Paragraph:
     item_ids: list[str] = field(default_factory=list)
     footnote_ids: list[int] = field(default_factory=list)
     placeholders: list[str] = field(default_factory=list)
+    polished: bool = False     # wording polished by AI and accepted by the State (fact-checked)
 
 
 @dataclass
@@ -108,6 +111,22 @@ class Inputs:
     organisations: dict[str, str | None]       # respondent_id → organisation (onboarding)
     disputes: list[dict] = field(default_factory=list)   # open disputes with both positions
     comments: list[dict] = field(default_factory=list)   # consultation comments
+    polish: dict[int, dict] = field(default_factory=dict)  # section → accepted AI wording
+
+
+# Only provisions may be polished: findings quote evidence, definitions quote the glossary,
+# objectives carry list lettering, placeholders are locked.
+POLISHABLE_KINDS = ("provision",)
+
+
+def polishable(section) -> list:
+    return [p for p in section.paragraphs if p.kind in POLISHABLE_KINDS]
+
+
+def section_source_hash(section) -> str:
+    """Identifies a section's template wording; accepted polish applies only while it holds."""
+    raw = json.dumps([p.text for p in polishable(section)], ensure_ascii=False)
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
 
 # ---------------------------------------------------------------------------
@@ -344,6 +363,9 @@ class _Builder:
         text = lead + body if lead else body
         return f"Finding (question {item}): {text[0].lower() + text[1:]}", fns
 
+    def _apply_polish(self, sections) -> None:
+        _apply_polish_to(sections, self.inp.polish or {})
+
     def build(self) -> PolicyDraft:
         lib = C.library()
         sections: list[Section] = []
@@ -413,6 +435,7 @@ class _Builder:
             sections.append(out)
         self._objectives(sections, objectives)
         self._definitions(sections)
+        self._apply_polish(sections)
         for s in sections:
             for n, p in enumerate(s.paragraphs, 1):
                 p.number = f"{s.number}.{n}"
@@ -454,6 +477,19 @@ class _Builder:
                                                 "definition"))
 
 
+def _apply_polish_to(sections, polish: dict) -> None:
+    for s in sections:
+        pol = polish.get(s.number) or polish.get(str(s.number))
+        if not pol:
+            continue
+        targets = polishable(s)
+        texts = pol.get("paragraphs") or []
+        if pol.get("source_hash") != section_source_hash(s) or len(texts) != len(targets):
+            continue          # the template changed since the polish was accepted
+        for p, t in zip(targets, texts, strict=True):
+            p.text, p.polished = t, True
+
+
 def build(inp: Inputs) -> PolicyDraft:
     """Pure function: the same inputs always give the same draft."""
     return _Builder(inp).build()
@@ -489,8 +525,12 @@ def load_inputs(assessment_id: int) -> Inputs:
         orgs = {u.id: u.organisation for u in s.scalars(select(User).where(User.id.in_(ids)))} \
             if ids else {}
         disputes, comments = _disputes_and_comments(s, assessment_id)
+        polish = {r.section_number: {"source_hash": r.source_hash,
+                                     "paragraphs": list(r.paragraphs or [])}
+                  for r in s.scalars(select(PolishedSection).where(
+                      PolishedSection.assessment_id == assessment_id))}
     return Inputs(state_code, states.state_name(state_code) or state_code, mode or "new",
-                  answers, evs, gaps, orgs, disputes, comments)
+                  answers, evs, gaps, orgs, disputes, comments, polish)
 
 
 def _disputes_and_comments(s, assessment_id: int) -> tuple[list[dict], list[dict]]:

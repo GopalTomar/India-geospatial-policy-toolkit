@@ -437,6 +437,8 @@ def annex(pkg, history: list) -> Workbook:
              "Valid" if v.valid else "Invalidated", v.invalidated_reason or "",
              v.content_hash, "confirmed", None, f"version {v.version_no}"] for v in history]
     sources = [[p.number, ", ".join(p.item_ids), p.clause_id or "", p.variant or "", p.kind,
+                "AI-polished, fact-checked and accepted" if p.polished
+                else "template",
                 "placeholder" if p.placeholders else "generated", None,
                 ", ".join(p.item_ids) or p.clause_id or ""] for p in pkg.draft.paragraphs()]
     glossary = [[g["term"], g["definition"], "reference", None,
@@ -455,7 +457,7 @@ def annex(pkg, history: list) -> Workbook:
                                    "reason",
                                    "content_hash", "status", "confidence", "source_id"], hist),
         Sheet("Paragraph sources", ["paragraph", "questions", "clause", "variant", "kind",
-                                    "status", "confidence", "source_id"], sources,
+                                    "wording", "status", "confidence", "source_id"], sources,
               note="Every paragraph of the draft policy and the questions and clause it "
                    "comes from."),
         Sheet("Glossary", ["term", "definition", "status", "confidence", "source_id"],
@@ -566,6 +568,7 @@ def package_json(pkg, snapshot: dict, content_hash: str, generated_at: datetime,
                       "decision": G.selection_label(g)} for g in pkg.inputs.gaps],
             "policy": [{"number": p.number, "text": p.text, "kind": p.kind,
                         "questions": p.item_ids, "clause": p.clause_id, "variant": p.variant,
+                        "polished": p.polished,
                         "notes": p.footnote_ids} for p in d.paragraphs()],
             "notes": [{"id": f.id, "text": f.text, "kind": f.kind, "ref": f.ref}
                       for f in d.footnotes],

@@ -5,8 +5,9 @@ import streamlit as st
 
 from core import questionnaire as Q
 from core import toolkit
-from services import authz
+from services import authz, llm, polish
 from services import deliverables as D
+from services import policy_builder as P
 from services import workflow as W
 from ui import context
 from ui.format import md
@@ -47,12 +48,72 @@ def _stage_assess(actor, aid, st_):
         toolkit.nav_to("gaps")
 
 
-def _render_policy(pkg):
+def _polish_controls(actor, aid, sec, polished: set[int], why: str | None):
+    if not any(p.kind in P.POLISHABLE_KINDS for p in sec.paragraphs):
+        return
+    key = f"prop_{aid}_{sec.number}"
+    cols = st.columns([1, 1, 3])
+    if sec.number in polished:
+        cols[0].caption("Wording polished by AI, fact-checked and accepted.")
+        if cols[1].button("Revert to template wording", key=f"revert_{aid}_{sec.number}"):
+            polish.revert(actor, aid, sec.number)
+            st.session_state.pop(key, None)
+            st.rerun()
+    if cols[0 if sec.number not in polished else 2].button(
+            "Polish wording (AI)", key=f"polish_{aid}_{sec.number}", disabled=why is not None,
+            help=llm.MESSAGES[why] if why else "Suggests clearer wording for this section's "
+            "provisions. Facts, quotes and placeholders cannot change."):
+        with st.spinner("Asking the AI and checking every fact…"):
+            st.session_state[key] = polish.propose(actor, aid, sec.number)
+    prop = st.session_state.get(key)
+    if prop is None:
+        return
+    if not prop.ok:
+        st.warning(prop.message or llm.MESSAGES["error"])
+        if prop.problems:
+            with st.expander("Why it was rejected"):
+                for x in prop.problems:
+                    st.markdown(f"- {md(x)}")
+        return
+    with st.container(border=True):
+        st.markdown("**Suggested wording** (template on the left, AI on the right)")
+        for o, n in zip(prop.original, prop.polished, strict=True):
+            a, b = st.columns(2)
+            a.markdown(md(o))
+            b.markdown(md(n))
+        if prop.message:
+            st.caption(prop.message)
+        c1, c2 = st.columns(2)
+        if c1.button("Use this wording", key=f"accept_{aid}_{sec.number}", type="primary"):
+            try:
+                polish.accept(actor, aid, prop)
+            except ValueError as exc:
+                st.error(str(exc))
+            else:
+                st.session_state.pop(key, None)
+                st.rerun()
+        if c2.button("Keep the template wording", key=f"discard_{aid}_{sec.number}"):
+            st.session_state.pop(key, None)
+            st.rerun()
+
+
+def _render_policy(pkg, actor=None, aid=None):
     d = pkg.draft
     st.markdown(f"**{d.label}**")
     st.header(md(d.title))
+    can_polish = actor is not None and authz.allowed(actor, "llm.polish", pkg.inputs.state_code)
+    if can_polish:
+        why = polish.availability(actor)
+        polished = polish.polished_sections(actor, aid)
+        if why == "off":
+            st.caption("AI polishing is switched off: all wording comes from the templates.")
+            can_polish = False
+        elif why:
+            st.info(llm.MESSAGES[why])
     for s in d.sections:
         st.subheader(f"{s.number}. {s.title}")
+        if can_polish:
+            _polish_controls(actor, aid, s, polished, why)
         for p in s.paragraphs:
             refs = "".join(f" [{i}]" for i in p.footnote_ids)
             st.markdown(f"{p.number}&nbsp;&nbsp;{md(p.text)}{refs}")
@@ -61,6 +122,8 @@ def _render_policy(pkg):
                 src.append("question " + ", ".join(p.item_ids))
             if p.clause_id:
                 src.append(f"clause {p.clause_id}" + (f" ({p.variant})" if p.variant else ""))
+            if p.polished:
+                src.append("AI-polished wording")
             if src:
                 st.caption("Source: " + " · ".join(src))
     if d.footnotes:
@@ -82,7 +145,7 @@ def _stage_preview(actor, aid):
         toolkit.nav_to("assessment")
     t1, t2, t3 = st.tabs(["Proposed policy", "Selected interventions", "Outstanding issues"])
     with t1:
-        _render_policy(pkg)
+        _render_policy(pkg, actor, aid)
     with t2:
         chosen = [g for g in pkg.inputs.gaps if g.needs_decision and g.selected]
         if not chosen:

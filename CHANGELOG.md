@@ -19,6 +19,9 @@
 - The six deliverables (Assessment Report, Draft Policy, Legal Register, Data and
   Institutional Register, Roadmap, Evidence and Consultation Annex) in DOCX/PDF/MD/XLSX, with
   package.json and a ZIP manifest of SHA-256 checksums.
+- Optional AI (Groq `openai/gpt-oss-120b`, server-side key): per-section wording polish with
+  a fact check and the State's acceptance, and Policy Copilot answers that cite framework
+  passages; daily, per-user and per-minute budgets with full template fallback.
 
 ### Removed
 - The v1 24-question self-rated readiness assessment (`READINESS_QUESTIONS`) and its

@@ -128,6 +128,7 @@ def snapshot(inp, legal_saved: dict, as_of: date) -> dict:
         "disputes": inp.disputes,
         "comments": inp.comments,
         "legal": {rid: {k: _iso(v) for k, v in d.items()} for rid, d in legal_saved.items()},
+        "polish": {str(k): v for k, v in sorted((inp.polish or {}).items())},
         "versions": {"questionnaire": q.version, "rubric": S.rubric().version,
                      "gap_rules": G.rules().version, "clauses": C.LIBRARY_STATUS,
                      "actions": R.library().version},
@@ -150,7 +151,8 @@ def inputs_from_snapshot(snap: dict):
     gaps = [G.GapResult(**g) for g in snap["gaps"]]
     return P.Inputs(snap["state_code"], snap["state_name"], snap["mode"], answers, evs, gaps,
                     dict(snap["organisations"]), list(snap.get("disputes", [])),
-                    list(snap.get("comments", [])))
+                    list(snap.get("comments", [])),
+                    {int(k): v for k, v in snap.get("polish", {}).items()})
 
 
 def _legal_from(snap: dict) -> dict:

@@ -46,7 +46,7 @@ def test_defaults_local():
 
 def test_no_llama_defaults_anywhere():
     text = (ROOT / "config.py").read_text(encoding="utf-8") + \
-        (ROOT / "core" / "llm.py").read_text(encoding="utf-8")
+        (ROOT / "services" / "llm.py").read_text(encoding="utf-8")
     assert "llama" not in text.lower()
     assert "ALLOW_SERVER_API_KEY" not in text
 

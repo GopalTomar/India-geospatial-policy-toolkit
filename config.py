@@ -11,10 +11,10 @@ import base64
 import binascii
 import json
 import os
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
-from typing import Mapping
 
 __version__ = "2.0.0"
 
@@ -82,6 +82,7 @@ ALL_KEYS = (
     "LLM_DAILY_REQUEST_BUDGET",
     "LLM_PER_USER_DAILY",
     "LLM_RPM",
+    "LLM_MAX_REQUEST_TOKENS",
     "ADMIN_EMAILS",
     "PRIVACY_NOTICE_VERSION",
     "TELEMETRY_RETENTION_DAYS",
@@ -144,6 +145,7 @@ class Settings:
     llm_daily_request_budget: int = 80
     llm_per_user_daily: int = 10
     llm_rpm: int = 8
+    llm_max_request_tokens: int = 6000
     admin_emails: tuple[str, ...] = ()
     privacy_notice_version: str | None = None
     telemetry_retention_days: int = 365
@@ -198,6 +200,7 @@ def load_settings(source: Mapping[str, str] | None = None) -> Settings:
         llm_daily_request_budget=_int("LLM_DAILY_REQUEST_BUDGET", 80, source),
         llm_per_user_daily=_int("LLM_PER_USER_DAILY", 10, source),
         llm_rpm=_int("LLM_RPM", 8, source),
+        llm_max_request_tokens=_int("LLM_MAX_REQUEST_TOKENS", 6000, source),
         admin_emails=tuple(sorted({a.strip().lower() for a in admins.split(",") if a.strip()})),
         privacy_notice_version=get("PRIVACY_NOTICE_VERSION", None, source),
         telemetry_retention_days=_int("TELEMETRY_RETENTION_DAYS", 365, source),

@@ -65,18 +65,3 @@ def retrieve(query, k=4):
             snippet = text if len(text) <= 600 else text[:600] + "…"
             hits.append({"section": section, "text": snippet, "score": float(sims[i])})
     return hits
-
-
-def answer(query):
-    """Grounded answer dict: always lists the source excerpts it used."""
-    hits = retrieve(query)
-    if not hits:
-        return {"grounded": False, "answer": DATA_NOT_AVAILABLE, "sources": []}
-
-    from core import llm
-    context = "\n\n".join(f"[{h['section']}] {h['text']}" for h in hits)
-    synth = llm.synthesize_grounded(query, context)
-    if synth is None:
-        body = " ".join(h["text"] for h in hits[:2])
-        synth = f"Based strictly on the framework material: {body}"
-    return {"grounded": True, "answer": synth, "sources": hits}

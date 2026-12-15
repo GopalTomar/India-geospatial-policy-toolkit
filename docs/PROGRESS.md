@@ -25,7 +25,7 @@ workstream at a time; `pytest -q` after each; commit and push the branch when gr
 | WS-J | Clause library, policy builder | Done | WS-J commit | 291 passed, 1 skipped |
 | WS-K | Implementation Roadmap | Done | WS-K commit | 297 passed, 1 skipped |
 | WS-L | Review workflow | Done | WS-L commit | 302 passed, 1 skipped |
-| WS-M | Six deliverables | Done (awaiting owner checkpoint) | WS-M commit | 314 passed, 1 skipped |
+| WS-M | Six deliverables | Done (checkpoint approved with decisions) | WS-M commits | 320 passed, 1 skipped |
 | ⏸ | **Checkpoint: owner reviews sample Testland deliverables** | | | |
 | WS-N | LLM (Groq) polish + Copilot, fact check, budgets | Not started | | |
 | WS-O | Seed data and authenticity | Not started | | |
@@ -136,6 +136,12 @@ workstream at a time; `pytest -q` after each; commit and push the branch when gr
 - WS-M fixes found while reviewing the samples: five gap-rule data-request sources containing commas were being split by YAML (now quoted, and the loader rejects any data_request that is not exactly department + source); 3.2 now reads "main barriers … in the order given by the State" (1.9 asks for barriers, not priorities); objectives are rendered as (a)…(n) list items.
 - WS-M (fix to WS-F logic, found by an intermittent test): a reviewer's dispute resolution was held valid while no answer had a later timestamp than the resolution; on a coarse clock (Windows, about 15 ms) a change saved in the same tick was missed. Migration 0005 adds disputes.resolution_fingerprint (SHA-256 of each disputed answer's id, state and value at resolution); the resolution holds exactly while that is unchanged. Older resolutions without a fingerprint keep the timestamp rule. A frozen-clock test covers it.
 - WS-M: scripts/sample_testland.py builds a fictional Testland package (preview with an open dispute, then confirmed version 1) on a throw-away database into the git-ignored local_samples/ folder.
+
+## Owner decisions at the WS-M checkpoint (15 Dec 2026)
+1. A confirmed version shows both "FINAL DRAFT — not an approved policy" and "DRAFT – contains unverified items" while any statement rests on unverified answers or a [DATA REQUIRED] box remains.
+2. No evidenced composite or tier unless every dimension passes the thresholds; never fall back to the claimed score. The evidenced score is shown for each dimension that passes both thresholds (status "published"); every other dimension is marked "insufficient evidence" (report, app, package.json, change summary). Implemented as DimensionScore.evidenced_shown and ScoreReport.evidenced_composite_shown; the content hash still uses the raw values, so display rules do not affect confirmation.
+3. Deliverables attribute answers to departments, never personal names. The revision history reads "Confirmed by State representative, <department>, on <date>"; role and department are stored in the immutable version snapshot at confirmation (department, else organisation, else "[department not recorded]"). Names stay only in the internal audit log visible to admins. package.json carries no user identifiers (respondent_id, confirmed_by, resolved_by etc. removed; the user→organisation map is exported as a list of organisations).
+4. Wherever a claimed score appears (Assessment Report, app, exports, change summary, home page) it is labelled "Claimed score — based on reported answers, not yet evidenced" (scoring.CLAIMED_LABEL). tests/test_score_labels.py checks the report, package.json, revision history and scans app/service strings for unlabelled claimed scores.
 
 ## Open questions
 - Privacy notice: contact address for deletion requests, retention period confirmation, and data-location requirements (Takshashila to provide).

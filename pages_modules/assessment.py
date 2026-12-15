@@ -360,22 +360,25 @@ def _fmt(x, pct=False):
 def _render_scores(actor, aid):
     r = scoring.score_assessment(actor, aid)
     with st.expander("Readiness scores (preview)"):
-        st.caption(f"Rubric {r.rubric_version} ({r.rubric_status}). Claimed counts every "
-                   "answer; evidenced counts only Verified and Documented answers. A tier is "
-                   f"published only when every dimension has coverage ≥ "
+        st.caption(f"Rubric {r.rubric_version} ({r.rubric_status}). {scoring.CLAIMED_LABEL}"
+                   ": it counts every answer as reported and is not the State's readiness "
+                   "score. Evidenced scores count only Verified and Documented answers and "
+                   "are shown for a dimension only when it has coverage ≥ "
                    f"{r.thresholds['coverage']:.0%} and evidence quality ≥ "
-                   f"{r.thresholds['evidence_quality']:.2f}.")
+                   f"{r.thresholds['evidence_quality']:.2f}. The tier needs every dimension "
+                   "to pass.")
         st.dataframe([{"Dimension": f"{d.dimension}. {d.title}",
-                       "Claimed": _fmt(d.claimed) if d.status != "insufficient" else "—",
-                       "Evidenced": _fmt(d.evidenced) if d.status != "insufficient" else "—",
+                       scoring.CLAIMED_LABEL: _fmt(d.claimed),
+                       "Evidenced score": scoring.evidenced_text(d.evidenced_shown, 0),
                        "Coverage": _fmt(d.coverage, True),
                        "Evidence quality": "—" if d.evidence_quality is None
                        else f"{d.evidence_quality:.2f}",
                        "Status": STATUS_TEXT[d.status]} for d in r.dimensions.values()],
                      hide_index=True, width="stretch")
         if r.tier_status == "published":
-            st.success(f"Tier: {r.tier} (evidenced composite {r.evidenced_composite:.0f}/100; "
-                       f"claimed {r.claimed_composite:.0f}/100)")
+            st.success(f"Tier: {r.tier} (evidenced composite "
+                       f"{r.evidenced_composite_shown:.0f}/100). {scoring.CLAIMED_LABEL}: "
+                       f"{r.claimed_composite:.0f}/100.")
         elif r.tier_status == "provisional":
             st.info("Tier withheld: provisional until more answers are verified.")
         else:

@@ -17,8 +17,9 @@ from sqlalchemy import func, select
 from core import clauses as C
 from core import questionnaire as Q
 from core.database import session_scope
-from core.models import Assessment, AssessmentVersion, utcnow
+from core.models import Assessment, AssessmentVersion, User, utcnow
 from services import audit, authz, telemetry, textguards
+from services import scoring as S
 
 CONFIRM_TEXT = ("I confirm the contents of this toolkit-generated draft. I understand this is "
                 "not formal government approval or adoption.")
@@ -252,10 +253,20 @@ class VersionInfo:
     invalidated_at: datetime | None
     invalidated_reason: str | None
     content_hash: str
+    confirmer_role: str | None = None
+    confirmer_department: str | None = None
 
     @property
     def valid(self) -> bool:
         return self.invalidated_at is None
+
+    @property
+    def confirmation_text(self) -> str:
+        """Role and department, never a personal name (owner decision)."""
+        c = self.confirmed_at
+        when = f"{c.day} {c:%B %Y}" if c else "an unknown date"
+        return (f"Confirmed by {self.confirmer_role or 'State representative'}, "
+                f"{self.confirmer_department or '[department not recorded]'}, on {when}")
 
 
 @dataclass
@@ -308,7 +319,9 @@ def _versions(assessment_id: int) -> list[VersionInfo]:
             AssessmentVersion.confirmed_at.is_not(None)).order_by(
             AssessmentVersion.version_no)).all()
         return [VersionInfo(v.id, v.version_no, v.confirmed_by, v.confirmed_at,
-                            v.invalidated_at, v.invalidated_reason, v.content_hash)
+                            v.invalidated_at, v.invalidated_reason, v.content_hash,
+                            (v.snapshot or {}).get("confirmation", {}).get("role"),
+                            (v.snapshot or {}).get("confirmation", {}).get("department"))
                 for v in rows]
 
 
@@ -377,6 +390,11 @@ def confirm(actor, assessment_id: int, statement: str, ticked: bool) -> int:
         n = (s.scalar(select(func.max(AssessmentVersion.version_no)).where(
             AssessmentVersion.assessment_id == assessment_id)) or 0) + 1
         invalidate(s, assessment_id, f"Superseded by version {n}", actor.user_id)
+        u = s.get(User, actor.user_id)
+        # role and department only; the person's name stays in the audit log
+        snap = {**snap, "confirmation": {
+            "role": "State representative",
+            "department": (u.department or u.organisation) if u else None}}
         v = AssessmentVersion(assessment_id=assessment_id, version_no=n, content_hash=h,
                               snapshot=snap, label=textguards.FINAL_LABEL,
                               confirmed_by=actor.user_id, confirmed_at=utcnow())
@@ -419,6 +437,10 @@ def confirmed_package(actor, assessment_id: int, version_no: int | None = None) 
 # ---------------------------------------------------------------------------
 # Edit and regenerate: dependency map and change summary
 # ---------------------------------------------------------------------------
+def _r(x: float | None) -> str:
+    return "—" if x is None else f"{x:.1f}"
+
+
 def dependency_map() -> dict[str, dict[str, list[str]]]:
     """item → gap codes → clauses → actions (+ requirements and KPIs it feeds)."""
     from core import content
@@ -504,8 +526,9 @@ def compare(old: Package | None, new: Package) -> ChangeSummary:
     for n, d in new.scores.dimensions.items():
         o = old.scores.dimensions.get(n)
         if o and (o.claimed, o.evidenced, o.status) != (d.claimed, d.evidenced, d.status):
-            scores.append(f"Dimension {n}: claimed {o.claimed} → {d.claimed}; evidenced "
-                          f"{o.evidenced} → {d.evidenced}; {o.status} → {d.status}")
+            scores.append(f"Dimension {n}: {S.CLAIMED_LABEL} {_r(o.claimed)} → "
+                          f"{_r(d.claimed)}; evidenced score {S.evidenced_text(o.evidenced_shown)}"
+                          f" → {S.evidenced_text(d.evidenced_shown)}; {o.status} → {d.status}")
     ro = {r.requirement.id: r.display_status for r in old.register.rows}
     regs = [f"{r.requirement.id}: {ro.get(r.requirement.id)} → {r.display_status}"
             for r in new.register.rows if ro.get(r.requirement.id) != r.display_status]

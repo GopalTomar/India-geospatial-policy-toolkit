@@ -37,6 +37,7 @@ from exporters.model import (
 from services import authz, telemetry, textguards
 from services import gaps as G
 from services import legal_register as L
+from services import scoring as S
 from services import workflow as W
 
 EVIDENCED = ("verified", "documented_unverified")
@@ -139,10 +140,13 @@ def assessment_report(pkg) -> Document:
                  "identified. It is a working document for the State; it is not an approved "
                  "assessment by any authority."))
     cov, qual = sc.thresholds.get("coverage"), sc.thresholds.get("evidence_quality")
-    doc.add(Para(f"Claimed scores use every answer. Evidenced scores use only answers backed "
-                 f"by Verified or Documented evidence. A tier is published only when every "
-                 f"dimension has coverage of at least {_pct(cov)} and evidence quality of at "
-                 f"least {_num(qual, 2)}. \"Do not know\", disputed and justified \"Not "
+    doc.add(Para(f"{S.CLAIMED_LABEL}: it counts every answer as reported and is not the "
+                 "State's readiness score. Evidenced scores count only answers backed by "
+                 "Verified or Documented evidence. An evidenced score is shown for a dimension "
+                 f"only when it has coverage of at least {_pct(cov)} and evidence quality of "
+                 f"at least {_num(qual, 2)}; other dimensions are marked \"insufficient "
+                 "evidence\". The evidenced composite and the tier are shown only when every "
+                 "dimension passes. \"Do not know\", disputed and justified \"Not "
                  "applicable\" answers are excluded from the calculation, never counted as "
                  "zero.", style="body"))
     doc.add(Para(f"Scoring rubric {sc.rubric_version} ({sc.rubric_status}); questionnaire "
@@ -151,17 +155,19 @@ def assessment_report(pkg) -> Document:
     tier = sc.tier if sc.tier_status == "published" else \
         f"Not published ({sc.tier_status})"
     doc.add(Table(["Measure", "Value"], [
-        ["Claimed composite (0–100)", _num(sc.claimed_composite)],
-        ["Evidenced composite (0–100)", _num(sc.evidenced_composite)],
+        [f"{S.CLAIMED_LABEL} (composite, 0–100)", _num(sc.claimed_composite)],
+        ["Evidenced composite (0–100)", S.evidenced_text(sc.evidenced_composite_shown)],
         ["Tier (on the evidenced composite)", tier]], widths=[2, 3]))
     doc.add(Heading(1, "By dimension"))
     rows = []
     for d in sc.dimensions.values():
-        rows.append([f"{d.dimension}. {d.title}", _num(d.claimed), _num(d.evidenced),
+        rows.append([f"{d.dimension}. {d.title}", _num(d.claimed),
+                     S.evidenced_text(d.evidenced_shown),
                      _pct(d.coverage), _num(d.evidence_quality, 2),
                      STATUS_TEXT.get(d.status, d.status), ", ".join(d.missing_items) or "—",
                      ", ".join(d.to_verify) or "—"])
-    doc.add(Table(["Dimension", "Claimed", "Evidenced", "Coverage", "Evidence quality",
+    doc.add(Table(["Dimension", S.CLAIMED_LABEL, "Evidenced score", "Coverage",
+                   "Evidence quality",
                    "Status", "Missing answers", "To verify"], rows,
                   widths=[2.4, 1.25, 1.35, 1.25, 1.25, 1.8, 1.5, 1.6]))
     doc.add(Heading(1, "Gaps identified"))
@@ -426,9 +432,10 @@ def annex(pkg, history: list) -> Workbook:
     comments = [[c["id"], c.get("target"), c.get("from"), c.get("date"), c["body"],
                  c.get("response"), "answered" if c.get("response") else "open", None,
                  c.get("target")] for c in inp.comments]
-    hist = [[v.version_no, cell(v.confirmed_at), "Valid" if v.valid else "Invalidated",
-             v.invalidated_reason or "", v.content_hash, "confirmed", None,
-             f"version {v.version_no}"] for v in history]
+    hist = [[v.version_no, v.confirmation_text,
+             f"{v.confirmed_at:%Y-%m-%d %H:%M}" if v.confirmed_at else None,
+             "Valid" if v.valid else "Invalidated", v.invalidated_reason or "",
+             v.content_hash, "confirmed", None, f"version {v.version_no}"] for v in history]
     sources = [[p.number, ", ".join(p.item_ids), p.clause_id or "", p.variant or "", p.kind,
                 "placeholder" if p.placeholders else "generated", None,
                 ", ".join(p.item_ids) or p.clause_id or ""] for p in pkg.draft.paragraphs()]
@@ -444,7 +451,8 @@ def annex(pkg, history: list) -> Workbook:
         Sheet("Consultation comments", ["comment_id", "target", "from", "date", "comment",
                                         "response", "status", "confidence", "source_id"],
               comments),
-        Sheet("Revision history", ["version", "confirmed_at_utc", "validity", "reason",
+        Sheet("Revision history", ["version", "confirmation", "confirmed_at_utc", "validity",
+                                   "reason",
                                    "content_hash", "status", "confidence", "source_id"], hist),
         Sheet("Paragraph sources", ["paragraph", "questions", "clause", "variant", "kind",
                                     "status", "confidence", "source_id"], sources,
@@ -505,6 +513,39 @@ def render_files(pkg, history: list, generated_at: datetime) -> dict[str, bytes]
     return out
 
 
+_PERSON_KEYS = {"respondent_id", "confirmed_by", "resolved_by", "submitted_by", "verified_by",
+                "created_by", "updated_by"}
+
+
+def _without_people(x):
+    """Exports carry roles and departments, never user identifiers (owner decision)."""
+    if isinstance(x, dict) and "organisations" in x and "answers" in x:
+        x = {**x, "organisations": sorted({v for v in x["organisations"].values() if v})}
+    if isinstance(x, dict):
+        return {k: _without_people(v) for k, v in x.items() if k not in _PERSON_KEYS}
+    if isinstance(x, list):
+        return [_without_people(v) for v in x]
+    return x
+
+
+def _scores_json(sc) -> dict:
+    return {
+        "claimed_score_label": S.CLAIMED_LABEL,
+        "composite": {"claimed": sc.claimed_composite,
+                      "evidenced": sc.evidenced_composite_shown,
+                      "evidenced_status": "shown" if sc.evidenced_composite_shown is not None
+                      else S.INSUFFICIENT,
+                      "tier": sc.tier if sc.tier_status == "published" else None,
+                      "tier_status": sc.tier_status},
+        "dimensions": {str(n): {"title": d.title, "claimed": d.claimed,
+                                "evidenced": d.evidenced_shown,
+                                "evidenced_status": "shown" if d.passes_thresholds
+                                else S.INSUFFICIENT,
+                                "coverage": d.coverage, "evidence_quality": d.evidence_quality,
+                                "status": d.status} for n, d in sc.dimensions.items()},
+    }
+
+
 def package_json(pkg, snapshot: dict, content_hash: str, generated_at: datetime,
                  warnings: list[str]) -> bytes:
     d = pkg.draft
@@ -517,9 +558,9 @@ def package_json(pkg, snapshot: dict, content_hash: str, generated_at: datetime,
         "generated_at": generated_at.isoformat(),
         "versions": snapshot.get("versions"),
         "warnings": warnings,
-        "inputs": snapshot,
+        "inputs": _without_people(snapshot),
         "outputs": {
-            "scores": W.digest(pkg)["scores"],
+            "scores": _scores_json(pkg.scores),
             "gaps": [{"code": g.code, "item": g.item_id, "row": g.row_key, "status": g.status,
                       "severity": g.severity, "binding": g.binding,
                       "decision": G.selection_label(g)} for g in pkg.inputs.gaps],

@@ -166,7 +166,7 @@ def _stage_download(actor, aid):
     vs = W.versions(actor, aid)
     valid = [v for v in vs if v.valid]
     if vs:
-        st.dataframe([{"Version": v.version_no, "Confirmed": f"{v.confirmed_at:%d %b %Y %H:%M}",
+        st.dataframe([{"Version": v.version_no, "Confirmation": v.confirmation_text,
                        "Status": "Valid" if v.valid else f"Invalidated: {v.invalidated_reason}",
                        "Content hash": v.content_hash[:16] + "…"} for v in vs],
                      hide_index=True, width="stretch")

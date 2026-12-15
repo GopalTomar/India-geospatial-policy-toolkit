@@ -122,6 +122,15 @@ class ItemScore:
         return self.state == "scored" and self.evidence_status in EVIDENCED
 
 
+# Shown wherever a claimed score appears (owner decision, WS-M checkpoint).
+CLAIMED_LABEL = "Claimed score — based on reported answers, not yet evidenced"
+INSUFFICIENT = "insufficient evidence"
+
+
+def evidenced_text(value: float | None, nd: int = 1) -> str:
+    return INSUFFICIENT if value is None else f"{value:.{nd}f}"
+
+
 @dataclass
 class DimensionScore:
     dimension: int
@@ -137,6 +146,16 @@ class DimensionScore:
     to_verify: list[str] = field(default_factory=list)
 
 
+    @property
+    def passes_thresholds(self) -> bool:
+        return self.status == "published"
+
+    @property
+    def evidenced_shown(self) -> float | None:
+        """The evidenced score is shown only for a dimension that passes both thresholds."""
+        return self.evidenced if self.passes_thresholds else None
+
+
 @dataclass
 class ScoreReport:
     rubric_version: str
@@ -149,6 +168,11 @@ class ScoreReport:
     tier: str | None
     tier_status: str           # published | provisional | insufficient evidence
     thresholds: dict[str, float]
+
+    @property
+    def evidenced_composite_shown(self) -> float | None:
+        """Only when every dimension passes; never replaced by the claimed score."""
+        return self.evidenced_composite if self.tier_status == "published" else None
 
 
 # ---------------------------------------------------------------------------

@@ -12,7 +12,8 @@ def render():
     st.markdown(
         "State/UT representatives answer a 50-question assessment, attaching evidence for "
         "each answer. Reviewers verify the evidence. The toolkit then scores readiness "
-        "(claimed and evidenced, side by side), identifies gaps, lets the State choose "
+        "(evidenced scores, with the “Claimed score — based on reported answers, not yet "
+        "evidenced” alongside), identifies gaps, lets the State choose "
         "which gaps to address, and assembles a draft policy package in which every "
         "statement is traced to evidence or clearly marked as missing.")
     st.subheader("Where to start")

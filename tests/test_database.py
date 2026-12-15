@@ -82,3 +82,13 @@ def test_rls_enabled_on_every_table_postgres():
         assert policies == 0
     finally:
         database.init_engine(previous)
+
+
+def test_postgres_engine_settings_suit_the_supabase_pooler(monkeypatch):
+    from core import database
+    seen = {}
+    monkeypatch.setattr(database, "create_engine", lambda url, **kw: seen.update(url=url, **kw))
+    database._make_engine("postgres://user:pw@pooler.example.org:6543/postgres")
+    assert seen["url"].startswith("postgresql+psycopg://")
+    assert seen["connect_args"] == {"prepare_threshold": None}
+    assert seen["pool_pre_ping"] and seen["pool_size"] == 2 and seen["max_overflow"] == 2

@@ -50,8 +50,10 @@ def _make_engine(url: str) -> Engine:
             cur.close()
 
         return engine
+    # prepare_threshold=None: no server-side prepared statements, so the engine works
+    # behind Supabase's transaction-mode pooler as well as session mode.
     return create_engine(url, pool_pre_ping=True, pool_size=2, max_overflow=2,
-                         pool_recycle=300)
+                         pool_recycle=300, connect_args={"prepare_threshold": None})
 
 
 def init_engine(url: str | None = None) -> Engine:

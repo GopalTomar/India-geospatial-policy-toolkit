@@ -47,7 +47,7 @@ def text_of(name: str, data: bytes) -> str:
 
 def folder_text(folder: Path) -> str:
     parts = []
-    for f in sorted(folder.iterdir()):
+    for f in sorted(folder.iterdir(), key=lambda f: f.name.lower()):  # same order on every OS
         if f.suffix != ".zip":
             parts += [f"===== {f.name}", text_of(f.name, f.read_bytes())]
     return "\n".join(parts) + "\n"

@@ -42,3 +42,27 @@ jobs:
         run: >
           python -m pytest -q -p no:cacheprovider
           --cov=core --cov=services --cov-report=term --cov-fail-under=80
+
+  docker:
+    # Builds the self-hosting image and checks that it starts and answers its health check
+    # (local mode, throw-away SQLite inside the container; no secrets).
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
+      - name: Build the image
+        run: docker build -t toolkit-ci .
+      - name: Start it and wait for the health check
+        run: |
+          docker run -d --name toolkit -p 8501:8501 -e APP_ENV=local toolkit-ci
+          for i in $(seq 1 40); do
+            status=$(docker inspect -f '{{.State.Health.Status}}' toolkit)
+            echo "health: $status"
+            [ "$status" = "healthy" ] && exit 0
+            [ "$status" = "unhealthy" ] && break
+            sleep 5
+          done
+          docker logs toolkit | tail -40
+          exit 1

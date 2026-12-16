@@ -264,7 +264,7 @@ COLUMNS = ["state_name","state_code","administrative_type","population","populat
 def density(pop, area):
     try:
         return round(pop / area)
-    except Exception:
+    except (TypeError, ValueError, ZeroDivisionError):
         return NULL
 
 
@@ -272,7 +272,7 @@ def main():
     rows = []
     rec_rows = []
     for (name, iso, admin, pop, area, lit, urb, sr, dconf) in ROWS:
-        geo, econ, hazard, climate, crops, inds, tour, startup, digi = CLASS[name]
+        geo, econ, hazard, climate, crops, *_unsourced = CLASS[name]
         focus, sectors, citizen, entre = recommend(name, geo, econ, urb, hazard)
         forest = FOREST_2023.get(name, NULL)
         sdg = SDG_2023_24.get(name, NULL)
@@ -294,9 +294,11 @@ def main():
           "dominant_economic_sectors": "; ".join(sectors),
           "development_priorities": NULL,
           "hazard_profile": hazard, "climate_risk_profile": climate,
-          "major_crops": crops, "major_industries": inds,
-          "tourism_strength": tour, "startup_ecosystem_strength": startup,
-          "digital_governance_maturity": digi,
+          # major_industries and the tourism / startup / digital-governance ratings were
+          # hand-assigned without a documented official source: NULL until sourced (v2).
+          "major_crops": crops, "major_industries": NULL,
+          "tourism_strength": NULL, "startup_ecosystem_strength": NULL,
+          "digital_governance_maturity": NULL,
           "geospatial_readiness_category": NULL,
           "recommended_geospatial_focus_areas": "; ".join(focus),
           "recommended_priority_sectors": "; ".join(sectors),

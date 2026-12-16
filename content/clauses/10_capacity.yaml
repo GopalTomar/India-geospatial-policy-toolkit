@@ -1,0 +1,46 @@
+section: {number: 10, key: capacity, title: "Capacity building"}
+clauses:
+  - clause_id: CAP-01
+    item: "4.1"
+    gap: G4.1
+    optional: true
+    objective: "Give departments access to trained geospatial personnel."
+    aligns_with: []
+    action_ids: [A-CAP-01]
+    variants:
+      - name: establish
+        text:
+          - "Departments that use geospatial information will have access to trained personnel, through dedicated posts, shared services or partnerships."
+  - clause_id: CAP-02
+    item: "4.3"
+    gap: G4.3
+    optional: true
+    objective: "Create dedicated geospatial posts and a staffing plan."
+    aligns_with: []
+    action_ids: [A-CAP-02]
+    variants:
+      - name: establish
+        text:
+          - "The State will prepare a geospatial staffing plan and create dedicated posts where the plan shows they are needed. Numbers of posts will be set from sanctioned-post statements, not estimated in this policy."
+  - clause_id: CAP-03
+    item: "4.4"
+    gap: [G4.4, G4.5]
+    optional: true
+    objective: "Provide geospatial training and evaluate its outcomes."
+    aligns_with: []
+    action_ids: [A-CAP-03, A-CAP-04]
+    variants:
+      - name: establish
+        text:
+          - "The State will provide geospatial training for officials who produce or use geospatial information, and will evaluate whether training improves work practice."
+  - clause_id: CAP-04
+    item: "4.7"
+    gap: G4.7
+    optional: true
+    objective: "Use geospatial information in decision-making."
+    aligns_with: []
+    action_ids: [A-CAP-06]
+    variants:
+      - name: establish
+        text:
+          - "Departments will be encouraged to use geospatial information in planning and decision-making, and to record where they have done so."

@@ -1,0 +1,13 @@
+section: {number: 4, key: principles, title: "Guiding principles"}
+clauses:
+  - clause_id: PRIN-01
+    optional: false
+    aligns_with: [R03, R04, R06, R09]
+    variants:
+      - name: default
+        text:
+          - "Public good: geospatial data produced with public funds will be treated as a common good and made available as widely as law and safeguards allow, consistent with {ngp:source(NGP2022)}."
+          - "Open standards: State systems and datasets will follow open, published standards so that data can be combined and reused."
+          - "Authoritative sources: each key dataset will have one designated authoritative source and custodian."
+          - "Safeguards by design: personal data and sensitive attributes in geospatial data will be protected in line with applicable law, including {dpdp:source(DPDP2023)}."
+          - "Evidence and review: this policy and its implementation will be reviewed against published indicators."

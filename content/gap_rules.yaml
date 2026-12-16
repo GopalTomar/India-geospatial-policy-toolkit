@@ -1,0 +1,502 @@
+# Gap rules for questionnaire v4 (confirmed decisions §4).
+# STATUS: design proposal, pending Geospatial Programme review.
+#
+# A gap is identified only where an applicable answer establishes an ABSENT capability or
+# arrangement (absent_values / missing_any / row absence). Partial arrangements score
+# lower but raise no gap. "Do not know" never raises a gap: it raises a Data Request.
+# Justified "Not applicable" raises nothing.
+#
+# Fields
+#   code            gap code (G<item>; table rows add /<row>)
+#   title           short name of the absent arrangement
+#   absent_values   single choice: values that establish absence
+#   missing_any     multiple choice: absence if any listed option is not ticked
+#   none_option     multiple choice: absence if this option is ticked
+#   absent_only_values  multiple choice: absence if every ticked option is in this list
+#   rows            table: {column, absent_values}  (also: overdue currency for 2.5)
+#   implications    why the absence matters (analytical text, no facts or figures)
+#   clauses / actions   proposed intervention ids (clause library / roadmap)
+#   requirements    linked requirement ids (content/requirements.yaml); a gap is a
+#                   binding obligation when any linked requirement is binding
+#   data_request    who can fill an unknown, and the official source to consult
+#                   (institution types only; never a named office unless evidenced)
+rules_version: gap_rules_v1
+status: pending Geospatial Programme review
+questionnaire_version: v4-2026-12
+selection_prompt: "Would you like to address this gap in the current policy?"
+legal_review_note: >-
+  Choosing not to address this gap does not remove the obligation or establish compliance.
+severity_rule: >-
+  high when linked to a binding requirement; medium when the answer is the lowest
+  option on the rubric ladder; low otherwise.
+items:
+  "1.1":
+    code: G1.1
+    title: No formally designated geospatial nodal agency or cell
+    absent_values: [No agency or cell exists, Proposed or under establishment,
+                    An existing department informally performs nodal functions]
+    implications: >-
+      Without a formally designated agency, responsibility for coordinating geospatial
+      data, standards and investment across departments is not clearly assigned.
+    clauses: [INST-01]
+    actions: [A-INST-01]
+    requirements: [R01]
+    data_request: {department: Department responsible for IT / e-governance or science and technology,
+                   source: "Establishing instrument (Act, Government Order or notification)"}
+  "1.2":
+    code: G1.2
+    title: Core coordination, data or standards functions not assigned to the nodal body
+    missing_any: [Interdepartmental coordination, Data management and sharing,
+                  Technical standards]
+    implications: >-
+      If the nodal body lacks coordination, data-management or standards functions, it
+      cannot drive common data sharing or consistent standards across departments.
+    clauses: [INST-02]
+    actions: [A-INST-02]
+    requirements: [R01]
+    data_request: {department: Nodal geospatial agency or cell,
+                   source: Clause of the establishing instrument listing its functions}
+  "1.3":
+    code: G1.3
+    title: No dedicated budget for the nodal body
+    missing_any: [Dedicated budget]
+    implications: >-
+      Without a dedicated budget, the nodal body's work depends on ad hoc allocations
+      from other departments.
+    clauses: [FIN-02]
+    actions: [A-FIN-01]
+    requirements: []
+    data_request: {department: Finance Department, source: State budget documents (budget head)}
+  "1.5":
+    code: G1.5
+    title: No approved funding for implementing the geospatial policy or strategy
+    absent_values: [No funding, Proposed but not approved]
+    implications: >-
+      Implementation commitments cannot be scheduled with confidence without approved
+      funding.
+    clauses: [FIN-01]
+    actions: [A-FIN-01]
+    requirements: []
+    data_request: {department: Finance Department, source: Budget head or sanction order}
+  "1.6":
+    code: G1.6
+    title: No formal interdepartmental coordination mechanism
+    absent_values: [None, Informal or ad hoc]
+    implications: >-
+      Without a formal mechanism, departments may duplicate data collection and decisions
+      on shared datasets have no agreed forum.
+    clauses: [INST-03]
+    actions: [A-INST-03]
+    requirements: [R01, R11]
+    data_request: {department: General Administration Department or Chief Secretary's office,
+                   source: Committee constitution order and minutes}
+  "1.7":
+    code: G1.7
+    title: No mechanism to resolve disagreements between departments
+    absent_values: ["No"]
+    implications: >-
+      Disputes over data ownership or priorities between departments have no defined
+      route to resolution.
+    clauses: [INST-04]
+    actions: [A-INST-04]
+    requirements: []
+    data_request: {department: Nodal geospatial agency or cell,
+                   source: Clause naming the deciding authority}
+  "1.8":
+    code: G1.8
+    title: Data governance function not assigned
+    rows: {column: basis, absent_values: [Unassigned]}
+    implications: >-
+      Where no authority is responsible for a data governance function, that function
+      (for example updating or quality assurance) is unlikely to be performed consistently.
+    clauses: [DGOV-01]
+    actions: [A-DGOV-01]
+    requirements: []
+    data_request: {department: Nodal geospatial agency or cell,
+                   source: Instrument assigning the function}
+  "2.1":
+    code: G2.1
+    title: No shared geospatial infrastructure arrangement
+    absent_only_values: [None, Infrastructure under development]
+    implications: >-
+      Without shared infrastructure, datasets remain in departmental silos and are hard
+      to discover or reuse.
+    clauses: [SDI-01]
+    actions: [A-SDI-01]
+    requirements: [R02]
+    data_request: {department: Nodal geospatial agency or IT department,
+                   source: Portal or SDI URL and the order establishing it}
+  "2.3":
+    code: G2.3
+    title: No common geospatial data standards adopted
+    absent_values: ["No", Under development]
+    implications: >-
+      Without common standards, datasets from different departments cannot be combined
+      reliably.
+    clauses: [SDI-02]
+    actions: [A-SDI-02]
+    requirements: [R04]
+    data_request: {department: Nodal geospatial agency or IT department,
+                   source: Adoption order naming the standards}
+  "2.4":
+    code: G2.4
+    title: No metadata catalogue maintained
+    absent_values: ["No", Under development]
+    implications: >-
+      Without a metadata catalogue, users cannot find out what datasets exist, how current
+      they are or who holds them.
+    clauses: [SDI-03]
+    actions: [A-SDI-03]
+    requirements: [R04, R12]
+    data_request: {department: Nodal geospatial agency or IT department,
+                   source: Catalogue URL}
+  "2.5":
+    code: G2.5
+    title: Foundational dataset unavailable, in development or overdue
+    rows: {column: availability, absent_values: [Unavailable, In development],
+           also: {column: currency, absent_values: [Overdue]}}
+    implications: >-
+      Missing or out-of-date foundational datasets limit every application that depends
+      on a common geographic reference.
+    clauses: [SDI-04]
+    actions: [A-SDI-04]
+    requirements: []
+    data_request: {department: Custodian department of the dataset (for example Revenue for
+                   cadastral data), source: Dataset register or custodian's records}
+  "2.6":
+    code: G2.6
+    title: Authoritative sources not formally designated
+    absent_values: ["No", Informal sources are used]
+    implications: >-
+      Without designated authoritative sources, conflicting versions of the same dataset
+      can each be treated as official.
+    clauses: [DGOV-02]
+    actions: [A-DGOV-02]
+    requirements: []
+    data_request: {department: Nodal geospatial agency or cell,
+                   source: Designating instrument for each dataset}
+  "2.7":
+    code: G2.7
+    title: No mechanism to resolve conflicts between datasets
+    absent_values: [No mechanism]
+    implications: >-
+      Conflicts between datasets from different sources have no agreed route to
+      resolution or version control.
+    clauses: [DGOV-03]
+    actions: [A-DGOV-03]
+    requirements: []
+    data_request: {department: Nodal geospatial agency or cell, source: Instrument or procedure}
+  "3.1":
+    code: G3.1
+    title: No shared GIS platform
+    absent_values: [None, Under development]
+    implications: >-
+      Without a shared platform, each department must build and maintain its own GIS
+      capability.
+    clauses: [TECH-01]
+    actions: [A-TECH-01]
+    requirements: []
+    data_request: {department: Nodal geospatial agency or IT department,
+                   source: Platform entry in the system register (2.2)}
+  "3.3":
+    code: G3.3
+    title: No operational support arrangements for geospatial platforms
+    none_option: None
+    implications: >-
+      Platforms without staff, maintenance, monitoring, backup or security updates are at
+      risk of outages, data loss and unpatched vulnerabilities.
+    clauses: [TECH-02]
+    actions: [A-TECH-02]
+    requirements: [R10]
+    data_request: {department: IT department or platform operator,
+                   source: "Maintenance contract, backup and recovery test records"}
+  "3.4":
+    code: G3.4
+    title: No integration between departmental platforms
+    absent_values: [No integration]
+    implications: >-
+      Without integration, the same data must be re-entered or exchanged by hand between
+      departments.
+    clauses: [TECH-03]
+    actions: [A-TECH-03]
+    requirements: [R04]
+    data_request: {department: IT department, source: API documentation}
+  "3.5":
+    code: G3.5
+    title: Remote sensing not in use
+    absent_values: [Not used, Planned]
+    implications: >-
+      Not using remote sensing limits the State's ability to monitor land, water, crops and
+      hazards over large areas.
+    clauses: [TECH-04]
+    actions: [A-TECH-04]
+    requirements: []
+    data_request: {department: State remote sensing application centre or equivalent,
+                   source: Project records naming data sources and applications}
+  "3.6":
+    code: G3.6
+    title: Geospatial services unavailable to a user group
+    rows: {column: status, absent_values: [Unavailable, Planned]}
+    implications: >-
+      User groups without geospatial services cannot access State data through supported
+      channels.
+    clauses: [TECH-05]
+    actions: [A-TECH-05]
+    requirements: [R02, R03]
+    data_request: {department: Nodal geospatial agency or IT department,
+                   source: Service URL for each user group}
+  "3.7":
+    code: G3.7
+    title: No precision positioning or surveying technology in use
+    absent_only_values: [None, Planned adoption]
+    implications: >-
+      Without precision positioning, surveys and asset mapping cannot reach the accuracy
+      needed for cadastral and engineering work.
+    clauses: [TECH-06]
+    actions: [A-TECH-06]
+    requirements: []
+    data_request: {department: Revenue / survey department,
+                   source: Provider records and coverage map}
+  "4.1":
+    code: G4.1
+    title: No access to trained geospatial personnel
+    absent_values: [No trained personnel available]
+    implications: >-
+      Departments without trained personnel cannot use or maintain geospatial systems.
+    clauses: [CAP-01]
+    actions: [A-CAP-01]
+    requirements: []
+    data_request: {department: General Administration / personnel department,
+                   source: Sanctioned-post statements or contracts}
+  "4.3":
+    code: G4.3
+    title: No dedicated geospatial posts or staffing plan
+    absent_values: [None, Proposed]
+    implications: >-
+      Without dedicated posts, geospatial skills depend on individuals and are lost when
+      they move.
+    clauses: [CAP-02]
+    actions: [A-CAP-02]
+    requirements: []
+    data_request: {department: General Administration / personnel department,
+                   source: Post-creation order}
+  "4.4":
+    code: G4.4
+    title: No geospatial training programmes
+    absent_values: [None]
+    implications: >-
+      Without training, staff cannot keep pace with the systems and data they are expected
+      to use.
+    clauses: [CAP-03]
+    actions: [A-CAP-03]
+    requirements: []
+    data_request: {department: State administrative training institute or nodal agency,
+                   source: Programme records with provider and numbers trained}
+  "4.5":
+    code: G4.5
+    title: Training outcomes not evaluated
+    absent_only_values: [No evaluation, Attendance only]
+    implications: >-
+      Without outcome evaluation, the State cannot tell whether training improves work
+      practice.
+    clauses: [CAP-03]
+    actions: [A-CAP-04]
+    requirements: []
+    data_request: {department: State administrative training institute or nodal agency,
+                   source: Assessment records}
+  "4.6":
+    code: G4.6
+    title: No formal academic or industry collaboration for skills
+    absent_values: [No collaboration, Proposed]
+    implications: >-
+      Without formal partnerships, the State cannot draw systematically on academic and
+      industry expertise for skills development.
+    clauses: [ENT-01]
+    actions: [A-CAP-05]
+    requirements: []
+    data_request: {department: Nodal geospatial agency or higher education department,
+                   source: Memorandum of understanding with date}
+  "4.7":
+    code: G4.7
+    title: Geospatial information not used in decision-making
+    absent_values: [Not used]
+    implications: >-
+      Data that is collected but not used in decisions does not improve governance
+      outcomes.
+    clauses: [CAP-04]
+    actions: [A-CAP-06]
+    requirements: []
+    data_request: {department: Planning department,
+                   source: Named decisions or files that used geospatial information}
+  "5.1":
+    code: G5.1
+    title: No framework governing geospatial data sharing and access
+    absent_values: [None identified, Under development, Informal arrangements only]
+    implications: >-
+      Without a sharing framework, each request for data is decided case by case, with no
+      common rules on access.
+    clauses: [SHARE-01]
+    actions: [A-SHARE-01]
+    requirements: [R03, R11]
+    data_request: {department: Nodal geospatial agency or IT department,
+                   source: "Title, year and legal basis of the framework"}
+  "5.2":
+    code: G5.2
+    title: Access and classification arrangements not prescribed
+    missing_any: [Open access, Registered access, Restricted access,
+                  Confidential or classified data, Classification criteria, Approval authority,
+                  Published request procedure, Grounds for refusal, Review or appeal]
+    implications: >-
+      Without prescribed access classes and procedures, sensitive attributes may be
+      released inappropriately and legitimate requests refused inconsistently.
+    clauses: [SHARE-02]
+    actions: [A-SHARE-02]
+    requirements: [R06, R07]
+    data_request: {department: Nodal geospatial agency or IT department,
+                   source: Clauses of the framework for each element}
+  "5.3":
+    code: G5.3
+    title: Sharing framework documented but not implemented
+    absent_values: [Documented only]
+    implications: >-
+      A framework that exists only on paper does not change how data is shared.
+    clauses: [MON-01]
+    actions: [A-SHARE-03]
+    requirements: []
+    data_request: {department: Nodal geospatial agency or IT department,
+                   source: Implementation or review report with date}
+  "5.4":
+    code: G5.4
+    title: No safeguards for geospatial data relating to identifiable individuals
+    absent_values: [None identified, Draft safeguards]
+    implications: >-
+      Geospatial data linked to identifiable individuals (for example land-owner records)
+      needs safeguards for lawful processing, notice, rights and breach response.
+    clauses: [SHARE-03]
+    actions: [A-SHARE-04]
+    requirements: [R09]
+    data_request: {department: IT department and the department holding the personal data,
+                   source: Instrument defining the safeguards}
+  "5.5":
+    code: G5.5
+    title: No security safeguards for sensitive or restricted geospatial data
+    absent_values: [None identified, Draft safeguards]
+    implications: >-
+      Without security safeguards, sensitive or restricted data may be exposed and
+      incidents may go unreported.
+    clauses: [SHARE-04]
+    actions: [A-SHARE-05]
+    requirements: [R06, R10]
+    data_request: {department: IT department (information security),
+                   source: Instrument assigning responsibilities and incident escalation}
+  "5.6":
+    code: G5.6
+    title: No licensing and reuse conditions for geospatial datasets
+    absent_values: [None identified, Under development, Informal terms]
+    implications: >-
+      Without a stated licence, users cannot know whether they may reuse or redistribute
+      published data.
+    clauses: [SHARE-05]
+    actions: [A-SHARE-06]
+    requirements: [R03, R08]
+    data_request: {department: Nodal geospatial agency or IT department,
+                   source: Licence text and its administrator}
+  "5.7":
+    code: G5.7
+    title: No data quality and assurance requirements
+    absent_values: [None identified, Informal practices, Draft requirements]
+    implications: >-
+      Without quality requirements, users cannot rely on the accuracy or completeness of
+      published data.
+    clauses: [SDI-05]
+    actions: [A-SDI-05]
+    requirements: []
+    data_request: {department: Nodal geospatial agency or cell,
+                   source: Requirement document}
+  "5.8":
+    code: G5.8
+    title: No accountability and liability arrangements for geospatial data and services
+    absent_values: [None identified, Under development, Informal arrangements]
+    implications: >-
+      Without defined accountability, errors or breaches in data and services have no
+      clear remedy.
+    clauses: [SHARE-06]
+    actions: [A-SHARE-07]
+    requirements: [R09]
+    data_request: {department: Law Department and nodal geospatial agency,
+                   source: Contract or statutory clause}
+  "6.1":
+    code: G6.1
+    title: Geospatial applications not used in planning and monitoring
+    absent_values: [None, Under development]
+    implications: >-
+      Planning and monitoring without geospatial applications cannot easily target
+      resources by location.
+    clauses: [APP-01]
+    actions: [A-APP-01]
+    requirements: []
+    data_request: {department: Planning department, source: Sector application records (6.2)}
+  "6.2":
+    code: G6.2
+    title: No geospatial application in a priority sector
+    rows: {column: status, absent_values: [None, Planned]}
+    implications: >-
+      Sectors without geospatial applications miss location-based planning and monitoring.
+    clauses: [APP-01R]
+    actions: [A-APP-02]
+    requirements: []
+    data_request: {department: Sector department, source: "Application name, department and URL"}
+  "6.4":
+    code: G6.4
+    title: No citizen-facing geospatial services
+    absent_values: ["No", Under development]
+    implications: >-
+      Without citizen-facing services, the public cannot directly benefit from State
+      geospatial data.
+    clauses: [APP-02]
+    actions: [A-APP-03]
+    requirements: []
+    data_request: {department: IT / e-governance department, source: Service names and coverage}
+  "6.5":
+    code: G6.5
+    title: No accessibility or inclusion measures for citizen services
+    none_option: None
+    implications: >-
+      Services without accessibility and language measures exclude persons with
+      disabilities, speakers of regional languages and users with poor connectivity.
+    clauses: [APP-03]
+    actions: [A-APP-04]
+    requirements: []
+    data_request: {department: IT / e-governance department, source: Audit or feature evidence}
+  "6.6":
+    code: G6.6
+    title: Geospatial technologies not used in disaster risk management
+    absent_values: ["No", Under development]
+    implications: >-
+      Without geospatial tools, hazard mapping, early warning and response coordination are
+      harder to target.
+    clauses: [APP-04]
+    actions: [A-APP-05]
+    requirements: []
+    data_request: {department: State Disaster Management Authority,
+                   source: Hazards and stages covered}
+  "6.7":
+    code: G6.7
+    title: Outcomes of geospatial applications not measured
+    absent_values: ["No", Framework under development]
+    implications: >-
+      Without outcome measurement, the State cannot show what its geospatial investment
+      achieves.
+    clauses: [MON-02]
+    actions: [A-MON-01]
+    requirements: []
+    data_request: {department: Planning department, source: Indicator list and publication URL}
+# Items that raise no gap (scored or not): 1.4 decides the package mode; 1.9, 2.8, 3.8,
+# 4.8, 5.9, 6.8 are priorities; 2.2, 3.2, 6.3 are registers or checks; 4.2 records staffing
+# (an unknown headcount becomes a Data Request).
+default_data_request: {department: Nodal geospatial agency or cell,
+                       source: Departmental records for this question}
+no_gap_items:
+  "1.4": {data_request: {department: Department responsible for IT / e-governance or science and technology,
+                         source: "The policy document (name, year, legal status)"}}
+  "4.2": {data_request: {department: Each listed department, source: Sanctioned-post statement}}

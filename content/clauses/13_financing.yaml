@@ -1,0 +1,32 @@
+section: {number: 13, key: financing, title: "Financing"}
+# Amounts are never stated unless evidenced; the questionnaire collects none, so none appear.
+clauses:
+  - clause_id: FIN-00
+    optional: false
+    aligns_with: []
+    variants:
+      - name: default
+        text:
+          - "This policy does not state amounts. Any amount must be taken from sanctioned budget documents."
+  - clause_id: FIN-01
+    item: "1.5"
+    gap: G1.5
+    optional: true
+    objective: "Secure approved funding for implementing the policy."
+    aligns_with: []
+    action_ids: [A-FIN-01]
+    variants:
+      - name: establish
+        text:
+          - "The State will identify a budget head and seek approved funding for implementing this policy and the Implementation Roadmap."
+  - clause_id: FIN-02
+    item: "1.3"
+    gap: G1.3
+    optional: true
+    objective: "Provide a dedicated budget for the nodal body."
+    aligns_with: []
+    action_ids: [A-FIN-01]
+    variants:
+      - name: establish
+        text:
+          - "The State geospatial nodal agency or cell will have a dedicated budget for its functions."

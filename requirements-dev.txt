@@ -1,0 +1,8 @@
+# Development and CI tools, pinned.
+-r requirements.txt
+pytest==9.2.0
+pytest-cov==7.1.0
+httpx==0.28.1             # used by tests to build fake HTTP errors
+ruff==0.17.7
+bandit==1.9.4
+pip-audit==2.10.1

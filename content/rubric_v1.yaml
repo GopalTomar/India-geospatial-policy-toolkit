@@ -1,0 +1,219 @@
+# Scoring rubric v1 for questionnaire v4.
+# Source: the design document's item mapping ("score rule, worst -> best").
+# STATUS: design proposal, pending Geospatial Programme review. Ladders, thresholds and
+# weights are not sourced standards; every score shows the rubric version that produced it.
+#
+# Methods (scores 0-4):
+#   ordinal   ladder lists options worst -> best; score = 4 x position / (n - 1)
+#   count     options ticked / options counted x 4 (a "none" option scores 0)
+#   highest   score of the best option ticked (scores given per option)
+#   table     mean of row scores (row rules below); rows marked Do not know are excluded
+#   not_scored
+# Gates (evidence conditions in the design mapping):
+#   requires_primary_evidence  option counts only if the item has evidence of type Act,
+#                              Rules, Gazette notification or Government Order ("legal basis cited")
+#   requires_dated_evidence    option counts only if the item has evidence with a date
+#   top_requires_verified      the top score needs Verified evidence on the item; else cap
+rubric_version: rubric_v1
+status: pending Geospatial Programme review
+questionnaire_version: v4-2026-12
+weights: {1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1}
+thresholds:
+  coverage: 0.70
+  evidence_quality: 0.60
+tiers:  # applied to the evidenced composite (0-100)
+  - {name: Emerging, min: 0}
+  - {name: Developing, min: 40}
+  - {name: Advanced, min: 70}
+evidence_weights:
+  verified: 1.0
+  documented_unverified: 0.75
+  self_declared: 0.4
+  disputed: 0.0
+  expired: 0.0
+  returned: 0.0
+items:
+  "1.1":
+    method: ordinal
+    ladder: [No agency or cell exists, Proposed or under establishment,
+             An existing department informally performs nodal functions,
+             Formally designated agency or cell exists]
+  "1.2":
+    method: count
+    none_option: No expressly defined powers
+    gates:
+      "Binding directions where legally authorised": requires_primary_evidence
+  "1.3":
+    method: count
+    none_option: No dedicated resources
+  "1.4":
+    method: ordinal
+    ladder: ["No", Only sector-specific policies exist, Under development,
+             Adopted but not implemented, "Yes, adopted and being implemented"]
+  "1.5":
+    method: ordinal
+    ladder: [No funding, Proposed but not approved, Partial funding,
+             "Yes, through existing departmental budgets", "Yes, dedicated funding"]
+  "1.6":
+    method: ordinal
+    ladder: [None, Informal or ad hoc, "Formal, between selected departments",
+             Formal statewide mechanism]
+  "1.7":
+    method: ordinal
+    ladder: ["No", Partially, "Yes"]
+  "1.8":
+    method: table
+    row_rule: {column: basis, scores: {Unassigned: 0, Needs clarification: 1,
+                                       Informally assigned: 2, Formally assigned: 4}}
+  "1.9": {method: not_scored}
+  "2.1":
+    method: highest
+    scores: {None: 0, Infrastructure under development: 1, Department-specific GIS portals: 2,
+             Shared data repository or catalogue: 3, Centralised state GIS portal: 3,
+             "State-level Spatial Data Infrastructure (SDI)": 4}
+  "2.2": {method: not_scored}
+  "2.3":
+    method: ordinal
+    ladder: ["No", Under development, "Yes, for selected departments or datasets",
+             "Yes, statewide"]
+    top_requires_verified: {cap: 3}   # design: "mandatory" required for 4
+  "2.4":
+    method: ordinal
+    ladder: ["No", Under development, "Yes, selected departmental catalogues",
+             "Yes, statewide"]
+  "2.5":
+    method: table
+    row_rule:
+      kind: foundational_dataset   # 0 unavailable, 1 in development; if available:
+      availability: {Unavailable: 0, In development: 1}   # 1 + coverage + digitisation + currency
+      available_base: 1
+      coverage: {Statewide: 1, Selected areas: 0.5, Pilot only: 0.25}
+      digitisation: {Fully digital: 1, Partly digital: 0.5, Non-digital: 0}
+      currency: {Current against schedule: 1, Overdue: 0.5, No schedule: 0}
+  "2.6":
+    method: ordinal
+    ladder: ["No", Informal sources are used, "Yes, for selected datasets",
+             "Yes, for all key datasets"]
+  "2.7":
+    method: ordinal
+    ladder: [No mechanism, Partial or informal mechanism, Formal mechanism]
+  "2.8": {method: not_scored}
+  "3.1":
+    method: ordinal
+    ladder: [None, Under development, Department-specific platforms only,
+             Shared platform for selected departments, Shared statewide platform]
+  "3.2": {method: not_scored}
+  "3.3":
+    method: count
+    none_option: None
+    gates:
+      "Tested disaster recovery": requires_dated_evidence   # design: needs a test date
+  "3.4":
+    method: ordinal
+    ladder: [No integration, Manual exchange, APIs or automated exchange,
+             Common platform or shared services]
+  "3.5":
+    method: ordinal
+    ladder: [Not used, Planned, Pilot projects only, Routine use in selected departments,
+             Routine use across relevant departments]
+  "3.6":
+    method: table
+    row_rule:
+      kind: status_plus_adequacy
+      status: {Unavailable: 0, Planned: 1, Pilot: 2, Operational: 3}
+      adequacy_bonus: {column: adequate_for_needs, options: [Fully, Mostly], add: 1}
+  "3.7":
+    method: highest
+    scores: {None: 0, Planned adoption: 1, Other GNSS systems: 2, RTK/PPK surveying: 2,
+             Total stations or other precision equipment: 2, CORS correction services: 3,
+             NavIC-enabled receivers or services: 3}
+    verified_top: {options: [CORS correction services], score: 4}  # statewide coverage evidenced
+  "3.8": {method: not_scored}
+  "4.1":
+    method: ordinal
+    ladder: [No trained personnel available, Shared or external support only,
+             Selected departments, All relevant departments]
+  "4.2":
+    method: table
+    row_rule: {column: adequacy, scores: {Insufficient: 0, Partly sufficient: 2,
+                                          Sufficient: 4}}   # headcounts never scored
+  "4.3":
+    method: ordinal
+    ladder: [None, Proposed, Informal assignments, Formal posts only,
+             Formal posts and staffing plan]
+  "4.4":
+    method: ordinal
+    ladder: [None, Pilot or planned programmes, Occasional programmes, Regular programmes]
+  "4.5":
+    method: highest
+    scores: {No evaluation: 0, Attendance only: 0, Participant feedback: 1,
+             Pre/post competency assessment: 2, Certification: 3,
+             Workplace application review: 4}
+  "4.6":
+    method: ordinal
+    ladder: [No collaboration, Informal engagement, Proposed, "Formal partnership, inactive",
+             Active formal partnership(s)]
+  "4.7":
+    method: ordinal
+    ladder: [Not used, Occasional or ad hoc, Routine in selected functions,
+             Systematic across relevant functions]
+  "4.8": {method: not_scored}
+  "5.1":
+    method: ordinal
+    ladder: [None identified, Under development, Informal arrangements only,
+             National framework relied upon, Sector-specific instruments, Statewide instrument]
+  "5.2":
+    method: count
+    none_option: None
+  "5.3":
+    method: ordinal
+    ladder: [Documented only, Pilot, Selected departments, Statewide operational,
+             Operational and periodically reviewed]
+  "5.4":
+    method: ordinal
+    ladder: [None identified, Draft safeguards, National requirements relied upon,
+             Sector-specific safeguards, Statewide safeguards]
+    not_scored_options: [Not applicable (explain)]
+  "5.5":
+    method: ordinal
+    ladder: [None identified, Draft safeguards, National requirements relied upon,
+             Sector-specific safeguards, Statewide safeguards]
+  "5.6":
+    method: ordinal
+    ladder: [None identified, Under development, Informal terms, National licence relied upon,
+             Dataset-specific or sector-specific terms, Statewide framework]
+  "5.7":
+    method: ordinal
+    ladder: [None identified, Informal practices, Draft requirements,
+             National standards relied upon,
+             Dataset-specific or sector-specific requirements, Statewide requirements]
+  "5.8":
+    method: ordinal
+    ladder: [None identified, Under development, Informal arrangements,
+             Contractual or administrative arrangements, Statutory arrangements, Both]
+  "5.9": {method: not_scored}
+  "6.1":
+    method: ordinal
+    ladder: [None, Under development, Pilot use, Operational in selected sectors,
+             Routinely integrated across relevant sectors]
+  "6.2":
+    method: table
+    row_rule: {column: status, scores: {None: 0, Planned: 1, Pilot: 2, Operational: 4}}
+  "6.3": {method: not_scored}
+  "6.4":
+    method: ordinal
+    ladder: ["No", Under development, Pilot services only, "Yes, operational"]
+  "6.5":
+    method: count
+    none_option: None
+  "6.6":
+    method: ordinal
+    ladder: ["No", Under development, Pilot use, Operational for selected hazards or stages,
+             Routinely integrated across relevant hazards and stages]
+  "6.7":
+    method: ordinal
+    ladder: ["No", Framework under development, Ad hoc measurement,
+             Regular measurement for selected applications,
+             Regular measurement across relevant applications]
+    top_requires_verified: {cap: 3}   # design: 4 requires published findings
+  "6.8": {method: not_scored}

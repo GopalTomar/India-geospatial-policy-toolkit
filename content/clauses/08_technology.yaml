@@ -1,0 +1,68 @@
+section: {number: 8, key: technology, title: "Technology, platforms, positioning and hosting"}
+clauses:
+  - clause_id: TECH-01
+    item: "3.1"
+    gap: G3.1
+    optional: true
+    objective: "Provide a shared GIS platform for departments."
+    aligns_with: []
+    action_ids: [A-TECH-01]
+    variants:
+      - name: establish
+        text:
+          - "The State will provide a shared GIS platform that departments can use instead of building separate systems."
+  - clause_id: TECH-02
+    item: "3.3"
+    gap: G3.3
+    optional: true
+    objective: "Put operational support in place for geospatial platforms."
+    aligns_with: [R10]
+    action_ids: [A-TECH-02]
+    variants:
+      - name: establish
+        text:
+          - "Each geospatial platform will have assigned staff, maintenance, monitoring, backup with tested recovery, and timely security updates. Cyber incidents will be reported as required by {certin:source(CERTIN2022)}."
+  - clause_id: TECH-03
+    item: "3.4"
+    gap: G3.4
+    optional: true
+    objective: "Integrate departmental platforms."
+    aligns_with: [R04]
+    action_ids: [A-TECH-03]
+    variants:
+      - name: establish
+        text:
+          - "Departmental geospatial platforms will exchange data through documented, open interfaces rather than manual transfer."
+  - clause_id: TECH-04
+    item: "3.5"
+    gap: G3.5
+    optional: true
+    objective: "Use remote sensing for monitoring and planning."
+    aligns_with: []
+    action_ids: [A-TECH-04]
+    variants:
+      - name: establish
+        text:
+          - "The State will use remote sensing to monitor land, water, crops and hazards where this supports departmental needs."
+  - clause_id: TECH-05
+    item: "3.6"
+    gap: G3.6
+    optional: true
+    objective: "Extend geospatial services to user groups without access."
+    aligns_with: [R02, R03]
+    action_ids: [A-TECH-05]
+    variants:
+      - name: establish
+        text:
+          - "Geospatial services will be extended to the following user groups, which the assessment records as without services: {groups:rows(3.6)}."
+  - clause_id: TECH-06
+    item: "3.7"
+    gap: G3.7
+    optional: true
+    objective: "Adopt precision positioning and surveying technology."
+    aligns_with: []
+    action_ids: [A-TECH-06]
+    variants:
+      - name: establish
+        text:
+          - "The State will adopt precision positioning for survey and asset-mapping work, using national positioning infrastructure such as {cors:source(SOI-CORS)} where available."

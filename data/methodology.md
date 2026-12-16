@@ -12,7 +12,8 @@ unverified values are `NULL` with a named official portal to fill them from.
 | Demographics | population, literacy_rate, urban_population_pct, sex_ratio, area_sq_km, population_density | **Filled** (Census 2011) | Census of India 2011 — latest *completed* census (Census 2027 enumeration is ongoing; no figures yet) |
 | Forest | forest_cover_pct | **Partly filled** (3 of 36 — only FSI/PIB-published figures) | FSI ISFR 2023; remaining rows `NULL` → fill from ISFR 2023 Vol II |
 | SDG | sdg_score | **Filled** (all 36) | NITI Aayog SDG India Index 2023-24 (4th edition), cross-validated |
-| Classifications | geography_type, economy_type, hazard_profile, climate_risk_profile, major_crops, major_industries, tourism/startup/digital strength | **Filled** (derived) | Framework taxonomy + NDMA/IMD/CWC/GSI/MoA/DPIIT |
+| Classifications | geography_type, economy_type, hazard_profile, climate_risk_profile, major_crops | **Filled** (derived) | Framework taxonomy + NDMA/IMD/CWC/GSI/MoA |
+| Unsourced ratings | major_industries, tourism/startup/digital-governance strength | **NULL** (removed in v2: hand-assigned, no documented source) | Fill only from a documented official source |
 | Recommendations | recommended_* | **Filled** (derived) | Framework logic (Section 4 below) |
 | Volatile economics | gsdp_rs_crore, per_capita_income_rs, internet_penetration_pct, ease_of_doing_business_rank | **NULL** | Fill from MOSPI / RBI / TRAI / DPIIT (these change yearly) |
 | Readiness | geospatial_readiness_category | **Always NULL** in seed | By design — a readiness tier may exist only as a real in-app user submission |

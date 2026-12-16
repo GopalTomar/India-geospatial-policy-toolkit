@@ -1,0 +1,55 @@
+section: {number: 6, key: data_governance, title: "Data governance"}
+clauses:
+  - clause_id: DGOV-01
+    item: "1.8"
+    gap: G1.8
+    optional: true
+    objective: "Assign responsibility for each unassigned data governance function."
+    aligns_with: []
+    action_ids: [A-DGOV-01]
+    variants:
+      - name: establish
+        text:
+          - "Responsibility will be assigned for the following data governance functions, which the assessment records as unassigned: {functions:rows(1.8)}."
+  - clause_id: DGOV-02
+    item: "2.6"
+    gap: G2.6
+    optional: true
+    objective: "Designate authoritative sources for key datasets."
+    aligns_with: []
+    action_ids: [A-DGOV-02]
+    variants:
+      - name: establish
+        text:
+          - "Each key dataset will have a designated authoritative source and custodian, recorded in the Geospatial Data and Institutional Register."
+  - clause_id: DGOV-02S
+    item: "2.6"
+    trigger: '2.6 in ["Yes, for all key datasets", "Yes, for selected datasets"]'
+    optional: false
+    aligns_with: []
+    variants:
+      - name: strengthen
+        text:
+          - "The designated authoritative sources ({sources:evidence(2.6)}) will be maintained and extended to all key datasets."
+  - clause_id: DGOV-03
+    item: "2.7"
+    gap: G2.7
+    optional: true
+    objective: "Provide a mechanism to resolve conflicts between datasets and control versions."
+    aligns_with: []
+    action_ids: [A-DGOV-03]
+    variants:
+      - name: establish
+        text:
+          - "Where datasets from different sources conflict, the custodians concerned will reconcile them under a documented procedure, with version control and a record of the decision."
+  - clause_id: SDI-05
+    item: "5.7"
+    gap: G5.7
+    optional: true
+    objective: "Set data quality and assurance requirements."
+    aligns_with: []
+    action_ids: [A-SDI-05]
+    variants:
+      - name: establish
+        text:
+          - "Data quality requirements covering accuracy, completeness, currency and lineage will be set for State geospatial datasets, with assurance by the custodian before publication."

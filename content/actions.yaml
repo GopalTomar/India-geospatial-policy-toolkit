@@ -1,0 +1,116 @@
+# Roadmap action library. STATUS: draft, pending Geospatial Programme review.
+# Actions enter a roadmap only from gaps the State selected. phase = indicative year
+# (1, 2, 3 or 5); a dependency in the roadmap pushes an action to the dependency's year or
+# later. owner_type is an institution type; owner_from_item names the body only when that
+# question's detail is backed by Documented or Verified evidence. Where an order or
+# notification may be required the action carries the flag and the relevant authority type
+# only; the toolkit never drafts order text. KPI targets are always left blank.
+library_version: actions_v1
+phases: [1, 2, 3, 5]
+actions:
+  - {id: A-INST-01, title: "Designate a State geospatial nodal agency or cell", phase: 1,
+     owner_type: "Department responsible for IT / e-governance or science and technology",
+     depends_on: [], order_or_notification_may_be_required: true,
+     relevant_authority_type: "State Government (department administering the nodal function)",
+     kpi_ids: [K-INST-01]}
+  - {id: A-INST-02, title: "Assign coordination, data-management and standards functions to the nodal body", phase: 1,
+     owner_type: "State geospatial nodal agency or cell", owner_from_item: "1.1",
+     depends_on: [A-INST-01], kpi_ids: [K-INST-02]}
+  - {id: A-INST-03, title: "Constitute a formal interdepartmental coordination mechanism", phase: 1,
+     owner_type: "General Administration Department or Chief Secretary's office",
+     depends_on: [], order_or_notification_may_be_required: true,
+     relevant_authority_type: "State Government (General Administration Department or Chief Secretary's office)",
+     kpi_ids: [K-INST-03]}
+  - {id: A-INST-04, title: "Agree a route for resolving disagreements between departments", phase: 2,
+     owner_type: "Interdepartmental coordination mechanism", depends_on: [A-INST-03], kpi_ids: [K-INST-04]}
+  - {id: A-FIN-01, title: "Identify a budget head and seek approved funding", phase: 1,
+     owner_type: "Finance Department, with the nodal agency", depends_on: [],
+     order_or_notification_may_be_required: true,
+     relevant_authority_type: "Finance Department (budget sanction)", kpi_ids: [K-FIN-01]}
+  - {id: A-DGOV-01, title: "Assign responsibility for each unassigned data governance function", phase: 2,
+     owner_type: "State geospatial nodal agency or cell", owner_from_item: "1.1",
+     depends_on: [A-INST-01], kpi_ids: [K-DGOV-01]}
+  - {id: A-DGOV-02, title: "Designate authoritative sources and custodians for key datasets", phase: 2,
+     owner_type: "State geospatial nodal agency or cell, with custodian departments", owner_from_item: "1.1",
+     depends_on: [A-INST-03], order_or_notification_may_be_required: true,
+     relevant_authority_type: "State Government (department administering the nodal function)",
+     kpi_ids: [K-DGOV-02]}
+  - {id: A-DGOV-03, title: "Adopt a procedure for reconciling conflicting datasets, with version control", phase: 3,
+     owner_type: "State geospatial nodal agency or cell", owner_from_item: "1.1",
+     depends_on: [A-DGOV-02], kpi_ids: [K-DGOV-03]}
+  - {id: A-SDI-01, title: "Develop shared geospatial infrastructure (State geoportal or SDI)", phase: 2,
+     owner_type: "State geospatial nodal agency or IT department", depends_on: [A-INST-01], kpi_ids: [K-SDI-01]}
+  - {id: A-SDI-02, title: "Adopt common geospatial data standards", phase: 2,
+     owner_type: "State geospatial nodal agency or cell", owner_from_item: "1.1",
+     depends_on: [A-INST-01], kpi_ids: [K-SDI-02]}
+  - {id: A-SDI-03, title: "Build and maintain a metadata catalogue to the Indian metadata standard", phase: 3,
+     owner_type: "State geospatial nodal agency or cell", owner_from_item: "1.1",
+     depends_on: [A-SDI-02], kpi_ids: [K-SDI-03]}
+  - {id: A-SDI-04, title: "Make foundational datasets available and current", phase: 3,
+     owner_type: "Custodian departments of the foundational datasets, with the nodal agency",
+     depends_on: [A-DGOV-02], kpi_ids: [K-SDI-04]}
+  - {id: A-SDI-05, title: "Set data quality and assurance requirements", phase: 3,
+     owner_type: "State geospatial nodal agency or cell", owner_from_item: "1.1",
+     depends_on: [A-SDI-02], kpi_ids: [K-SDI-05]}
+  - {id: A-TECH-01, title: "Provide a shared GIS platform for departments", phase: 3,
+     owner_type: "IT department or State geospatial nodal agency", depends_on: [A-INST-01], kpi_ids: [K-TECH-01]}
+  - {id: A-TECH-02, title: "Put staff, maintenance, monitoring, tested backup and security updates in place for each platform", phase: 1,
+     owner_type: "Operator of each geospatial platform", depends_on: [], kpi_ids: [K-TECH-02]}
+  - {id: A-TECH-03, title: "Integrate departmental platforms through documented open interfaces", phase: 3,
+     owner_type: "IT department", depends_on: [A-SDI-02], kpi_ids: [K-TECH-03]}
+  - {id: A-TECH-04, title: "Use remote sensing for monitoring and planning", phase: 3,
+     owner_type: "State remote sensing application centre or equivalent", depends_on: [], kpi_ids: [K-TECH-04]}
+  - {id: A-TECH-05, title: "Extend geospatial services to user groups without access", phase: 3,
+     owner_type: "IT department or State geospatial nodal agency", depends_on: [A-SDI-01], kpi_ids: [K-TECH-05]}
+  - {id: A-TECH-06, title: "Adopt precision positioning for survey and asset mapping", phase: 2,
+     owner_type: "Revenue / survey department", depends_on: [], kpi_ids: [K-TECH-06]}
+  - {id: A-CAP-01, title: "Give departments access to trained geospatial personnel", phase: 1,
+     owner_type: "General Administration / personnel department", depends_on: [], kpi_ids: [K-CAP-01]}
+  - {id: A-CAP-02, title: "Prepare a geospatial staffing plan and create posts where needed", phase: 2,
+     owner_type: "General Administration / personnel department, with the Finance Department",
+     depends_on: [A-INST-01], order_or_notification_may_be_required: true,
+     relevant_authority_type: "Finance Department and General Administration Department (creation of posts)",
+     kpi_ids: [K-CAP-02]}
+  - {id: A-CAP-03, title: "Run geospatial training programmes", phase: 2,
+     owner_type: "State administrative training institute, with the nodal agency", depends_on: [], kpi_ids: [K-CAP-03]}
+  - {id: A-CAP-04, title: "Evaluate training outcomes", phase: 3,
+     owner_type: "State administrative training institute", depends_on: [A-CAP-03], kpi_ids: [K-CAP-04]}
+  - {id: A-CAP-05, title: "Enter into formal academic and industry collaboration for skills", phase: 2,
+     owner_type: "State geospatial nodal agency, with the higher education department", depends_on: [], kpi_ids: [K-CAP-05]}
+  - {id: A-CAP-06, title: "Record the use of geospatial information in decisions", phase: 3,
+     owner_type: "Planning department", depends_on: [], kpi_ids: [K-CAP-06]}
+  - {id: A-SHARE-01, title: "Adopt a geospatial data sharing and access framework", phase: 2,
+     owner_type: "Department responsible for IT / e-governance, with the nodal agency",
+     depends_on: [A-INST-03], order_or_notification_may_be_required: true,
+     relevant_authority_type: "State Government (department responsible for IT / e-governance)",
+     kpi_ids: [K-SHARE-01]}
+  - {id: A-SHARE-02, title: "Prescribe access classes, classification criteria and request procedures", phase: 3,
+     owner_type: "Department responsible for IT / e-governance, with the nodal agency",
+     depends_on: [A-SHARE-01], kpi_ids: [K-SHARE-02]}
+  - {id: A-SHARE-03, title: "Put the documented sharing framework into practice and report on it", phase: 3,
+     owner_type: "State geospatial nodal agency or cell", owner_from_item: "1.1",
+     depends_on: [A-SHARE-01], kpi_ids: [K-SHARE-03]}
+  - {id: A-SHARE-04, title: "Establish safeguards for geospatial data relating to identifiable individuals", phase: 1,
+     owner_type: "Departments holding personal data in geospatial form, with the IT department",
+     depends_on: [], kpi_ids: [K-SHARE-04]}
+  - {id: A-SHARE-05, title: "Assign security responsibilities and incident escalation for sensitive geospatial data", phase: 1,
+     owner_type: "IT department (information security)", depends_on: [], kpi_ids: [K-SHARE-05]}
+  - {id: A-SHARE-06, title: "State a reuse licence for published geospatial datasets", phase: 3,
+     owner_type: "Department responsible for IT / e-governance, with the nodal agency",
+     depends_on: [A-SHARE-01], order_or_notification_may_be_required: true,
+     relevant_authority_type: "State Government (department responsible for IT / e-governance)",
+     kpi_ids: [K-SHARE-06]}
+  - {id: A-SHARE-07, title: "Define accountability and remedies for geospatial data and services", phase: 3,
+     owner_type: "Law Department, with the nodal agency", depends_on: [A-SHARE-01], kpi_ids: [K-SHARE-07]}
+  - {id: A-APP-01, title: "Use geospatial applications in planning and monitoring", phase: 3,
+     owner_type: "Sector departments, with the planning department", depends_on: [A-TECH-01], kpi_ids: [K-APP-01]}
+  - {id: A-APP-02, title: "Develop geospatial applications for sectors that have none", phase: 3,
+     owner_type: "Sector departments, with the planning department", depends_on: [A-TECH-01], kpi_ids: [K-APP-02]}
+  - {id: A-APP-03, title: "Provide citizen-facing geospatial services", phase: 3,
+     owner_type: "IT / e-governance department", depends_on: [A-SDI-01], kpi_ids: [K-APP-03]}
+  - {id: A-APP-04, title: "Make citizen services accessible, multilingual and low-bandwidth", phase: 5,
+     owner_type: "IT / e-governance department", depends_on: [A-APP-03], kpi_ids: [K-APP-04]}
+  - {id: A-APP-05, title: "Use geospatial technologies across disaster risk management", phase: 2,
+     owner_type: "State Disaster Management Authority", depends_on: [], kpi_ids: [K-APP-05]}
+  - {id: A-MON-01, title: "Measure and publish the outcomes of geospatial applications", phase: 5,
+     owner_type: "Planning department", depends_on: [A-APP-01], kpi_ids: [K-MON-01]}

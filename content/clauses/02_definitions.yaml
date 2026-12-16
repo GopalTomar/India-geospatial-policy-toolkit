@@ -1,0 +1,10 @@
+section: {number: 2, key: definitions, title: "Definitions"}
+# The builder adds, from the questionnaire glossary, each term that appears in the policy.
+clauses:
+  - clause_id: DEF-01
+    optional: false
+    aligns_with: []
+    variants:
+      - name: default
+        text:
+          - "In this policy, unless the context requires otherwise, the following terms have the meanings given below."

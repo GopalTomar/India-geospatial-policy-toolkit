@@ -33,10 +33,10 @@ development_priorities,string,,State development priorities,User-set (in-app),cu
 hazard_profile,string,,Dominant natural hazards,NDMA/IMD/CWC/GSI/BIS seismic zonation,current,Medium,
 climate_risk_profile,string,,Key climate risks,Derived from hazard + IPCC/IMD,current,Medium,
 major_crops,string,,Principal crops,Ministry of Agriculture (derived),current,Medium,
-major_industries,string,,Key industries,DPIIT / State IDCs (derived),current,Medium,
-tourism_strength,string,High/Medium/Low,Qualitative tourism strength,Ministry of Tourism (derived),current,Medium,
-startup_ecosystem_strength,string,High/Medium/Low,Qualitative startup strength,Startup India / DPIIT (derived),current,Medium,
-digital_governance_maturity,string,High/Medium/Low,Qualitative e-gov maturity,MeitY (derived),current,Medium,
+major_industries,string,,Key industries,Not yet sourced,current,,NULL until filled from a documented official source (hand-assigned values removed in v2)
+tourism_strength,string,High/Medium/Low,Qualitative tourism strength,Not yet sourced,current,,NULL until filled from a documented official source (hand-assigned values removed in v2)
+startup_ecosystem_strength,string,High/Medium/Low,Qualitative startup strength,Not yet sourced,current,,NULL until filled from a documented official source (hand-assigned values removed in v2)
+digital_governance_maturity,string,High/Medium/Low,Qualitative e-gov maturity,Not yet sourced,current,,NULL until filled from a documented official source (hand-assigned values removed in v2)
 geospatial_readiness_category,string,,Readiness tier,In-app Readiness Assessment ONLY,n/a,User,Always NULL in seed (authenticity guarantee)
 recommended_geospatial_focus_areas,string,,Framework-derived GIS focus areas,Framework logic (derived),current,Derived,
 recommended_priority_sectors,string,,Framework-derived priority sectors,Framework logic (derived),current,Derived,

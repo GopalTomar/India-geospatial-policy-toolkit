@@ -103,9 +103,7 @@ def render():
     m2.metric("Urban (2011)", _num(row.get("urban_population_pct"), "%"))
     m3.metric("Forest cover", _pct2(row.get("forest_cover_pct")))
     m3.metric("SDG score", _int(row.get("sdg_score")))
-    ra = db.latest_assessment(code)
-    m4.metric("Readiness tier", ra["tier"] if ra else DNA)
-    m4.metric("Readiness score", f"{ra['composite_score']}/100" if ra else DNA)
+    m4.metric("Readiness", "See the Assessment Report")
 
     _src = []
     if data_loader.available(row.get("forest_cover_pct")):
@@ -148,5 +146,5 @@ def render():
     toolkit.mark_done("context", name)
     st.divider()
     toolkit.next_action(
-        f"Assess {name}'s geospatial readiness to get a capacity tier.",
-        "readiness", "Go to Readiness Assessment")
+        f"Answer the questionnaire for {name}, with evidence.",
+        "assessment", "Go to the questionnaire")

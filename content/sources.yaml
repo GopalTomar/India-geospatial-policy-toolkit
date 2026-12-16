@@ -1,0 +1,51 @@
+# Verified sources (BUILD_BRIEF Appendix A), human-checked on 2026-12-08.
+# Add no source without a human-checked URL. clause references live on requirements
+# and stay null until a person reads the primary text.
+# binding: yes | policy | licence | standard | advisory | reference | no
+# use: state_evidence_reference (may be cited in a State's register) or best_practice_only
+checked_on: 2026-12-08
+sources:
+  - {id: NGP2022, title: "National Geospatial Policy, 2022", issuer: "DST, S.O. 6095(E)",
+     date: "28 Dec 2022", url: "https://surveyofindia.gov.in/UserFiles/files/National%20Geospatial%20Policy.pdf",
+     binding: policy}
+  - {id: GUIDE2021, title: "Guidelines for acquiring and producing Geospatial Data and Geospatial Data Services including Maps",
+     issuer: DST, date: "15 Feb 2021", url: "https://onlinemaps.surveyofindia.gov.in/GeospatialGuidelines.aspx",
+     binding: "yes"}
+  - {id: NDSAP2012, title: "National Data Sharing and Accessibility Policy", issuer: "DST, Gazette",
+     date: "17 Mar 2012", url: "https://dst.gov.in/national-data-sharing-and-accessibility-policy-0",
+     binding: policy}
+  - {id: GODL2017, title: "Government Open Data License – India", issuer: MeitY, date: "10 Feb 2017",
+     url: "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf", binding: licence}
+  - {id: DPDP2023, title: "Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025 (phased)",
+     issuer: MeitY, date: "Rules notified Nov 2025", url: "https://pib.gov.in/PressReleasePage.aspx?PRID=2190655",
+     binding: "yes"}
+  - {id: CERTIN2022, title: "CERT-In Directions under s.70B(6) IT Act", issuer: CERT-In, date: "28 Apr 2022",
+     url: "https://pib.gov.in/PressReleasePage.aspx?PRID=1820904", binding: "yes"}
+  - {id: NFDS2026, title: "National Framework for Data Sharing within and outside Government",
+     issuer: Committee of Secretaries, date: "15 May 2026", url: "https://negd.gov.in/ndg/",
+     binding: policy}
+  - {id: BIS-LITD22, title: "BIS LITD 22 geospatial standards (IS 16439, IS 16554, IS 13393)",
+     issuer: BIS, date: null,
+     url: "https://services.bis.gov.in/php/BIS_2.0/bisconnect/pow_new/Pow/download_pow_pdf_dept_commtt/66/330",
+     binding: standard}
+  - {id: SOI-CORS, title: "Survey of India CORS network", issuer: "SoI / DST", date: null,
+     url: "https://dst.gov.in/node/7365", binding: "no"}
+  - {id: ULPIN, title: "ULPIN (Bhu-Aadhaar) under DILRMP", issuer: DoLR, date: null,
+     url: "https://dolr.gov.in/ulpin/", binding: "no"}
+  - {id: DIGIPIN, title: DIGIPIN, issuer: Department of Posts, date: null,
+     url: "https://indiapost.gov.in/VAS/Pages/digipin.aspx", binding: "no"}
+  - {id: GATISHAKTI, title: "PM GatiShakti NMP and State Master Plans", issuer: "DPIIT / BISAG-N",
+     date: null, url: "https://pib.gov.in/PressReleasePage.aspx?PRID=2322164", binding: "no"}
+  - {id: ABDB, title: "Administrative Boundary Data Base (Lok Sabha USQ 742, 4 Feb 2026)", issuer: DST,
+     date: "4 Feb 2026", url: "https://eparlib.sansad.in/bitstream/123456789/3020527/1/AU742_TOhSXh.pdf",
+     binding: "no"}
+  - {id: DST-WP-2026, title: "White Paper: India's Geospatial Capacity Building Strategy", issuer: DST,
+     date: "Oct 2026", url: "https://www.dst.gov.in/static/uploads/2026/11/e8d0733cd9924a0e8d24441ce5217abe.pdf",
+     binding: advisory}
+  - {id: UN-IGIF, title: "UN-IGIF Implementation Guide", issuer: UN-GGIM, date: "Mar 2023",
+     url: "https://ggim.un.org/UN-IGIF/documents/Solving_the_Puzzle_FINAL_17Mar2023.pdf", binding: reference}
+best_practice_only:
+  - {id: DELHI-GSDI-2011, title: "Delhi Geo-Spatial Data Infrastructure Act, 2011",
+     url: "https://www.indiacode.nic.in/bitstream/123456789/13623/1/gsdl_act.pdf"}
+  - {id: AP-GO-MS6-2026, title: "Andhra Pradesh G.O. Ms. No. 6, ITE&C, 17 Mar 2026",
+     url: "https://apsac.ap.gov.in/wp-content/uploads/2026/03/2026ITC_40920_MS6_E.pdf"}

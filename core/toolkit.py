@@ -5,14 +5,14 @@ Provides:
   * inject_theme()      — institutional (Takshashila-style) CSS
   * workflow state       — selected State/UT + per-step completion, in session_state
   * UI components        — tool_intro, next_action, summary_panel, action_card,
-                           progress, status_pill, sidebar_nav
+                           progress, status_pill
 
 Everything is grounded in real artifacts (DB assessments, session outputs); no
 state facts or scores are invented here.
 """
-import streamlit as st
+import html
 
-import config
+import streamlit as st
 
 # ---------------------------------------------------------------------------
 # Workflow definition (the 8 guided steps -> the tool page that fulfils each)
@@ -20,12 +20,7 @@ import config
 STEPS = [
     ("select", "Select State/UT", "india_map"),
     ("context", "Build State Context", "state_explorer"),
-    ("readiness", "Readiness Assessment", "readiness"),
-    ("gaps", "Review Gaps", "gap_analysis"),
-    ("roadmap", "Generate Roadmap", "roadmap_generator"),
-    ("draft", "Draft Policy", "policy_generator"),
-    ("compliance", "Check Compliance", "legal_compliance"),
-    ("export", "Export Toolkit Package", "exporter"),
+    ("assess", "Answer the questionnaire with evidence", "assessment"),
 ]
 STEP_KEYS = [s[0] for s in STEPS]
 STEP_LABELS = {s[0]: s[1] for s in STEPS}
@@ -76,25 +71,8 @@ def is_done(step, name=None):
     name = name or active_state()
     if not name:
         return False
-    # Derive completion from real artifacts where possible.
     if step == "select":
         return bool(name)
-    if step == "readiness":
-        from core import db, data_loader
-        r = data_loader.get_state(name)
-        return bool(r and db.latest_assessment(r["state_code"]))
-    if step == "roadmap":
-        rm = st.session_state.get("last_roadmap")
-        return bool(rm and rm.get("state") == name)
-    if step == "draft":
-        p = st.session_state.get("last_policy")
-        return bool(p and p.get("state_name") == name)
-    if step == "compliance":
-        c = st.session_state.get("last_compliance")
-        return bool(c and c.get("state") == name)
-    if step == "export":
-        pk = st.session_state.get("last_package")
-        return bool(pk and pk.get("state_name") == name)
     return name in _done_set(step)
 
 
@@ -190,17 +168,18 @@ def tool_intro(title, helps, inputs, outputs, step=None):
         if i is not None:
             st.markdown(
                 f'<div class="tk-kicker">Step {i + 1} of {len(STEPS)} · '
-                f'{STEP_LABELS[step]}</div>', unsafe_allow_html=True)
+                f'{html.escape(STEP_LABELS[step])}</div>', unsafe_allow_html=True)
     st.markdown(
-        f'<div class="tk-intro"><b>What this tool helps you do:</b> {helps}<br>'
-        f'<b>Required input:</b> {inputs}<br>'
-        f'<b>You will get:</b> {outputs}</div>',
+        f'<div class="tk-intro"><b>What this tool helps you do:</b> {html.escape(helps)}<br>'
+        f'<b>Required input:</b> {html.escape(inputs)}<br>'
+        f'<b>You will get:</b> {html.escape(outputs)}</div>',
         unsafe_allow_html=True)
 
 
 def next_action(message, page_key, button_label):
     """'Next recommended action' block with a navigation button."""
-    st.markdown(f'<div class="tk-next"><b>Next recommended action:</b> {message}</div>',
+    st.markdown(f'<div class="tk-next"><b>Next recommended action:</b> '
+                f'{html.escape(message)}</div>',
                 unsafe_allow_html=True)
     if st.button(f"➡️ {button_label}", key=f"next_{page_key}_{button_label}", type="primary"):
         nav_to(page_key)
@@ -223,12 +202,12 @@ def require_state():
 def action_card(title, what, need, give, button_label, page_key):
     """Homepage action card."""
     with st.container(border=True):
-        st.markdown(f"#### {title}")
-        st.markdown(f"<span class='tk-kicker'>What it does</span><br>{what}",
+        st.markdown(f"#### {html.escape(title)}")
+        st.markdown(f"<span class='tk-kicker'>What it does</span><br>{html.escape(what)}",
                     unsafe_allow_html=True)
-        st.markdown(f"<span class='tk-kicker'>You provide</span><br>{need}",
+        st.markdown(f"<span class='tk-kicker'>You provide</span><br>{html.escape(need)}",
                     unsafe_allow_html=True)
-        st.markdown(f"<span class='tk-kicker'>You get</span><br>{give}",
+        st.markdown(f"<span class='tk-kicker'>You get</span><br>{html.escape(give)}",
                     unsafe_allow_html=True)
         if st.button(button_label, key=f"card_{page_key}", type="primary",
                      use_container_width=True):
@@ -245,98 +224,8 @@ def progress(step_key):
 
 
 def summary_panel(location=None):
-    """Toolkit status panel (active state + workflow statuses)."""
+    """Active State/UT for the context tools."""
     target = location or st.sidebar
     name = active_state() or "— none —"
-    target.markdown('<div class="tk-section">Toolkit status</div>', unsafe_allow_html=True)
-    target.markdown(f"**Active State/UT:** {name}")
-    cs = current_step()
-    target.markdown(f"**Current step:** {cs + 1} of {len(STEPS)} · {STEP_LABELS[STEP_KEYS[cs]]}")
-    rows = [
-        ("Readiness", status_label("readiness")),
-        ("Roadmap", status_label("roadmap")),
-        ("Policy draft", status_label("draft")),
-        ("Compliance", status_label("compliance")),
-        ("Export package", status_label("export")),
-    ]
-    html = "".join(f"<div style='margin:.15rem 0'>{lbl}: {_pill(stt)}</div>"
-                   for lbl, stt in rows)
-    target.markdown(html, unsafe_allow_html=True)
-
-
-# ---------------------------------------------------------------------------
-# Sidebar workflow navigation
-# ---------------------------------------------------------------------------
-NAV_SECTIONS = [
-    ("Start", [("🧭 Toolkit Home", "home"), ("▶️ Guided Workflow", "workflow")]),
-    ("Step 1 · Context", [
-        ("State Context Builder", "state_explorer"),
-        ("India Map / State Selector", "india_map"),
-        ("Framework Q&A Assistant", "copilot")]),
-    ("Step 2 · Diagnose", [
-        ("Readiness Assessment Tool", "readiness"),
-        ("Legal Compliance Checker", "legal_compliance"),
-        ("Gap Analysis Summary", "gap_analysis")]),
-    ("Step 3 · Plan", [
-        ("Roadmap Generator", "roadmap_generator"),
-        ("Best Practices Reference", "best_practices"),
-        ("Citizen Impact Planner", "citizen_impact"),
-        ("Entrepreneurship Explorer", "entrepreneurship")]),
-    ("Step 4 · Draft", [
-        ("Policy Drafting Tool", "policy_generator"),
-        ("Policy Copilot", "copilot")]),
-    ("Step 5 · Compare & Export", [
-        ("State Benchmarking Tool", "comparison"),
-        ("Policy Package Exporter", "exporter")]),
-]
-
-
-def sidebar_nav(active_page):
-    st.sidebar.markdown(f"### 🛰️ State Geospatial<br>Policy Toolkit", unsafe_allow_html=True)
-    st.sidebar.caption("A practical toolkit for Indian States & UTs")
-    for section, items in NAV_SECTIONS:
-        st.sidebar.markdown(f'<div class="tk-section">{section}</div>', unsafe_allow_html=True)
-        for label, key in items:
-            is_active = (key == active_page)
-            if st.sidebar.button(label, key=f"nav_{key}_{label}",
-                                 type="primary" if is_active else "secondary"):
-                if not is_active:
-                    nav_to(key)
-    st.sidebar.divider()
-    summary_panel()
-
-
-def ai_settings_panel(location=None):
-    """Let each user supply their OWN Groq API key (session-only, never saved to disk).
-    The whole toolkit works without a key; a key only enables AI prose synthesis."""
-    from core import llm
-    target = location or st.sidebar
-    source = llm.key_source()
-    icon = {"session": "🟢", "server": "🟢", "none": "⚪"}[source]
-    label = {"session": "AI on (your key)",
-             "server": "AI on (server key)",
-             "none": "AI off (offline mode)"}[source]
-    with target.expander(f"{icon} AI settings — {label}", expanded=(source == "none")):
-        st.caption("Bring your own Groq API key to enable AI-assisted policy drafting "
-                   "and the Q&A copilot. The toolkit works fully without it — every "
-                   "feature falls back to framework-only output.")
-        key = st.text_input("Groq API key", type="password",
-                            value=st.session_state.get("groq_api_key", ""),
-                            placeholder="gsk_…", key="groq_api_key_input")
-        model = st.text_input("Model (optional)",
-                              value=st.session_state.get("groq_model", ""),
-                              placeholder=config.GROQ_MODEL, key="groq_model_input")
-        c1, c2 = st.columns(2)
-        if c1.button("Save & test", key="ai_save_test", type="primary"):
-            st.session_state["groq_api_key"] = key.strip()
-            st.session_state["groq_model"] = model.strip()
-            ok, msg = llm.ping()
-            (st.success if ok else st.warning)(msg)
-        if c2.button("Clear key", key="ai_clear"):
-            st.session_state.pop("groq_api_key", None)
-            st.session_state.pop("groq_model", None)
-            st.session_state.pop("groq_api_key_input", None)
-            st.session_state.pop("groq_model_input", None)
-            st.rerun()
-        st.caption("🔒 Your key is kept only for this browser session and is never "
-                   "written to disk or shared. Get a free key at console.groq.com/keys.")
+    target.markdown('<div class="tk-section">Context</div>', unsafe_allow_html=True)
+    target.markdown(f"**Active State/UT:** {html.escape(name)}")

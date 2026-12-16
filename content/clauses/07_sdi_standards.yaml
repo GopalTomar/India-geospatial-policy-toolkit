@@ -1,0 +1,55 @@
+section: {number: 7, key: sdi_standards, title: "Spatial data infrastructure, standards and metadata"}
+clauses:
+  - clause_id: SDI-01
+    item: "2.1"
+    gap: G2.1
+    optional: true
+    objective: "Develop shared geospatial infrastructure for State data."
+    aligns_with: [R02]
+    action_ids: [A-SDI-01]
+    variants:
+      - name: establish
+        text:
+          - "The State will develop shared geospatial infrastructure through which departmental datasets can be discovered, accessed and offered as a partnering data node to national platforms, consistent with {ngp:source(NGP2022)}."
+  - clause_id: SDI-02
+    item: "2.3"
+    gap: G2.3
+    optional: true
+    objective: "Adopt common geospatial data standards."
+    aligns_with: [R04]
+    action_ids: [A-SDI-02]
+    variants:
+      - name: establish
+        text:
+          - "The State will adopt common geospatial data standards, giving preference to Indian standards published by {bis:source(BIS-LITD22)} and to open international standards."
+  - clause_id: SDI-02S
+    item: "2.3"
+    trigger: '2.3 in ["Yes, statewide", "Yes, for selected departments or datasets"]'
+    optional: false
+    aligns_with: [R04]
+    variants:
+      - name: strengthen
+        text:
+          - "The standards already adopted ({standards:evidence(2.3)}) will continue to apply and will be extended to all State geospatial datasets."
+  - clause_id: SDI-03
+    item: "2.4"
+    gap: G2.4
+    optional: true
+    objective: "Maintain a metadata catalogue of State geospatial datasets."
+    aligns_with: [R04, R12]
+    action_ids: [A-SDI-03]
+    variants:
+      - name: establish
+        text:
+          - "Every State geospatial dataset will be described in a metadata catalogue, documented to the Indian metadata standard ({bis:source(BIS-LITD22)})."
+  - clause_id: SDI-04
+    item: "2.5"
+    gap: G2.5
+    optional: true
+    objective: "Make foundational datasets available and current."
+    aligns_with: []
+    action_ids: [A-SDI-04]
+    variants:
+      - name: establish
+        text:
+          - "The State will make the following foundational datasets available and keep them current against a published update schedule: {datasets:rows(2.5)}."

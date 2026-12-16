@@ -1,10 +1,9 @@
 """
-Interactive India map with multiple base layers (Street / Satellite / Terrain /
-Light / Dark) switchable via a layer control, a choropleth/category overlay keyed
-robustly to whatever property names your GeoJSON uses, hover tooltips, and an
+Interactive India map with base layers (Street / Satellite / Terrain) switchable via a
+layer control, a choropleth/category overlay keyed robustly to whatever property names your GeoJSON uses, hover tooltips, and an
 optional district-boundary overlay.
 
-Rendering uses streamlit.components.v1.html(map.get_root().render(), ...) which
+Rendering uses st.iframe(map.get_root().render(), ...) which
 renders reliably across streamlit-folium versions (the previous st_folium(width=None)
 call could collapse to zero size and show a blank area).
 """
@@ -12,7 +11,6 @@ import os
 import re
 
 import streamlit as st
-import streamlit.components.v1 as components
 
 import config
 from core import data_loader, geojson_loader
@@ -91,9 +89,9 @@ def render():
 
     try:
         import folium  # noqa: F401
-    except Exception:
+    except ImportError:
         st.warning("`folium` is not installed — showing a data view. "
-                   "Install it with `pip install folium streamlit-folium`.")
+                   "Install it with `pip install folium`.")
         _render_fallback(df, field, field_label)
         return
 
@@ -105,7 +103,7 @@ def render():
         return
 
     html, matched, total = _build_map(df, gj, field, field_label, show_districts)
-    components.html(html, height=580, scrolling=False)
+    st.iframe(html, height=580)   # map HTML is built only from repository data
 
     if field is not None:
         st.caption(f"Matched {matched}/{total} GeoJSON features to dataset rows. "
@@ -129,15 +127,14 @@ def render():
 
 
 def _build_map(df, gj, field, label, show_districts):
-    import folium
     import branca.colormap as cm
+    import folium
 
     m = folium.Map(location=[22.6, 80.0], zoom_start=4, tiles=None, control_scale=True)
 
     # --- Base layers (the "different formats") ---
     folium.TileLayer("OpenStreetMap", name="Street", show=True).add_to(m)
-    folium.TileLayer("CartoDB positron", name="Light", show=False).add_to(m)
-    folium.TileLayer("CartoDB dark_matter", name="Dark", show=False).add_to(m)
+    # CartoDB Light/Dark layers removed: CartoDB tiles now need an API key (zero-cost rule).
     folium.TileLayer(
         tiles="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
         attr="Tiles &copy; Esri", name="Satellite", show=False, max_zoom=19).add_to(m)
@@ -294,9 +291,9 @@ def _load_districts():
         return None
     try:
         import json
-        with open(path, "r", encoding="utf-8") as f:
+        with open(path, encoding="utf-8") as f:
             return json.load(f)
-    except Exception:
+    except (OSError, ValueError):
         return None
 
 
@@ -316,5 +313,5 @@ def _render_fallback(df, field, label):
             st.dataframe(df.groupby(field)["state_name"].apply(
                 lambda s: ", ".join(sorted(s))).rename("States/UTs"),
                 use_container_width=True)
-    except Exception:
+    except Exception:  # noqa: BLE001 — any charting failure falls back to the table
         st.dataframe(df[["state_name", field]], use_container_width=True, hide_index=True)

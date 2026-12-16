@@ -1,0 +1,40 @@
+# Keeps the free Supabase project from pausing: a read-only "SELECT 1" every two days.
+# Needs the repository secret SUPABASE_DB_URL (Postgres connection string, read access is
+# enough). Prints only "ok" or a generic failure line; never the URL or an error message.
+name: Supabase keep-alive
+
+on:
+  schedule:
+    - cron: "17 3 */2 * *"   # 03:17 UTC every second day
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7
+        with:
+          python-version: "3.12"
+      - name: Install the Postgres driver
+        run: python -m pip install --quiet "psycopg[binary]==3.3.10"
+      - name: SELECT 1
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        shell: python
+        run: |
+          import os, sys
+          url = os.environ.get("SUPABASE_DB_URL", "")
+          if not url:
+              print("::warning::SUPABASE_DB_URL is not set; keep-alive skipped")
+              sys.exit(0)
+          try:
+              import psycopg
+              with psycopg.connect(url, connect_timeout=20) as conn:
+                  conn.execute("SELECT 1").fetchone()
+          except Exception:
+              print("keep-alive failed (details withheld)")
+              sys.exit(1)
+          print("ok")

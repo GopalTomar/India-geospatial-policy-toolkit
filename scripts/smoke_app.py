@@ -62,6 +62,26 @@ def _signed_in(email):
     return at
 
 
+def _suspend_reactivate_round_trip() -> list[str]:
+    """A signed-in viewer is shut out at the next page load once suspended, and gets back
+    in with the same account after reactivation (no new registration)."""
+    from services import users
+    failures = []
+    admin = users.actor_for(users.get_user("dev-admin"))
+    at = _signed_in("viewer.tl@example.org")
+    users.suspend(admin, "dev-viewer-tl", "smoke test")
+    at.run()                               # the same session's next page load
+    text = " ".join(w.value for w in at.warning)
+    if "suspended" not in text or at.sidebar.button:
+        failures.append("suspended viewer kept access")
+    users.reactivate(admin, "dev-viewer-tl")
+    at = _signed_in("viewer.tl@example.org")
+    if not at.sidebar.button or at.exception:
+        failures.append("reactivated viewer could not sign in again")
+    print("suspend/reactivate round trip checked")
+    return failures
+
+
 def main() -> int:
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         aid = _setup(Path(tmp))
@@ -87,6 +107,7 @@ def main() -> int:
         next(b for b in at.sidebar.button if b.key == "nav_step_5").click().run()
         if at.session_state[f"stage_key_{aid}"] != "download" or at.exception:
             failures.append("stepper did not open the Downloads stage")
+        failures += _suspend_reactivate_round_trip()
         for f in failures:
             print("FAIL", f)
         print("smoke: OK" if not failures else f"smoke: {len(failures)} failure(s)")

@@ -40,6 +40,7 @@ class Actor:
 PERMISSIONS: dict[str, frozenset[str]] = {
     # administration
     "users.manage": frozenset({"admin"}),
+    "audit.view": frozenset({"admin"}),
     "telemetry.view": frozenset({"admin"}),
     "backup.run": frozenset({"admin"}),
     "library.manage": frozenset({"admin"}),
@@ -71,7 +72,8 @@ PERMISSIONS: dict[str, frozenset[str]] = {
 }
 
 # Actions that are not about one State's content (no scope check).
-UNSCOPED = {"users.manage", "telemetry.view", "backup.run", "library.manage", "budget.view",
+UNSCOPED = {"users.manage", "audit.view", "telemetry.view", "backup.run", "library.manage",
+            "budget.view",
             "copilot.query"}
 
 

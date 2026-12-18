@@ -14,6 +14,7 @@ import config
 from core import database
 from core.database import session_scope
 from core.models import (
+    AdminAuditLog,
     BackupLog,
     Evidence,
     Export,
@@ -171,14 +172,22 @@ def anonymise_user(actor, user_id: str) -> None:
     if user_id == actor.user_id:
         raise ValueError("An administrator cannot anonymise their own account.")
     with session_scope() as s:
+        acting = s.get(User, actor.user_id)
+        if acting is None or acting.role != "admin" or acting.status != "approved":
+            raise authz.PermissionDenied("You do not have permission to do this.")
         user = s.get(User, user_id)
         if user is None:
             raise ValueError("User not found.")
+        old_role, old_status = user.role, user.status
+        old_scope = {"state_code": user.state_code, "scope_states": sorted(user.scope_states or [])}
         for field_name in ("email", "full_name", "designation", "organisation", "department",
                            "purpose_other"):
             setattr(user, field_name, None)
         user.full_name = "Deleted user"
         user.status, user.anonymised_at = "suspended", utcnow()
+        s.add(AdminAuditLog(actor_id=actor.user_id, target_user_id=user_id, action="anonymise",
+                            old_role=old_role, new_role=user.role, old_status=old_status,
+                            new_status=user.status, old_scope=old_scope, new_scope=old_scope))
         s.execute(update(UsageEvent).where(UsageEvent.user_id == user_id)
                   .values(user_id=None, organisation=None, ip_truncated=None, user_agent=None))
         s.execute(update(SessionLog).where(SessionLog.user_id == user_id)

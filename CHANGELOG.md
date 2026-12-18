@@ -1,5 +1,32 @@
 # Changelog
 
+## Unreleased — administrator user management
+
+### Added
+- Administration → **User management**: every account with search and role, status and
+  State/UT filters, registration date and last sign-in; per-account **Edit role**,
+  **Update permissions** (State/UT access), **Suspend** (with reason) and **Reactivate**,
+  each with a confirmation step; **View details** and per-account history.
+- **Pending approvals** tab with confirmed rejection and optional notes; rejected accounts
+  can be approved later.
+- **Audit log** tab backed by a new append-only `admin_audit_log` table (migration 0007):
+  acting administrator, account, role/status/State-UT before and after, reason, time.
+- Database guard: a trigger refuses any update that would leave no approved administrator;
+  CHECK constraints on `users.role` / `users.status` for new writes.
+
+### Fixed
+- A returning user whose Supabase sign-in record had been re-created was sent to
+  onboarding and then hit a duplicate-email database error. The existing account is now
+  found by verified email; no duplicate is created and nobody re-registers.
+- Administrative services re-read the acting administrator from the database, so a stale
+  or tampered actor cannot change accounts; an administrator cannot change their own role
+  or status, or remove the last active administrator.
+- Approving or rejecting now checks the account's current status (an approved account can
+  no longer be "rejected" from a stale screen).
+- An address added to `ADMIN_EMAILS` after its owner registered is promoted at the next
+  sign-in while still pending (never when suspended or rejected).
+- Clearer sign-in screens for pending, suspended, rejected and deleted accounts.
+
 ## 2.0.0 — unreleased (branch `feature/v2-evidence-auth`)
 
 ### Added

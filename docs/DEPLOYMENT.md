@@ -116,8 +116,18 @@ $env:DATABASE_URL = Read-Host "Paste the Supabase pooler URI"
 Remove-Item Env:DATABASE_URL
 ```
 
-It prints only revisions, for example `Database schema: empty -> 0006 (head 0006)`.
+It prints only revisions, for example `Database schema: empty -> 0007 (head 0007)`.
 The app never changes the schema itself; it shows an error until migrations are current.
+
+**Upgrading an existing deployment to 0007 (user administration).** Migration 0007 adds
+the append-only `admin_audit_log` table (RLS on, no API access), a database trigger that
+refuses to leave the toolkit without an approved administrator, and CHECK constraints on
+`users.role` / `users.status` for new writes (`NOT VALID`: existing rows are neither
+checked nor rewritten). Nothing is dropped and no user record or id changes. Deploy the
+new code, then run `scripts/migrate.py` straight away (the app shows the "schema is not up
+to date" screen between the two). It should print `0006 -> 0007`. If you cannot run the
+script, paste `docs/sql/0007_user_admin_controls.sql` into the Supabase **SQL Editor** and
+run it once; it refuses to run unless the database is at 0006. No new secrets are needed.
 
 ## 5. Streamlit Community Cloud (hosting)
 

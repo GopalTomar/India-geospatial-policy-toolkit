@@ -15,6 +15,9 @@ own process. It is not a government order and not an approved policy.
    An administrator checks and approves the request. Until then you see a waiting screen.
 4. Each time you sign in, confirm the purpose of the session (for example *Drafting State
    policy*). You are signed out after a period of inactivity.
+5. Coming back later: sign in with the **same email**; you never need to fill in the form
+   again. If your account was **suspended**, an administrator must reactivate it first.
+   After that, sign in as usual and your role, State/UT and work are as they were.
 
 ## 2. Find your way
 

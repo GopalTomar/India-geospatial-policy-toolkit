@@ -15,7 +15,8 @@ from core.models import SessionLog, UsageEvent, utcnow
 
 EVENTS = frozenset({
     "login", "logout", "onboarding_submitted", "access_approved", "access_rejected",
-    "user_suspended", "user_reactivated", "user_anonymised", "telemetry_purged",
+    "user_suspended", "user_reactivated", "user_role_changed",
+    "user_scope_changed", "user_anonymised", "telemetry_purged",
     "assessment_created", "item_answered", "evidence_uploaded", "evidence_verified",
     "evidence_returned", "dispute_resolved", "gap_selection_changed", "legal_status_set",
     "preview_opened",

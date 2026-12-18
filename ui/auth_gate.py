@@ -168,16 +168,25 @@ def _log(user, event, **kw):
         logging.getLogger(__name__).warning("Could not record a sign-in event")
 
 
-def _status_screen(user) -> None:
+_STATUS_TEXT = {
+    "pending": ("info", "Thank you — your access request has been received. An administrator "
+                        "must approve it before you can use the toolkit. You do not need to "
+                        "register again: sign in with this email once you are approved."),
+    "rejected": ("warning", "Your access request was not approved. Contact the toolkit "
+                            "administrator if you think this is a mistake."),
+    "suspended": ("warning", "Your account is suspended. An administrator must reactivate it "
+                             "before you can use the toolkit. Your account, role and work are "
+                             "kept: once it is reactivated, sign in again with this email — "
+                             "there is no need to register again."),
+    "closed": ("warning", "This account's personal data was deleted on request, so it can no "
+                          "longer be used. Contact the toolkit administrator."),
+}
+
+
+def _status_screen(gate: str) -> None:
     st.title("State Geospatial Policy Toolkit")
-    if user.status == "pending":
-        st.info("Thank you — your access request has been received. An administrator will "
-                "review it; you will be able to use the toolkit once it is approved.")
-    elif user.status == "rejected":
-        st.warning("Your access request was not approved. Contact the toolkit administrator "
-                   "if you think this is a mistake.")
-    elif user.status == "suspended":
-        st.warning("Your account is suspended. Contact the toolkit administrator.")
+    kind, text = _STATUS_TEXT.get(gate, _STATUS_TEXT["pending"])
+    getattr(st, kind)(text)
     if st.button("Sign out"):
         sign_out()
         st.rerun()
@@ -189,12 +198,18 @@ def require_actor(settings: config.Settings) -> authz.Actor | None:
     if sess is None:
         _sign_in_screen(settings)
         return None
-    user = users.get_user(sess.user_id)
-    if user is None:
+    # Re-read the account on every page load, so a suspension, role change or State/UT
+    # change by an administrator applies at the user's next interaction.
+    user = users.resolve_user(sess.user_id, sess.email)
+    if user is not None:
+        user = users.apply_admin_bootstrap(user, settings)
+    gate = users.gate_for(user)
+    if gate == "onboarding":
         _onboarding(sess, settings)
         return None
-    if user.status != "approved":
-        _status_screen(user)
+    if gate != "approved":
+        st.session_state.pop("_actor", None)
+        _status_screen(gate)
         return None
     from ui import session_purpose
 

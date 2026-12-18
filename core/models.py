@@ -437,6 +437,26 @@ class AuditLog(Base):
     __table_args__ = (Index("ix_audit_entity", "entity", "entity_id"),)
 
 
+class AdminAuditLog(Base):
+    """Append-only record of administrator actions on user accounts (approve, reject,
+    suspend, reactivate, role and State/UT changes). Holds opaque user ids, roles,
+    statuses, State/UT codes and the administrator's stated reason; UPDATE and DELETE
+    are blocked by a database trigger. Only administrators can read it."""
+    __tablename__ = "admin_audit_log"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    at: Mapped[datetime] = _ts()
+    actor_id: Mapped[str | None] = mapped_column(String(64), index=True)
+    target_user_id: Mapped[str | None] = mapped_column(String(64), index=True)
+    action: Mapped[str] = mapped_column(String(32))
+    old_role: Mapped[str | None] = mapped_column(String(32))
+    new_role: Mapped[str | None] = mapped_column(String(32))
+    old_status: Mapped[str | None] = mapped_column(String(16))
+    new_status: Mapped[str | None] = mapped_column(String(16))
+    old_scope: Mapped[Any] = mapped_column(JSON, nullable=True)
+    new_scope: Mapped[Any] = mapped_column(JSON, nullable=True)
+    reason: Mapped[str | None] = mapped_column(String(500))
+
+
 # ---------------------------------------------------------------------------
 # LLM accounting (no prompt or answer text) and cache
 # ---------------------------------------------------------------------------
@@ -502,4 +522,4 @@ class StateAttribute(Base):
     updated_at: Mapped[datetime] = _ts()
 
 
-APPEND_ONLY_TABLES = ("audit_log",)
+APPEND_ONLY_TABLES = ("audit_log", "admin_audit_log")
